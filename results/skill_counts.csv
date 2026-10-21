@@ -1,0 +1,62 @@
+skill,count
+communication,4784
+leadership,2261
+excel,1439
+problem solving,599
+agile,487
+sql,414
+python,376
+data analysis,257
+aws,248
+azure,223
+java,198
+machine learning,153
+linux,146
+javascript,132
+scrum,126
+tableau,115
+c++,111
+react,100
+ci/cd,96
+git,87
+power bi,87
+c#,81
+etl,81
+spark,77
+kubernetes,67
+gcp,66
+docker,65
+microservices,59
+jenkins,52
+nosql,50
+terraform,44
+ansible,39
+kafka,38
+snowflake,38
+data engineering,37
+bash,35
+typescript,33
+node.js,32
+scala,30
+hadoop,29
+deep learning,28
+mysql,25
+nlp,24
+pytorch,24
+tensorflow,23
+redshift,20
+rest api,18
+postgresql,17
+spring boot,17
+mongodb,15
+airflow,14
+redis,14
+dbt,13
+pyspark,12
+scikit-learn,9
+flask,8
+django,6
+rust,6
+elasticsearch,4
+numpy,4
+pandas,4

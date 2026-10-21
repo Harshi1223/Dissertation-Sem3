@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+
+# large data: download again from Kaggle instead of committing
+data/job_postings.csv
+data/sample_postings.csv
+
+# per-run copies
+results/*_run*.csv
+results/*_run*.json
+
+# AWS secrets: never commit these
+*.pem
+*.key
+.env
+.aws/

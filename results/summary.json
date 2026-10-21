@@ -1,0 +1,8 @@
+{
+  "input": "data/sample_postings.csv",
+  "postings_processed": 10000,
+  "skills_checked": 61,
+  "runtime_seconds": 45.4533,
+  "python": "3.13.5",
+  "machine": "Windows-11-10.0.26300-SP0"
+}

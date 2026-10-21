@@ -1,0 +1,61 @@
+python
+java
+javascript
+typescript
+sql
+nosql
+c++
+c#
+rust
+scala
+bash
+aws
+azure
+gcp
+docker
+kubernetes
+terraform
+ansible
+jenkins
+git
+ci/cd
+linux
+spark
+pyspark
+hadoop
+kafka
+airflow
+dbt
+snowflake
+redshift
+postgresql
+mysql
+mongodb
+redis
+elasticsearch
+tableau
+power bi
+excel
+pandas
+numpy
+scikit-learn
+tensorflow
+pytorch
+machine learning
+deep learning
+nlp
+data analysis
+data engineering
+etl
+rest api
+microservices
+spring boot
+react
+node.js
+django
+flask
+agile
+scrum
+communication
+leadership
+problem solving
