@@ -1,0 +1,6 @@
+instance_type,region,price_usd_per_hour,price_date,run,runtime_seconds,cost_usd_compute_only,sha256_matches_local
+t3.small,us-east-1,0.0208,2026-10-21,1,53.6057,0.00031,True
+t3.small,us-east-1,0.0208,2026-10-21,2,52.5126,0.000303,True
+t3.small,us-east-1,0.0208,2026-10-21,3,53.8746,0.000311,True
+t3.small,us-east-1,0.0208,2026-10-21,4,53.2824,0.000308,True
+t3.small,us-east-1,0.0208,2026-10-21,5,53.6131,0.00031,True
