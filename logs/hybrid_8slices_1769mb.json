@@ -1,0 +1,30 @@
+{
+  "slices": 8,
+  "total_postings": 10000,
+  "memory_mb": 1769,
+  "wall_seconds": 9.251,
+  "merge_seconds": 0.0002,
+  "slice_client_seconds": [
+    7.148,
+    8.294,
+    7.734,
+    8.027,
+    8.503,
+    8.406,
+    8.79,
+    9.204
+  ],
+  "slice_billed_ms": [
+    7047,
+    8011,
+    7641,
+    7937,
+    8223,
+    8321,
+    8564,
+    8980
+  ],
+  "lambda_cost_usd": 0.001865,
+  "csv_sha256": "c07e38a23b7321fa236408fd9c8f9df824d52ce5d949dce70118e045136cf825",
+  "hash_matches_expected": true
+}

@@ -1,16 +1,22 @@
+# Python
 .venv/
 __pycache__/
 *.pyc
 
-# large data: download again from Kaggle instead of committing
+# Data (too large or not mine to redistribute)
 data/job_postings.csv
 data/sample_postings.csv
 
-# per-run copies
+# Per-run scratch outputs (the final results and summary logs stay tracked)
 results/*_run*.csv
 results/*_run*.json
 
-# AWS secrets: never commit these
+# Lambda build output
+build/
+lambda.zip
+*.zip
+
+# Secrets and credentials, never commit these
 *.pem
 *.key
 .env
