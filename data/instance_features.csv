@@ -1,0 +1,11 @@
+ec2_type,mem_gib,cpu_year,amd,burstable,price_hr
+t3.small,2,2018,0,1,0.0208
+t3.medium,4,2018,0,1,0.0416
+t3.large,8,2018,0,1,0.0832
+t3a.medium,4,2018,1,1,0.0376
+t3a.large,8,2018,1,1,0.0752
+m5.large,8,2018,0,0,0.096
+m6i.large,8,2021,0,0,0.096
+m7i.large,8,2023,0,0,0.1008
+c5.large,4,2018,0,0,0.085
+c6i.large,4,2021,0,0,0.085
