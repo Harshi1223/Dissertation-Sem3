@@ -1,0 +1,55 @@
+Word-frequency grid: 196 configurations over 4 types: ['c5.large', 'm6i.large', 'm7i.large', 't3.large']
+
+PART 1  Does hybrid pay off? (mean over the 4 types)
+                  all_EC2_s  all_Lambda_s  fastest_s  speedup_vs_EC2  cost_x_vs_EC2
+workload                                                                           
+skill counting        41.31          8.04       6.26            6.55           2.45
+word frequencies       3.88          1.70       1.28            3.01           3.48
+
+PART 2  Time prediction error on the NEW workload, unseen family (mean % [95% CI over 4 types], 47 non-calibration configs)
+  skills model as is                            670.24 [ 633.49, 704.48]
+  skills model x scale (2 calibration runs)      36.18 [  28.81,  45.36]
+  config-only RF (new workload)                  11.89 [   8.64,  15.41]
+  hardware RF (new workload)                      8.87 [   6.78,  10.96]
+  formula (2 calibration runs)                    5.41 [   4.78,   5.98]
+
+PART 3  Configuration picked (mean over 4 types): time, cost, how far over the time bound, cost above the best in the grid
+
+  eps = 0.25
+                                           wall_s  cost_x1000  overrun_pct  regret_pct
+method                                                                                
+skills model as is                           1.49        0.25         0.00        8.29
+skills model x scale (2 calibration runs)    1.49        0.25         0.00        8.29
+config-only RF (new workload)                1.45        0.23         0.00        2.31
+hardware RF (new workload)                   1.56        0.23         3.29        1.67
+formula (2 calibration runs)                 1.62        0.24         6.63        3.30
+Smartpick as published (Eq. 4, searched)     1.57        0.29         6.81       27.06
+
+  eps = 0.5
+                                           wall_s  cost_x1000  overrun_pct  regret_pct
+method                                                                                
+skills model as is                           1.76        0.27         3.02       49.20
+skills model x scale (2 calibration runs)    1.76        0.27         3.02       49.20
+config-only RF (new workload)                2.24        0.19        16.40        6.88
+hardware RF (new workload)                   1.93        0.18         7.24       -0.15
+formula (2 calibration runs)                 1.89        0.19         2.02        2.49
+Smartpick as published (Eq. 4, searched)     2.01        0.29         7.73       61.07
+
+  eps = 1.0
+                                           wall_s  cost_x1000  overrun_pct  regret_pct
+method                                                                                
+skills model as is                           2.05        0.21         0.00       25.17
+skills model x scale (2 calibration runs)    2.05        0.21         0.00       25.17
+config-only RF (new workload)                2.84        0.18        13.54        8.09
+hardware RF (new workload)                   2.61        0.17         8.70        0.69
+formula (2 calibration runs)                 2.35        0.17         0.00        0.35
+Smartpick as published (Eq. 4, searched)     3.02        0.26        21.85       57.15
+
+  Fixed splits, for reference (mean over the 4 types):
+                         wall_s  cost_x1000
+split                                      
+50/50 (8, 1769 MB)         2.01        0.23
+all-EC2                    3.88        0.10
+all-Lambda (8, 1769 MB)    1.70        0.27
+
+saved results/workload_transfer.csv

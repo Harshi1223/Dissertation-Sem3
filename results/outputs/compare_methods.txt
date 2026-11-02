@@ -1,0 +1,15 @@
+                                       wall_s  cost_x1000  overrun_%
+policy                           eps                                
+50/50 (8 slices, 1769 MB)        NaN   23.541       1.366        NaN
+Smartpick-style RF (config only) 0.25   7.356       1.658      0.452
+                                 0.50   9.415       1.544      3.700
+                                 1.00  12.137       1.536      7.014
+all-EC2                          NaN   46.791       0.901        NaN
+all-Lambda (8 slices, 1769 MB)   NaN    7.993       1.826        NaN
+fastest possible                 NaN    6.465       2.349      0.000
+hardware-aware RF                0.25   7.418       1.646      0.636
+                                 0.50   8.278       1.591      1.755
+                                 1.00  10.904       1.518      0.000
+oracle (exhaustive grid)         0.25   7.234       1.693      0.000
+                                 0.50   8.059       1.608      0.000
+                                 1.00  10.909       1.477      0.000

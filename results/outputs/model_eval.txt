@@ -1,0 +1,12 @@
+held_out_type  RF_MAPE_%  no_hardware_MAPE_%  pick_regret_%
+     c5.large        7.8                 3.6            0.0
+    c6i.large        1.6                 8.7            0.1
+     m5.large        7.3                 5.1            0.0
+    m6i.large        2.7                 9.1            0.0
+    m7i.large       25.3                38.3           16.5
+     t3.large        4.8                 7.8            0.0
+    t3.medium        3.1                 7.1            0.0
+     t3.small        2.5                 7.4            0.0
+    t3a.large        1.9                 7.3            0.0
+   t3a.medium        2.8                 7.5            0.0
+mean: {'RF_MAPE_%': 6.0, 'no_hardware_MAPE_%': 10.2, 'pick_regret_%': 1.7}

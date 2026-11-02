@@ -1,0 +1,36 @@
+
+=== eps = 0.25  (mean [95% CI] over 10 held-out types) ===
+                                 method                 wall_s             cost_x1000              overrun_%          cost_regret_%
+1 Smartpick as published (config, Eq.4)   7.99 [  7.76,  8.22]   1.83 [  1.77,  1.88]   2.78 [  0.00,  6.32]   9.11 [  1.32, 15.44]
+              2 hardware features, Eq.4   7.82 [  7.53,  8.10]   1.80 [  1.73,  1.86]   1.29 [  0.00,  2.95]   7.26 [ -0.41, 13.27]
+                3 config, min-cost rule   7.36 [  7.11,  7.62]   1.66 [  1.62,  1.69]   0.45 [  0.00,  1.25]  -1.08 [ -7.33,  3.56]
+              4 hardware, min-cost rule   7.40 [  7.12,  7.69]   1.66 [  1.62,  1.71]   0.64 [  0.00,  1.48]  -0.67 [ -7.44,  4.26]
+   5 hardware, min-cost, all candidates   7.40 [  7.12,  7.68]   1.66 [  1.62,  1.72]   0.64 [  0.00,  1.45]  -0.67 [ -7.25,  4.35]
+  paired cost difference, method 1 minus [2 ]:   0.03 [  0.00,  0.07]  (positive = new method cheaper)
+  paired cost difference, method 1 minus [3 ]:   0.17 [  0.13,  0.21]  (positive = new method cheaper)
+  paired cost difference, method 1 minus [4 ]:   0.16 [  0.09,  0.23]  (positive = new method cheaper)
+  paired cost difference, method 1 minus [5 ]:   0.16 [  0.10,  0.23]  (positive = new method cheaper)
+
+=== eps = 0.5  (mean [95% CI] over 10 held-out types) ===
+                                 method                 wall_s             cost_x1000              overrun_%          cost_regret_%
+1 Smartpick as published (config, Eq.4)   9.34 [  8.38, 10.17]   1.69 [  1.51,  1.91]   3.81 [  1.02,  6.65]   5.51 [ -5.60, 19.22]
+              2 hardware features, Eq.4   8.57 [  7.81,  9.35]   1.87 [  1.72,  2.03]   1.87 [  0.00,  4.54]  16.39 [  6.64, 27.65]
+                3 config, min-cost rule   9.09 [  8.22,  9.92]   1.56 [  1.49,  1.62]   2.79 [  0.13,  5.52]  -3.14 [ -6.55,  0.26]
+              4 hardware, min-cost rule   8.48 [  7.67,  9.28]   1.60 [  1.53,  1.68]   1.76 [  0.00,  4.31]  -0.23 [ -3.78,  2.80]
+   5 hardware, min-cost, all candidates   8.48 [  7.71,  9.26]   1.60 [  1.53,  1.68]   1.76 [  0.00,  4.31]  -0.23 [ -3.62,  2.79]
+  paired cost difference, method 1 minus [2 ]:  -0.18 [ -0.47,  0.13]  (positive = new method cheaper)
+  paired cost difference, method 1 minus [3 ]:   0.14 [  0.00,  0.33]  (positive = new method cheaper)
+  paired cost difference, method 1 minus [4 ]:   0.09 [ -0.08,  0.29]  (positive = new method cheaper)
+  paired cost difference, method 1 minus [5 ]:   0.09 [ -0.06,  0.29]  (positive = new method cheaper)
+
+=== eps = 1.0  (mean [95% CI] over 10 held-out types) ===
+                                 method                 wall_s             cost_x1000              overrun_%          cost_regret_%
+1 Smartpick as published (config, Eq.4)  12.18 [ 11.56, 12.73]   1.94 [  1.76,  2.15]   1.57 [  0.00,  4.72]  31.25 [ 20.26, 44.11]
+              2 hardware features, Eq.4  12.52 [ 11.74, 13.23]   2.11 [  1.86,  2.41]   3.53 [  0.00,  7.28]  43.08 [ 26.83, 62.59]
+                3 config, min-cost rule  11.44 [ 10.30, 12.44]   1.70 [  1.57,  1.83]   1.57 [  0.00,  4.72]  15.24 [  6.66, 25.25]
+              4 hardware, min-cost rule  11.23 [ 10.13, 12.20]   1.59 [  1.51,  1.67]   0.80 [  0.00,  2.39]   7.90 [  3.50, 13.01]
+   5 hardware, min-cost, all candidates  11.37 [ 10.86, 11.90]   1.50 [  1.45,  1.56]   0.00 [  0.00,  0.00]   1.41 [  0.32,  2.77]
+  paired cost difference, method 1 minus [2 ]:  -0.17 [ -0.53,  0.19]  (positive = new method cheaper)
+  paired cost difference, method 1 minus [3 ]:   0.24 [  0.06,  0.48]  (positive = new method cheaper)
+  paired cost difference, method 1 minus [4 ]:   0.35 [  0.17,  0.56]  (positive = new method cheaper)
+  paired cost difference, method 1 minus [5 ]:   0.44 [  0.28,  0.64]  (positive = new method cheaper)

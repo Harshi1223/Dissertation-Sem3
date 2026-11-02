@@ -1,0 +1,14 @@
+Leave-one-FAMILY-out, mean over held-out types
+                      wall_MAPE_%  cost_MAPE_%
+method                                        
+hardware-aware RF             6.2          4.7
+no-hardware baseline         10.8         10.6
+
+                          cost_regret_%  time_overrun_%
+method               eps                               
+hardware-aware RF    0.1            1.3             3.1
+                     0.5           -1.0             1.8
+                     1.0            2.7             0.0
+no-hardware baseline 0.1           13.4             2.7
+                     0.5           -3.9             3.7
+                     1.0            4.8             0.0

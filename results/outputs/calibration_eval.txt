@@ -1,0 +1,30 @@
+Time prediction error on held-out families (mean % [95% CI over types], 47 non-calibration configs):
+  config only (Smartpick)     10.77 [  6.74, 17.23]
+  hardware specs               6.09 [  3.03, 10.66]
+  calibration run              5.05 [  2.41,  9.70]
+  specs + calibration          5.05 [  2.42,  9.68]
+  formula (calibration)        1.70 [  1.46,  1.95]
+
+=== min-cost rule, all candidates, eps = 0.25 ===
+              predictor                 wall_s             cost_x1000              overrun_%          cost_regret_%
+config only (Smartpick)   7.36 [  7.10,  7.62]   1.66 [  1.62,  1.69]   0.45 [  0.00,  1.30]  -1.08 [ -7.82,  3.10]
+         hardware specs   7.40 [  7.13,  7.70]   1.66 [  1.62,  1.72]   0.64 [  0.05,  1.48]  -0.67 [ -7.30,  4.28]
+        calibration run   7.70 [  7.31,  8.10]   1.69 [  1.62,  1.77]   2.22 [  0.11,  5.00]   0.69 [ -5.08,  5.73]
+    specs + calibration   7.38 [  7.12,  7.68]   1.66 [  1.61,  1.70]   0.64 [  0.05,  1.48]  -1.19 [ -7.44,  3.69]
+  formula (calibration)   7.35 [  7.04,  7.69]   1.63 [  1.59,  1.67]   0.58 [  0.00,  1.53]  -2.79 [ -8.50,  1.00]
+
+=== min-cost rule, all candidates, eps = 0.5 ===
+              predictor                 wall_s             cost_x1000              overrun_%          cost_regret_%
+config only (Smartpick)   9.41 [  8.57, 10.16]   1.54 [  1.49,  1.60]   3.70 [  0.97,  6.54]  -3.88 [ -7.14, -0.46]
+         hardware specs   8.48 [  7.67,  9.30]   1.60 [  1.53,  1.68]   1.76 [  0.00,  4.31]  -0.23 [ -3.66,  2.75]
+        calibration run   7.63 [  7.20,  8.09]   1.68 [  1.60,  1.75]   0.00 [  0.00,  0.00]   4.08 [  1.75,  6.59]
+    specs + calibration   8.24 [  7.57,  8.98]   1.61 [  1.55,  1.67]   0.79 [  0.00,  2.38]   0.27 [ -2.03,  2.27]
+  formula (calibration)   7.82 [  7.48,  8.19]   1.61 [  1.56,  1.66]   0.00 [  0.00,  0.00]   0.07 [  0.00,  0.20]
+
+=== min-cost rule, all candidates, eps = 1.0 ===
+              predictor                 wall_s             cost_x1000              overrun_%          cost_regret_%
+config only (Smartpick)  11.25 [ 10.68, 11.94]   1.56 [  1.50,  1.60]   0.80 [  0.00,  2.39]   5.53 [  2.23,  8.80]
+         hardware specs  11.37 [ 10.85, 11.91]   1.50 [  1.44,  1.55]   0.00 [  0.00,  0.00]   1.41 [  0.30,  2.76]
+        calibration run  11.75 [ 11.06, 12.51]   1.49 [  1.45,  1.54]   1.35 [  0.00,  3.25]   1.03 [ -2.27,  4.31]
+    specs + calibration  11.49 [ 10.90, 12.14]   1.51 [  1.46,  1.56]   0.80 [  0.00,  2.39]   2.14 [  0.27,  4.86]
+  formula (calibration)  11.71 [ 11.14, 12.32]   1.51 [  1.46,  1.57]   0.80 [  0.00,  2.39]   2.55 [  0.52,  5.35]

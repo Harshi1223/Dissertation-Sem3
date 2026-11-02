@@ -1,0 +1,7 @@
+Time error % on unseen configurations of a new instance type (mean [95% CI over 10 types])
+k measured runs of the new type                    k=3                 k=5                k=10                k=20                k=30
+formula, 2 calibration runs          1.7 [  1.5,  1.9]   1.7 [  1.5,  1.9]   1.7 [  1.5,  1.9]   1.7 [  1.5,  2.0]   1.7 [  1.5,  2.0]
+RF on k runs of the new type        52.3 [ 50.4, 54.0]  44.2 [ 41.9, 46.9]  33.7 [ 32.5, 35.1]  22.8 [ 21.6, 24.1]  15.8 [ 14.9, 16.7]
+RF on other families + k runs        5.5 [  2.9,  9.3]   5.3 [  2.9,  8.9]   4.4 [  2.7,  7.0]   3.6 [  2.4,  5.4]   3.1 [  2.3,  4.3]
+
+(the formula model always uses only its 2 calibration runs, whatever k is)

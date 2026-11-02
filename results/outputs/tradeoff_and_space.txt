@@ -1,0 +1,33 @@
+Trade-off curve (mean over held-out types), eps from 0 to 2:
+method  Smartpick as published (Eq. 4)  formula (calibration) + min-cost rule  hardware RF + min-cost rule  oracle (best in grid)
+eps                                                                                                                              
+0.00                             2.483                                  2.449                        2.483                  2.349
+0.10                             2.274                                  2.167                        2.067                  2.091
+0.25                             1.826                                  1.630                        1.665                  1.693
+0.50                             1.692                                  1.609                        1.605                  1.608
+0.75                             1.875                                  1.516                        1.534                  1.507
+1.00                             1.943                                  1.514                        1.498                  1.477
+1.50                             1.859                                  1.402                        1.441                  1.394
+2.00                             1.859                                  1.452                        1.463                  1.386
+saved results/figures/tradeoff_curves.png
+
+RQ5: best cost (US$ x 1000, mean over 10 types) among configurations finishing within T seconds
+      restricted = t3 only, Lambda 1769 MB      expanded = all 10 types, 4 Lambda sizes
+time target  restricted best  expanded best (any type)
+    T <= 8s            1.542                     1.465
+   T <= 10s            1.542                     1.432
+   T <= 15s            1.396                     1.193
+   T <= 30s            1.001                     0.736
+
+Same evaluation budget (random search, mean best cost over 300 draws; 'miss' = no config met T):
+ budget  T (s)  restricted cost restricted miss  expanded cost expanded miss
+     25     10            1.587              0%          1.816            7%
+     25     15            1.413              0%          1.432            0%
+     50     10            1.542              0%          1.625            0%
+     50     15            1.396              0%          1.355            0%
+    100     10            1.542              0%          1.532            0%
+    100     15            1.396              0%          1.289            0%
+
+Run-to-run spread between the 2 repeats of the same configuration (coefficient of variation, %):
+  median 0.5%   mean 2.0%   90th percentile 6.9%
+  median by kind: {'all-EC2': 0.1, 'has Lambda part': 0.6}
