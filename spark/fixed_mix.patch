@@ -1,0 +1,41 @@
+diff --git a/core/src/main/scala/org/apache/spark/ExecutorAllocationManager.scala b/core/src/main/scala/org/apache/spark/ExecutorAllocationManager.scala
+index 44bfa75..c1c6da8 100644
+--- a/core/src/main/scala/org/apache/spark/ExecutorAllocationManager.scala
++++ b/core/src/main/scala/org/apache/spark/ExecutorAllocationManager.scala
+@@ -219,6 +219,11 @@ private[spark] class ExecutorAllocationManager(
+    * Register for scheduler callbacks to decide when to add and remove executors, and start
+    * the scheduling task.
+    */
++  // Fixed executor mix (research extension): N VM and M Lambda executors, requested at start-up
++  private val fixedVm = conf.getInt("spark.splitserve.fixed.vm", -1)
++  private val fixedLambda = conf.getInt("spark.splitserve.fixed.lambda", -1)
++  private val fixedMix = fixedVm >= 0 && fixedLambda >= 0
++
+   def start(): Unit = {
+     listenerBus.addListener(listener)
+ 
+@@ -236,7 +241,15 @@ private[spark] class ExecutorAllocationManager(
+     }
+     executor.scheduleWithFixedDelay(scheduleTask, 0, intervalMillis, TimeUnit.MILLISECONDS)
+ 
+-    client.requestTotalExecutors(numExecutorsTarget, localityAwareTasks, hostToLocalTaskCount, "VM")
++    if (fixedMix) {
++      logInfo(s"FIXED-MIX: requesting $fixedVm VM and $fixedLambda LAMBDA executors")
++      client.requestTotalExecutors(fixedVm, localityAwareTasks, hostToLocalTaskCount, "VM")
++      if (fixedLambda > 0) {
++        client.requestTotalExecutors(fixedLambda, localityAwareTasks, hostToLocalTaskCount, "LAMBDA")
++      }
++    } else {
++      client.requestTotalExecutors(numExecutorsTarget, localityAwareTasks, hostToLocalTaskCount, "VM")
++    }
+   }
+ 
+   /**
+@@ -361,6 +374,7 @@ private[spark] class ExecutorAllocationManager(
+    * @return the number of additional executors actually requested.
+    */
+   private def addExecutors(maxNumExecutorsNeeded: Int): Int = {
++    if (fixedMix) { return 0 }
+     // Do not request more executors if it would put our target over the upper bound
+     if (numExecutorsTarget >= maxNumExecutors) {
+       logDebug(s"AMAN: Not adding executors because our current target total " +
