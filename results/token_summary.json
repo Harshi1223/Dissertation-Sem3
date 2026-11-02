@@ -1,0 +1,7 @@
+{
+  "input": "data/sample_postings.csv",
+  "postings_processed": 10000,
+  "distinct_tokens": 80252,
+  "total_tokens": 5189582,
+  "runtime_seconds": 3.8183
+}

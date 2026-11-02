@@ -5,6 +5,8 @@ reports wall time and cost.
 Postings [0, ec2_n) are processed on this machine (one process per worker);
 postings [ec2_n, total) are split into --lambda-slices slices and sent to Lambda.
 
+Two workloads (--workload): skills (default, as before) and tokens (word frequencies).
+
 Example (30% on EC2, 70% on 6 Lambda slices at 1769 MB = version 3):
   python3.11 src/hybrid_run.py --bucket BUCKET --ec2-price 0.0208 \
       --ec2-share 0.3 --lambda-slices 6 --lambda-version 3 \
@@ -21,6 +23,7 @@ import multiprocessing as mp
 import os
 import re
 import time
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 
 import boto3
@@ -33,6 +36,7 @@ SKILLS = os.path.join(HERE, "..", "data", "skills.txt")
 PRICE_PER_GB_S = 0.0000166667   # Lambda x86, us-east-1 (AWS pricing page, 21 Oct 2026)
 PRICE_PER_REQUEST = 0.0000002
 EXPECTED_SHA = "c07e38a23b7321fa236408fd9c8f9df824d52ce5d949dce70118e045136cf825"
+DEFAULT_FUNCTION = {"skills": "smartpick-skillcount", "tokens": "smartpick-tokens"}
 _LAM = None
 
 
@@ -45,12 +49,19 @@ def lambda_client():
 
 
 def ec2_task(args):
-    """Count skills for postings [start, end) of a local CSV (runs in a worker process)."""
-    path, start, end = args
+    """Process postings [start, end) of a local CSV (runs in a worker process)."""
+    path, start, end = args[:3]
+    workload = args[3] if len(args) > 3 else "skills"
     t = time.perf_counter()
+    n = 0
+    if workload == "tokens":
+        counts = Counter()
+        for raw in itertools.islice(w.read_postings(path), start, end):
+            counts.update(w.tokens_of(w.clean(raw)))
+            n += 1
+        return {"postings": n, "counts": dict(counts), "seconds": round(time.perf_counter() - t, 3)}
     patterns = w.compile_patterns(w.load_skills(SKILLS))
     counts = {s: 0 for s in patterns}
-    n = 0
     for raw in itertools.islice(w.read_postings(path), start, end):
         text = w.clean(raw)
         n += 1
@@ -67,10 +78,26 @@ def split(lo, hi, parts):
     return [(lo + i * size, min(lo + (i + 1) * size, hi)) for i in range(parts) if lo + i * size < hi]
 
 
+def result_csv(merged, workload):
+    """The CSV text whose hash we check."""
+    buf = io.StringIO(newline="")
+    wr = csv.writer(buf, lineterminator="\n")
+    if workload == "tokens":
+        wr.writerow(["token", "count"])
+        wr.writerows(w.token_rows(merged))
+    else:
+        wr.writerow(["skill", "count"])
+        wr.writerows(sorted(merged.items(), key=lambda kv: (-kv[1], kv[0])))
+    return buf.getvalue()
+
+
 def run(bucket, ec2_price, ec2_share, lambda_slices, lambda_version="3", ec2_type="",
         ec2_workers=None, total=10000, key="sample_postings.csv",
-        input_path="data/sample_postings.csv", function="smartpick-skillcount", expect=EXPECTED_SHA):
+        input_path="data/sample_postings.csv", function=None, expect=None, workload="skills"):
     """Run one configuration and return a summary dict."""
+    function = function or DEFAULT_FUNCTION[workload]
+    if expect is None:
+        expect = EXPECTED_SHA if workload == "skills" else ""
     ec2_workers = ec2_workers or os.cpu_count() or 1
     ec2_n = round(total * ec2_share)
     ec2_ranges = split(0, ec2_n, ec2_workers) if ec2_n else []
@@ -81,7 +108,7 @@ def run(bucket, ec2_price, ec2_share, lambda_slices, lambda_version="3", ec2_typ
         t = time.perf_counter()
         resp = lam.invoke(FunctionName=function, Qualifier=str(lambda_version), LogType="Tail",
                           Payload=json.dumps({"bucket": bucket, "key": key,
-                                              "start": r[0], "end": r[1]}))
+                                              "start": r[0], "end": r[1], "workload": workload}))
         body = json.loads(resp["Payload"].read())
         if resp.get("FunctionError") or "errorMessage" in body:
             raise RuntimeError(f"slice {r}: {body}")
@@ -93,7 +120,7 @@ def run(bucket, ec2_price, ec2_share, lambda_slices, lambda_version="3", ec2_typ
 
     t0 = time.perf_counter()
     pool = mp.Pool(len(ec2_ranges)) if ec2_ranges else None
-    ec2_async = pool.map_async(ec2_task, [(input_path, s, e) for s, e in ec2_ranges]) if pool else None
+    ec2_async = pool.map_async(ec2_task, [(input_path, s, e, workload) for s, e in ec2_ranges]) if pool else None
     lam_results, lam_wall = [], 0.0
     if lam_ranges:
         with ThreadPoolExecutor(max_workers=len(lam_ranges)) as ex:
@@ -110,12 +137,7 @@ def run(bucket, ec2_price, ec2_share, lambda_slices, lambda_version="3", ec2_typ
     for r in ec2_results + lam_results:
         for s, c in r["counts"].items():
             merged[s] = merged.get(s, 0) + c
-    rows = sorted(merged.items(), key=lambda kv: (-kv[1], kv[0]))
-    buf = io.StringIO(newline="")
-    wr = csv.writer(buf, lineterminator="\n")
-    wr.writerow(["skill", "count"])
-    wr.writerows(rows)
-    sha = hashlib.sha256(buf.getvalue().encode("utf-8")).hexdigest()
+    sha = hashlib.sha256(result_csv(merged, workload).encode("utf-8")).hexdigest()
 
     mem = lam_results[0]["memory_mb"] if lam_results else 0
     billed = sum(r["billed_ms"] for r in lam_results)
@@ -136,7 +158,8 @@ def run(bucket, ec2_price, ec2_share, lambda_slices, lambda_version="3", ec2_typ
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--function", default="smartpick-skillcount")
+    ap.add_argument("--workload", choices=("skills", "tokens"), default="skills")
+    ap.add_argument("--function", default="")
     ap.add_argument("--bucket", required=True)
     ap.add_argument("--key", default="sample_postings.csv")
     ap.add_argument("--input", default="data/sample_postings.csv", help="local CSV for the EC2 share")
@@ -147,11 +170,11 @@ def main():
     ap.add_argument("--lambda-version", default="3", help="published Lambda version (memory size)")
     ap.add_argument("--ec2-price", type=float, required=True, help="EC2 USD per hour")
     ap.add_argument("--ec2-type", default="")
-    ap.add_argument("--expect", default="")
+    ap.add_argument("--expect", default=None)
     ap.add_argument("--out", default="")
     a = ap.parse_args()
     summary = run(a.bucket, a.ec2_price, a.ec2_share, a.lambda_slices, a.lambda_version, a.ec2_type,
-                  a.ec2_workers, a.total, a.key, a.input, a.function, a.expect)
+                  a.ec2_workers, a.total, a.key, a.input, a.function or None, a.expect, a.workload)
     print(json.dumps(summary, indent=2))
     out = a.out or (f"logs/run_{a.ec2_type or 'ec2'}_f{a.ec2_share}_s{summary['lambda_slices']}"
                     f"_v{a.lambda_version}.json")

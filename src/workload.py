@@ -1,12 +1,18 @@
-"""Job-posting analytics workload: keyword skill extraction.
+"""Job-posting analytics workloads.
 
-Counts, for each skill in data/skills.txt, the number of postings that mention it
-(a posting counts once per skill). Deterministic: same input -> identical CSV.
+skills : for each skill in data/skills.txt, the number of postings that mention it
+         (a posting counts once per skill). CPU-heavy: many pattern searches per posting.
+tokens : how often each word appears over all postings; reports the TOP_N most frequent.
+         One pass per posting but builds a large table (memory-heavy).
+Both are deterministic: same input -> identical CSV.
 """
 import csv, json, re, sys, time, platform
+from collections import Counter
 from pathlib import Path
 
 TEXT_COLUMNS = ("job_description", "description", "job_summary", "job_skills", "text")
+TOKEN_RE = re.compile(r"[a-z][a-z0-9+#]+")      # starts with a letter, at least 2 characters
+TOP_N = 50
 
 def load_skills(path):
     skills = [s.strip().lower() for s in Path(path).read_text(encoding="utf-8").splitlines()
@@ -30,6 +36,13 @@ def read_postings(path):
             raise SystemExit(f"None of {TEXT_COLUMNS} found in {path}; columns: {reader.fieldnames}")
         for row in reader:
             yield " ".join(row[c] or "" for c in cols)
+
+def tokens_of(text):
+    return TOKEN_RE.findall(text)
+
+def token_rows(counts, top=TOP_N):
+    """The TOP_N most frequent tokens, ordered by (-count, token)."""
+    return sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))[:top]
 
 def run(input_csv, skills_file, out_csv, out_json, limit=None):
     t0 = time.perf_counter()
@@ -57,13 +70,39 @@ def run(input_csv, skills_file, out_csv, out_json, limit=None):
     Path(out_json).write_text(json.dumps(summary, indent=2), encoding="utf-8")
     return summary
 
+def run_tokens(input_csv, out_csv, out_json, limit=None):
+    t0 = time.perf_counter()
+    counts = Counter()
+    n = 0
+    for raw in read_postings(input_csv):
+        if limit and n >= limit:
+            break
+        counts.update(tokens_of(clean(raw)))
+        n += 1
+    Path(out_csv).parent.mkdir(parents=True, exist_ok=True)
+    with open(out_csv, "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["token", "count"])
+        w.writerows(token_rows(counts))
+    summary = {"input": str(input_csv), "postings_processed": n, "distinct_tokens": len(counts),
+               "total_tokens": sum(counts.values()), "runtime_seconds": round(time.perf_counter() - t0, 4)}
+    Path(out_json).write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    return summary
+
 if __name__ == "__main__":
-    import argparse
+    import argparse, hashlib
     a = argparse.ArgumentParser()
+    a.add_argument("--workload", choices=("skills", "tokens"), default="skills")
     a.add_argument("--input", default="data/sample_postings.csv")
     a.add_argument("--skills", default="data/skills.txt")
-    a.add_argument("--out-csv", default="results/skill_counts.csv")
-    a.add_argument("--out-json", default="results/summary.json")
+    a.add_argument("--out-csv", default=None)
+    a.add_argument("--out-json", default=None)
     a.add_argument("--limit", type=int)
     args = a.parse_args()
-    print(json.dumps(run(args.input, args.skills, args.out_csv, args.out_json, args.limit), indent=2))
+    out_csv = args.out_csv or ("results/skill_counts.csv" if args.workload == "skills" else "results/token_counts.csv")
+    out_json = args.out_json or ("results/summary.json" if args.workload == "skills" else "results/token_summary.json")
+    if args.workload == "skills":
+        print(json.dumps(run(args.input, args.skills, out_csv, out_json, args.limit), indent=2))
+    else:
+        print(json.dumps(run_tokens(args.input, out_csv, out_json, args.limit), indent=2))
+    print("sha256", hashlib.sha256(Path(out_csv).read_bytes()).hexdigest())

@@ -1,0 +1,73 @@
+method,eps,type,wall_s,cost_x1000,overrun_pct,regret_pct
+skills model as is,0.25,c5.large,1.545,0.24449999999999997,0.0,5.8441558441558294
+skills model as is,0.5,c5.large,2.0435,0.30200000000000005,6.059426495393794,59.78835978835981
+skills model as is,1.0,c5.large,2.29,0.2545,0.0,40.60773480662982
+skills model x scale (2 calibration runs),0.25,c5.large,1.545,0.24449999999999997,0.0,5.8441558441558294
+skills model x scale (2 calibration runs),0.5,c5.large,2.0435,0.30200000000000005,6.059426495393794,59.78835978835981
+skills model x scale (2 calibration runs),1.0,c5.large,2.29,0.2545,0.0,40.60773480662982
+config-only RF (new workload),0.25,c5.large,1.509,0.231,0.0,0.0
+config-only RF (new workload),0.5,c5.large,2.323,0.18100000000000002,20.565719475801213,-4.232804232804222
+config-only RF (new workload),1.0,c5.large,3.0665,0.174,19.36551187232387,-3.8674033149171283
+hardware RF (new workload),0.25,c5.large,1.509,0.231,0.0,0.0
+hardware RF (new workload),0.5,c5.large,1.8495,0.18899999999999997,0.0,0.0
+hardware RF (new workload),1.0,c5.large,2.46,0.18350000000000002,0.0,1.3812154696132728
+formula (2 calibration runs),0.25,c5.large,1.509,0.231,0.0,0.0
+formula (2 calibration runs),0.5,c5.large,2.0375,0.21050000000000002,5.74802127935643,11.375661375661394
+formula (2 calibration runs),1.0,c5.large,2.46,0.18350000000000002,0.0,1.3812154696132728
+"Smartpick as published (Eq. 4, searched)",0.25,c5.large,1.3835,0.319,0.0,38.095238095238095
+"Smartpick as published (Eq. 4, searched)",0.5,c5.large,1.8535,0.2795,0.0,47.88359788359791
+"Smartpick as published (Eq. 4, searched)",1.0,c5.large,3.091,0.238,20.31919034643832,31.491712707182295
+skills model as is,0.25,m6i.large,1.5419999999999998,0.24449999999999997,0.0,5.161290322580636
+skills model as is,0.5,m6i.large,1.5419999999999998,0.24449999999999997,0.0,42.15116279069766
+skills model as is,1.0,m6i.large,2.0315000000000003,0.201,0.0,21.4501510574018
+skills model x scale (2 calibration runs),0.25,m6i.large,1.5419999999999998,0.24449999999999997,0.0,5.161290322580636
+skills model x scale (2 calibration runs),0.5,m6i.large,1.5419999999999998,0.24449999999999997,0.0,42.15116279069766
+skills model x scale (2 calibration runs),1.0,m6i.large,2.0315000000000003,0.201,0.0,21.4501510574018
+config-only RF (new workload),0.25,m6i.large,1.323,0.2325,0.0,0.0
+config-only RF (new workload),0.5,m6i.large,2.0315000000000003,0.201,8.607324244854354,16.860465116279077
+config-only RF (new workload),1.0,m6i.large,2.3605,0.18899999999999997,0.0,14.19939577039273
+hardware RF (new workload),0.25,m6i.large,1.764,0.22649999999999998,13.167602245388954,-2.5806451612903403
+hardware RF (new workload),0.5,m6i.large,2.4124999999999996,0.17099999999999999,28.97620956963378,-0.5813953488372214
+hardware RF (new workload),1.0,m6i.large,2.4105,0.1655,0.0,0.0
+formula (2 calibration runs),0.25,m6i.large,1.323,0.2325,0.0,0.0
+formula (2 calibration runs),0.5,m6i.large,1.7295,0.17200000000000001,0.0,0.0
+formula (2 calibration runs),1.0,m6i.large,2.4105,0.1655,0.0,0.0
+"Smartpick as published (Eq. 4, searched)",0.25,m6i.large,1.323,0.2325,0.0,0.0
+"Smartpick as published (Eq. 4, searched)",0.5,m6i.large,1.6909999999999998,0.28049999999999997,0.0,63.08139534883719
+"Smartpick as published (Eq. 4, searched)",1.0,m6i.large,2.1075,0.24950000000000006,0.0,50.755287009063466
+skills model as is,0.25,m7i.large,1.3675000000000002,0.24850000000000003,0.0,15.046296296296301
+skills model as is,0.5,m7i.large,1.9675,0.28200000000000003,6.036108865534895,63.478260869565204
+skills model as is,1.0,m7i.large,1.979,0.2,0.0,29.032258064516125
+skills model x scale (2 calibration runs),0.25,m7i.large,1.3675000000000002,0.24850000000000003,0.0,15.046296296296301
+skills model x scale (2 calibration runs),0.5,m7i.large,1.9675,0.28200000000000003,6.036108865534895,63.478260869565204
+skills model x scale (2 calibration runs),1.0,m7i.large,1.979,0.2,0.0,29.032258064516125
+config-only RF (new workload),0.25,m7i.large,1.381,0.236,0.0,9.259259259259256
+config-only RF (new workload),0.5,m7i.large,1.979,0.2,6.6558879008353555,15.942028985507228
+config-only RF (new workload),1.0,m7i.large,2.2925,0.187,0.0,20.645161290322566
+hardware RF (new workload),0.25,m7i.large,1.381,0.236,0.0,9.259259259259256
+hardware RF (new workload),0.5,m7i.large,1.6255000000000002,0.17250000000000001,0.0,0.0
+hardware RF (new workload),1.0,m7i.large,1.9340000000000002,0.155,0.0,0.0
+formula (2 calibration runs),0.25,m7i.large,1.6255000000000002,0.17250000000000001,5.125303152789007,-20.13888888888887
+formula (2 calibration runs),0.5,m7i.large,1.899,0.1605,2.3443815683104274,-6.95652173913045
+formula (2 calibration runs),1.0,m7i.large,1.9340000000000002,0.155,0.0,0.0
+"Smartpick as published (Eq. 4, searched)",0.25,m7i.large,1.9675,0.28200000000000003,27.24333063864186,30.55555555555558
+"Smartpick as published (Eq. 4, searched)",0.5,m7i.large,1.8439999999999999,0.27999999999999997,0.0,62.31884057971011
+"Smartpick as published (Eq. 4, searched)",1.0,m7i.large,3.253,0.37799999999999995,31.48746968472109,143.87096774193546
+skills model as is,0.25,t3.large,1.5055,0.24899999999999997,0.0,7.096774193548372
+skills model as is,0.5,t3.large,1.5055,0.24899999999999997,0.0,31.398416886543522
+skills model as is,1.0,t3.large,1.903,0.2,0.0,9.589041095890426
+skills model x scale (2 calibration runs),0.25,t3.large,1.5055,0.24899999999999997,0.0,7.096774193548372
+skills model x scale (2 calibration runs),0.5,t3.large,1.5055,0.24899999999999997,0.0,31.398416886543522
+skills model x scale (2 calibration runs),1.0,t3.large,1.903,0.2,0.0,9.589041095890426
+config-only RF (new workload),0.25,t3.large,1.6035,0.2325,0.0,0.0
+config-only RF (new workload),0.5,t3.large,2.6180000000000003,0.1875,29.7645600991326,-1.055408970976246
+config-only RF (new workload),1.0,t3.large,3.6265,0.185,34.81412639405206,1.3698630136986356
+hardware RF (new workload),0.25,t3.large,1.6035,0.2325,0.0,0.0
+hardware RF (new workload),0.5,t3.large,1.8504999999999998,0.1895,0.0,0.0
+hardware RF (new workload),1.0,t3.large,3.6265,0.185,34.81412639405206,1.3698630136986356
+formula (2 calibration runs),0.25,t3.large,2.041,0.31,21.397769516728626,33.33333333333333
+formula (2 calibration runs),0.5,t3.large,1.903,0.2,0.0,5.54089709762533
+formula (2 calibration runs),1.0,t3.large,2.6020000000000003,0.1825,0.0,0.0
+"Smartpick as published (Eq. 4, searched)",0.25,t3.large,1.617,0.3245,0.0,39.56989247311829
+"Smartpick as published (Eq. 4, searched)",0.5,t3.large,2.641,0.324,30.90458488228005,70.97625329815304
+"Smartpick as published (Eq. 4, searched)",1.0,t3.large,3.6475,0.187,35.59479553903346,2.465753424657535
