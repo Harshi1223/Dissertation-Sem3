@@ -21,3 +21,7 @@ lambda.zip
 *.key
 .env
 .aws/
+# Spark result files are small and safe to track
+!results/spark_runs.csv
+!results/spark_runs_cost.csv
+!results/spark_default_runs.csv
