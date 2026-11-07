@@ -22,8 +22,8 @@ N_BOOT = 3000
 
 
 def load_tokens():
-    files = sorted(glob.glob("results/v3/grid_tokens_*.csv"))
-    assert files, "no results/v3/grid_tokens_*.csv found"
+    files = sorted(glob.glob("results/new/grid_tokens_*_2026*.csv") + glob.glob("results/new_v5/grid_v5tokens_*.csv"))
+    assert files, "no results/new/grid_tokens_*_2026*.csv found"
     df = pd.concat([pd.read_csv(f) for f in files], ignore_index=True)
     assert df["hash_ok"].astype(str).eq("True").all(), "a run failed its hash check"
     g = df.groupby(["ec2_type"] + sp.cfg, as_index=False).agg(

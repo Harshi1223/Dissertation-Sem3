@@ -1,0 +1,7 @@
+features,training data,mean,std
+config features,100 rows,18.02,12.24
+config features,100 rows x10 (+/-5%),18.78,11.44
+config features,full grid,15.76,14.61
+hardware features,100 rows,16.05,12.69
+hardware features,100 rows x10 (+/-5%),15.19,12.52
+hardware features,full grid,11.31,16.93

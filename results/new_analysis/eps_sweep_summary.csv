@@ -1,0 +1,19 @@
+method,eps,wall_s,cost_x1000,overrun_pct,cost_regret_pct
+Cheapest within bound (hardware RF),0.0,6.748,2.212,4.347,4.84
+Cheapest within bound (hardware RF),0.1,7.067,1.787,1.429,4.69
+Cheapest within bound (hardware RF),0.2,7.831,1.742,4.404,6.023
+Cheapest within bound (hardware RF),0.3,7.765,1.688,2.013,4.469
+Cheapest within bound (hardware RF),0.4,7.963,1.671,1.198,4.17
+Cheapest within bound (hardware RF),0.5,8.603,1.624,2.424,4.362
+Cheapest within bound (hardware RF),0.6,9.139,1.606,1.382,4.287
+Cheapest within bound (hardware RF),0.7,9.696,1.566,0.435,3.437
+Cheapest within bound (hardware RF),0.8,9.838,1.562,0.0,4.459
+Smartpick (RF + GP/PI + Eq. 4),0.0,6.801,2.342,5.224,11.142
+Smartpick (RF + GP/PI + Eq. 4),0.1,7.2,1.77,3.049,4.275
+Smartpick (RF + GP/PI + Eq. 4),0.2,7.73,1.849,1.665,12.726
+Smartpick (RF + GP/PI + Eq. 4),0.3,8.694,1.935,8.759,20.22
+Smartpick (RF + GP/PI + Eq. 4),0.4,8.672,1.867,4.904,16.244
+Smartpick (RF + GP/PI + Eq. 4),0.5,8.672,1.867,2.35,19.319
+Smartpick (RF + GP/PI + Eq. 4),0.6,8.672,1.867,1.31,20.49
+Smartpick (RF + GP/PI + Eq. 4),0.7,8.963,1.873,0.44,23.015
+Smartpick (RF + GP/PI + Eq. 4),0.8,10.724,2.042,3.966,37.013

@@ -25,3 +25,6 @@ lambda.zip
 !results/spark_runs.csv
 !results/spark_runs_cost.csv
 !results/spark_default_runs.csv
+
+data/sample_postings*.csv
+results/new_analysis/*.log

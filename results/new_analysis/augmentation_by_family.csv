@@ -1,0 +1,331 @@
+family,features,training data,seed,wall_mape
+c5,config features,100 rows,0,8.732625264917552
+c5,config features,100 rows x10 (+/-5%),0,10.825663855344557
+c5,config features,full grid,0,3.3141699089607215
+c5,config features,100 rows,1,9.136963153631267
+c5,config features,100 rows x10 (+/-5%),1,10.17715015166785
+c5,config features,full grid,1,3.3721603615604048
+c5,config features,100 rows,2,8.863220912312789
+c5,config features,100 rows x10 (+/-5%),2,11.883422808136334
+c5,config features,full grid,2,3.3348333852389453
+c5,config features,100 rows,3,8.142239589830796
+c5,config features,100 rows x10 (+/-5%),3,9.935099736373521
+c5,config features,full grid,3,3.2992790684272038
+c5,config features,100 rows,4,8.326891293994496
+c5,config features,100 rows x10 (+/-5%),4,9.467198229861056
+c5,config features,full grid,4,3.187261883514817
+c5,hardware features,100 rows,0,7.811960695187568
+c5,hardware features,100 rows x10 (+/-5%),0,10.427582894874298
+c5,hardware features,full grid,0,5.883833194699619
+c5,hardware features,100 rows,1,8.084073137556468
+c5,hardware features,100 rows x10 (+/-5%),1,7.75426732659353
+c5,hardware features,full grid,1,5.913303039211437
+c5,hardware features,100 rows,2,5.519217777069963
+c5,hardware features,100 rows x10 (+/-5%),2,6.053760554497672
+c5,hardware features,full grid,2,5.996844132238171
+c5,hardware features,100 rows,3,6.735675931937624
+c5,hardware features,100 rows x10 (+/-5%),3,8.220434896786042
+c5,hardware features,full grid,3,5.863562539756022
+c5,hardware features,100 rows,4,7.432794815090839
+c5,hardware features,100 rows x10 (+/-5%),4,6.422540121865924
+c5,hardware features,full grid,4,5.922161525088803
+c6i,config features,100 rows,0,8.434547349473677
+c6i,config features,100 rows x10 (+/-5%),0,10.83724436878795
+c6i,config features,full grid,0,2.765058095076106
+c6i,config features,100 rows,1,9.142954715395549
+c6i,config features,100 rows x10 (+/-5%),1,10.474740343132206
+c6i,config features,full grid,1,2.589525460329468
+c6i,config features,100 rows,2,9.501675131484195
+c6i,config features,100 rows x10 (+/-5%),2,12.596662256545239
+c6i,config features,full grid,2,2.7800845864559323
+c6i,config features,100 rows,3,8.788527093527883
+c6i,config features,100 rows x10 (+/-5%),3,10.43635240222094
+c6i,config features,full grid,3,2.7075686220163413
+c6i,config features,100 rows,4,8.65088879380829
+c6i,config features,100 rows x10 (+/-5%),4,9.368543010394344
+c6i,config features,full grid,4,2.78124489322081
+c6i,hardware features,100 rows,0,8.66761867022653
+c6i,hardware features,100 rows x10 (+/-5%),0,10.653104422213225
+c6i,hardware features,full grid,0,1.0663656820062195
+c6i,hardware features,100 rows,1,8.724187493697016
+c6i,hardware features,100 rows x10 (+/-5%),1,6.755230105938318
+c6i,hardware features,full grid,1,1.066112407186727
+c6i,hardware features,100 rows,2,10.707246060831622
+c6i,hardware features,100 rows x10 (+/-5%),2,15.86329911892517
+c6i,hardware features,full grid,2,1.0927788125372604
+c6i,hardware features,100 rows,3,6.321806147249285
+c6i,hardware features,100 rows x10 (+/-5%),3,6.259727101292982
+c6i,hardware features,full grid,3,1.0258380865713617
+c6i,hardware features,100 rows,4,8.348434130255402
+c6i,hardware features,100 rows x10 (+/-5%),4,9.041799378867204
+c6i,hardware features,full grid,4,1.3299921268372508
+c7a,config features,100 rows,0,45.8332923953329
+c7a,config features,100 rows x10 (+/-5%),0,46.38260043671457
+c7a,config features,full grid,0,49.3525208790522
+c7a,config features,100 rows,1,43.58170085865083
+c7a,config features,100 rows x10 (+/-5%),1,41.569343867305044
+c7a,config features,full grid,1,49.25292274707434
+c7a,config features,100 rows,2,50.467539375914704
+c7a,config features,100 rows x10 (+/-5%),2,49.00705288378708
+c7a,config features,full grid,2,49.43685294889469
+c7a,config features,100 rows,3,47.743847177944495
+c7a,config features,100 rows x10 (+/-5%),3,45.99113507946095
+c7a,config features,full grid,3,49.25026728480535
+c7a,config features,100 rows,4,52.21666979195888
+c7a,config features,100 rows x10 (+/-5%),4,52.263081741507534
+c7a,config features,full grid,4,49.55843585031457
+c7a,hardware features,100 rows,0,65.04002318317403
+c7a,hardware features,100 rows x10 (+/-5%),0,68.57077598404942
+c7a,hardware features,full grid,0,63.0204668519829
+c7a,hardware features,100 rows,1,51.45422760924507
+c7a,hardware features,100 rows x10 (+/-5%),1,47.40507079977378
+c7a,hardware features,full grid,1,65.0603153154646
+c7a,hardware features,100 rows,2,41.58872806918705
+c7a,hardware features,100 rows x10 (+/-5%),2,39.19123240390247
+c7a,hardware features,full grid,2,63.869747972450185
+c7a,hardware features,100 rows,3,49.40805115276417
+c7a,hardware features,100 rows x10 (+/-5%),3,53.531804137818575
+c7a,hardware features,full grid,3,63.72203956774938
+c7a,hardware features,100 rows,4,57.43575090441979
+c7a,hardware features,100 rows x10 (+/-5%),4,48.932329328731875
+c7a,hardware features,full grid,4,61.18413158560736
+c7i,config features,100 rows,0,20.766152275332082
+c7i,config features,100 rows x10 (+/-5%),0,22.898679923079897
+c7i,config features,full grid,0,22.55821132348655
+c7i,config features,100 rows,1,18.98408256647281
+c7i,config features,100 rows x10 (+/-5%),1,18.298759144166592
+c7i,config features,full grid,1,22.461231775238723
+c7i,config features,100 rows,2,23.192302843817615
+c7i,config features,100 rows x10 (+/-5%),2,23.58530308459002
+c7i,config features,full grid,2,22.662059708382856
+c7i,config features,100 rows,3,21.566780467721646
+c7i,config features,100 rows x10 (+/-5%),3,21.774789427991948
+c7i,config features,full grid,3,22.532707313784194
+c7i,config features,100 rows,4,24.606143123188136
+c7i,config features,100 rows x10 (+/-5%),4,24.963373153737383
+c7i,config features,full grid,4,22.760911880108157
+c7i,hardware features,100 rows,0,11.962799639787328
+c7i,hardware features,100 rows x10 (+/-5%),0,12.843271455012989
+c7i,hardware features,full grid,0,7.466172093796067
+c7i,hardware features,100 rows,1,13.158752694769879
+c7i,hardware features,100 rows x10 (+/-5%),1,13.886184339041868
+c7i,hardware features,full grid,1,7.862425554892625
+c7i,hardware features,100 rows,2,13.785789852094682
+c7i,hardware features,100 rows x10 (+/-5%),2,11.563975574534108
+c7i,hardware features,full grid,2,7.42993211372741
+c7i,hardware features,100 rows,3,9.466730956051428
+c7i,hardware features,100 rows x10 (+/-5%),3,14.749001356345387
+c7i,hardware features,full grid,3,8.021807268513232
+c7i,hardware features,100 rows,4,13.89187088289152
+c7i,hardware features,100 rows x10 (+/-5%),4,13.23227129065362
+c7i,hardware features,full grid,4,7.394656265325829
+c8i,config features,100 rows,0,32.03336380829143
+c8i,config features,100 rows x10 (+/-5%),0,33.60327307367091
+c8i,config features,full grid,0,33.85938672551194
+c8i,config features,100 rows,1,29.840544888135934
+c8i,config features,100 rows x10 (+/-5%),1,28.101052213978782
+c8i,config features,full grid,1,33.77477405643582
+c8i,config features,100 rows,2,34.41817699594908
+c8i,config features,100 rows x10 (+/-5%),2,33.07673042733661
+c8i,config features,full grid,2,33.99253670768147
+c8i,config features,100 rows,3,32.74864023220632
+c8i,config features,100 rows x10 (+/-5%),3,31.234097780325897
+c8i,config features,full grid,3,33.85377013807378
+c8i,config features,100 rows,4,36.28428238088943
+c8i,config features,100 rows x10 (+/-5%),4,36.405141417429945
+c8i,config features,full grid,4,34.109212747353666
+c8i,hardware features,100 rows,0,20.616374580409893
+c8i,hardware features,100 rows x10 (+/-5%),0,15.069338602833513
+c8i,hardware features,full grid,0,8.831718916152631
+c8i,hardware features,100 rows,1,20.14038518767168
+c8i,hardware features,100 rows x10 (+/-5%),1,15.37828068312698
+c8i,hardware features,full grid,1,8.912582621131165
+c8i,hardware features,100 rows,2,22.002505394457554
+c8i,hardware features,100 rows x10 (+/-5%),2,18.364329642379793
+c8i,hardware features,full grid,2,8.67766544658599
+c8i,hardware features,100 rows,3,18.971216560967974
+c8i,hardware features,100 rows x10 (+/-5%),3,12.785296176987126
+c8i,hardware features,full grid,3,8.642089827708073
+c8i,hardware features,100 rows,4,20.004460538683748
+c8i,hardware features,100 rows x10 (+/-5%),4,14.74248413236687
+c8i,hardware features,full grid,4,8.751877280440528
+m5,config features,100 rows,0,10.209031231414317
+m5,config features,100 rows x10 (+/-5%),0,10.367228961517608
+m5,config features,full grid,0,7.9795583440557785
+m5,config features,100 rows,1,12.41282047504113
+m5,config features,100 rows x10 (+/-5%),1,12.54746844663805
+m5,config features,full grid,1,8.010707274981838
+m5,config features,100 rows,2,9.263754920239386
+m5,config features,100 rows x10 (+/-5%),2,11.821419667206955
+m5,config features,full grid,2,7.962273584516624
+m5,config features,100 rows,3,12.380098454268092
+m5,config features,100 rows x10 (+/-5%),3,14.389869546334042
+m5,config features,full grid,3,8.02325547831502
+m5,config features,100 rows,4,9.781639398330112
+m5,config features,100 rows x10 (+/-5%),4,10.271098891895928
+m5,config features,full grid,4,7.947498707590063
+m5,hardware features,100 rows,0,11.930799190117506
+m5,hardware features,100 rows x10 (+/-5%),0,9.434157703546443
+m5,hardware features,full grid,0,6.041560359031415
+m5,hardware features,100 rows,1,11.689027240704508
+m5,hardware features,100 rows x10 (+/-5%),1,9.781542000929392
+m5,hardware features,full grid,1,6.089400082466003
+m5,hardware features,100 rows,2,11.205909595942213
+m5,hardware features,100 rows x10 (+/-5%),2,11.747823463906428
+m5,hardware features,full grid,2,5.983110685310097
+m5,hardware features,100 rows,3,11.4357603814504
+m5,hardware features,100 rows x10 (+/-5%),3,10.62882106629531
+m5,hardware features,full grid,3,6.096310490947553
+m5,hardware features,100 rows,4,11.32803713976767
+m5,hardware features,100 rows x10 (+/-5%),4,8.519793250767345
+m5,hardware features,full grid,4,6.123995044039118
+m6i,config features,100 rows,0,6.514808965290972
+m6i,config features,100 rows x10 (+/-5%),0,8.917812360207547
+m6i,config features,full grid,0,2.5510992482451713
+m6i,config features,100 rows,1,9.37787342632582
+m6i,config features,100 rows x10 (+/-5%),1,9.778631213311957
+m6i,config features,full grid,1,2.4601242367149574
+m6i,config features,100 rows,2,8.782099235463804
+m6i,config features,100 rows x10 (+/-5%),2,12.124410629725006
+m6i,config features,full grid,2,2.5675382725571487
+m6i,config features,100 rows,3,9.474577226528668
+m6i,config features,100 rows x10 (+/-5%),3,12.364328366487747
+m6i,config features,full grid,3,2.556592177261229
+m6i,config features,100 rows,4,7.7858215334199485
+m6i,config features,100 rows x10 (+/-5%),4,8.323392653434793
+m6i,config features,full grid,4,2.602246016606479
+m6i,hardware features,100 rows,0,6.906817444603955
+m6i,hardware features,100 rows x10 (+/-5%),0,7.854906326181572
+m6i,hardware features,full grid,0,1.184462619070159
+m6i,hardware features,100 rows,1,10.421863771417716
+m6i,hardware features,100 rows x10 (+/-5%),1,6.5208627766779035
+m6i,hardware features,full grid,1,1.1093844603878513
+m6i,hardware features,100 rows,2,10.775221792767638
+m6i,hardware features,100 rows x10 (+/-5%),2,9.998203760857342
+m6i,hardware features,full grid,2,1.2306868891614904
+m6i,hardware features,100 rows,3,8.796813269517145
+m6i,hardware features,100 rows x10 (+/-5%),3,5.698927280975666
+m6i,hardware features,full grid,3,1.2956701142390432
+m6i,hardware features,100 rows,4,9.939892168066851
+m6i,hardware features,100 rows x10 (+/-5%),4,4.03277796393804
+m6i,hardware features,full grid,4,1.1538011513266637
+m7i,config features,100 rows,0,19.053994392781192
+m7i,config features,100 rows x10 (+/-5%),0,20.885063973802758
+m7i,config features,full grid,0,21.176145181819336
+m7i,config features,100 rows,1,20.54543847018713
+m7i,config features,100 rows x10 (+/-5%),1,20.21552828296592
+m7i,config features,full grid,1,21.130792274623865
+m7i,config features,100 rows,2,22.26957440462054
+m7i,config features,100 rows x10 (+/-5%),2,22.520142918607217
+m7i,config features,full grid,2,21.21097509916346
+m7i,config features,100 rows,3,17.03640596186982
+m7i,config features,100 rows x10 (+/-5%),3,17.60116509275826
+m7i,config features,full grid,3,21.163271568583987
+m7i,config features,100 rows,4,22.32413802601548
+m7i,config features,100 rows x10 (+/-5%),4,22.678054331465493
+m7i,config features,full grid,4,21.250359173726906
+m7i,hardware features,100 rows,0,11.536941490764773
+m7i,hardware features,100 rows x10 (+/-5%),0,13.35718648647299
+m7i,hardware features,full grid,0,10.322284519481826
+m7i,hardware features,100 rows,1,16.418900000549947
+m7i,hardware features,100 rows x10 (+/-5%),1,17.50454574494573
+m7i,hardware features,full grid,1,9.92576713703603
+m7i,hardware features,100 rows,2,8.289966692119151
+m7i,hardware features,100 rows x10 (+/-5%),2,15.952346612373294
+m7i,hardware features,full grid,2,9.789146087984438
+m7i,hardware features,100 rows,3,13.732227423738452
+m7i,hardware features,100 rows x10 (+/-5%),3,13.041386478014626
+m7i,hardware features,full grid,3,10.29746917886557
+m7i,hardware features,100 rows,4,17.766841750773803
+m7i,hardware features,100 rows x10 (+/-5%),4,10.385438483481382
+m7i,hardware features,full grid,4,10.512687047292232
+r6i,config features,100 rows,0,7.074103238373426
+r6i,config features,100 rows x10 (+/-5%),0,9.580796717352008
+r6i,config features,full grid,0,2.61451897801238
+r6i,config features,100 rows,1,7.224346866723817
+r6i,config features,100 rows x10 (+/-5%),1,6.846580986572097
+r6i,config features,full grid,1,2.542260547582552
+r6i,config features,100 rows,2,9.06936617962383
+r6i,config features,100 rows x10 (+/-5%),2,11.959125034009176
+r6i,config features,full grid,2,2.6131555922437384
+r6i,config features,100 rows,3,9.107251313967318
+r6i,config features,100 rows x10 (+/-5%),3,11.992910503163486
+r6i,config features,full grid,3,2.567752010738272
+r6i,config features,100 rows,4,8.565478533230008
+r6i,config features,100 rows x10 (+/-5%),4,9.518584147704932
+r6i,config features,full grid,4,2.628697068438596
+r6i,hardware features,100 rows,0,8.877663187310937
+r6i,hardware features,100 rows x10 (+/-5%),0,9.6805680584312
+r6i,hardware features,full grid,0,3.213952585657736
+r6i,hardware features,100 rows,1,12.32390652504466
+r6i,hardware features,100 rows x10 (+/-5%),1,8.679429289871523
+r6i,hardware features,full grid,1,2.9127215834535582
+r6i,hardware features,100 rows,2,7.325424364807952
+r6i,hardware features,100 rows x10 (+/-5%),2,11.947876950473786
+r6i,hardware features,full grid,2,3.062543637368991
+r6i,hardware features,100 rows,3,11.003113833606328
+r6i,hardware features,100 rows x10 (+/-5%),3,12.728350651348098
+r6i,hardware features,full grid,3,3.463197716104326
+r6i,hardware features,100 rows,4,8.736965350607095
+r6i,hardware features,100 rows x10 (+/-5%),4,6.7705769909077755
+r6i,hardware features,full grid,4,3.6038354299513036
+t3,config features,100 rows,0,11.481519662257776
+t3,config features,100 rows x10 (+/-5%),0,12.88376185222441
+t3,config features,full grid,0,9.95448310781815
+t3,config features,100 rows,1,11.095007922879953
+t3,config features,100 rows x10 (+/-5%),1,11.41341275071927
+t3,config features,full grid,1,9.909460580109304
+t3,config features,100 rows,2,14.01308726005088
+t3,config features,100 rows x10 (+/-5%),2,14.846604272415037
+t3,config features,full grid,2,9.91763816187011
+t3,config features,100 rows,3,11.797573515809978
+t3,config features,100 rows x10 (+/-5%),3,11.762837341219333
+t3,config features,full grid,3,9.96650655117293
+t3,config features,100 rows,4,12.211175852072154
+t3,config features,100 rows x10 (+/-5%),4,12.177028580912532
+t3,config features,full grid,4,9.944923589617662
+t3,hardware features,100 rows,0,15.520241546728863
+t3,hardware features,100 rows x10 (+/-5%),0,21.249969605680764
+t3,hardware features,full grid,0,5.2651666458608215
+t3,hardware features,100 rows,1,16.22210334703712
+t3,hardware features,100 rows x10 (+/-5%),1,21.074202957201447
+t3,hardware features,full grid,1,5.477333288931623
+t3,hardware features,100 rows,2,11.164431560698125
+t3,hardware features,100 rows x10 (+/-5%),2,8.815808021846815
+t3,hardware features,full grid,2,5.397784759644457
+t3,hardware features,100 rows,3,15.773928159384617
+t3,hardware features,100 rows x10 (+/-5%),3,12.799640867106632
+t3,hardware features,full grid,3,5.469891030628327
+t3,hardware features,100 rows,4,20.216168205290657
+t3,hardware features,100 rows x10 (+/-5%),4,11.36229274893424
+t3,hardware features,full grid,4,5.569784788100984
+t3a,config features,100 rows,0,17.841329071362335
+t3a,config features,100 rows x10 (+/-5%),0,17.571740865543774
+t3a,config features,full grid,0,17.241170471113268
+t3a,config features,100 rows,1,16.907238719297393
+t3a,config features,100 rows x10 (+/-5%),1,16.46188630301007
+t3a,config features,full grid,1,17.227264069547253
+t3a,config features,100 rows,2,17.893384090104682
+t3a,config features,100 rows x10 (+/-5%),2,17.971200883060988
+t3a,config features,full grid,2,17.217754358259775
+t3a,config features,100 rows,3,19.711321757680075
+t3a,config features,100 rows x10 (+/-5%),3,19.591181625515624
+t3a,config features,full grid,3,17.27351669114447
+t3a,config features,100 rows,4,17.829126943235927
+t3a,config features,100 rows x10 (+/-5%),4,18.23242743719439
+t3a,config features,full grid,4,17.24134283407669
+t3a,hardware features,100 rows,0,15.247706088293853
+t3a,hardware features,100 rows x10 (+/-5%),0,13.939974452095313
+t3a,hardware features,full grid,0,11.491886787040572
+t3a,hardware features,100 rows,1,16.51059265023113
+t3a,hardware features,100 rows x10 (+/-5%),1,15.323003238306757
+t3a,hardware features,full grid,1,11.205739728912675
+t3a,hardware features,100 rows,2,13.977798818376938
+t3a,hardware features,100 rows x10 (+/-5%),2,11.438494310540538
+t3a,hardware features,full grid,2,11.42768827014113
+t3a,hardware features,100 rows,3,14.848021604858669
+t3a,hardware features,100 rows x10 (+/-5%),3,14.624860102396283
+t3a,hardware features,full grid,3,11.439611294306552
+t3a,hardware features,100 rows,4,15.62603085735304
+t3a,hardware features,100 rows x10 (+/-5%),4,12.971212972290097
+t3a,hardware features,full grid,4,11.716270885696488

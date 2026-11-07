@@ -59,8 +59,8 @@ def choose(tvm, tsl, tcold, c_vm_w, thr):
 
 def load_all():
     rows = []
-    for wl, pats in (("skills", ["results/grid_t3*_2026*.csv", "results/v2/grid_*_2026*.csv"]),
-                     ("tokens", ["results/v3/grid_tokens_*_2026*.csv"])):
+    for wl, pats in (("skills", ["results/new/grid_t3*_2026*.csv", "results/new/grid_[cmr]*_2026*.csv", "results/new_v5/grid_v5_*.csv"]),
+                     ("tokens", ["results/new/grid_tokens_*_2026*.csv", "results/new_v5/grid_v5tokens_*.csv"])):
         files = sorted(sum((glob.glob(p) for p in pats), []))
         for f in files:
             d = pd.read_csv(f)

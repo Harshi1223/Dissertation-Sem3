@@ -33,13 +33,16 @@ def find(s, share, nsl, mem):
     return int(np.where(q.values)[0][0]) if q.any() else None
 
 
+import os
+N_SEEDS = int(os.environ.get("SMARTPICK_SEEDS", "10"))   # independent GP/PI searches per type
+
+
 def main():
     g = em.add_energy(em.load())
     feats = pd.read_csv("data/instance_features.csv")
     g = g.merge(feats[["ec2_type", "cpu_year", "amd", "burstable", "price_hr"]], on="ec2_type", how="left")
     g["family"] = g["ec2_type"].str.split(".").str[0]
     cocoa = pd.read_csv("results/cocoa_rule.csv")
-    rng = np.random.default_rng(0)
     rows = []
     for wl in ("skills", "tokens"):
         gw = g[g.workload == wl].reset_index(drop=True)
@@ -47,7 +50,7 @@ def main():
         types = {t: s.reset_index(drop=True) for t, s in gw.groupby("ec2_type")}
         for fam in sorted(gw.family.unique()):
             tr, te = gw[gw.family != fam], gw[gw.family == fam].reset_index(drop=True)
-            fit = lambda y: RandomForestRegressor(n_estimators=100, random_state=0).fit(tr[sp.cfg], tr[y])
+            fit = lambda y: RandomForestRegressor(n_estimators=int(os.environ.get("SMARTPICK_TREES", "100")), **({"criterion": "absolute_error"} if os.environ.get("SMARTPICK_CRIT") == "mae" else {}), n_jobs=-1, random_state=0).fit(tr[sp.cfg], tr[y])
             pt, pe, pl = (fit(y).predict(te[sp.cfg]) for y in ("wall", "ec2_t", "lam_t"))
             lam_rf = fit("lam_t")
             over = (tr["wall"] - np.maximum(tr["ec2_t"], tr["lam_t"])).mean()
@@ -60,10 +63,13 @@ def main():
                 t_formula = np.maximum(e, l) + over
                 c_formula = sp.est_cost(s, e, l)
                 c_sp = sp.est_cost(s, pe[idx], pl[idx])
-                tried = sp.bayes_search(s[sp.cfg].values.astype(float), pt[idx], rng)
+                # The search starts from random points, so one draw is a noisy estimate of Smartpick's performance:
+                # run N_SEEDS independent searches and report the mean over them (one entry per seed in the list).
+                tried_all = [sp.bayes_search(s[sp.cfg].values.astype(float), pt[idx], np.random.default_rng(1000 + sd))
+                             for sd in range(N_SEEDS)]
                 for eps in sp.EPS:
                     picks[("Ours", eps, t)] = min_cost(t_formula, c_formula, eps)
-                    picks[("Smartpick-style", eps, t)] = int(tried[sp.eq4(pt[idx][tried], c_sp[tried], eps)])
+                    picks[("Smartpick-style", eps, t)] = [int(tr_[sp.eq4(pt[idx][tr_], c_sp[tr_], eps)]) for tr_ in tried_all]
         for t, s in types.items():
             w, c = s["wall"].values, s["cost"].values
             fixed = {"EC2 only": find(s, 1.0, 0, 0), "Lambda only (8x1769)": find(s, 0.0, 8, MEM),
@@ -87,8 +93,12 @@ def main():
             w, c = s["wall"].values, s["cost"].values
             ok = np.where(w <= (1 + eps) * w.min())[0]
             j = ok[np.argmin(c[ok])]
-            rows.append((wl, name, eps, t, w[k], c[k] * 1000, s["energy_wh"].values[k],
-                         max(0.0, w[k] / ((1 + eps) * w.min()) - 1) * 100, (c[k] / c[j] - 1) * 100))
+            ks = k if isinstance(k, list) else [k]          # Smartpick-style: one pick per search seed, averaged
+            rows.append((wl, name, eps, t,
+                         float(np.mean([w[x] for x in ks])), float(np.mean([c[x] * 1000 for x in ks])),
+                         float(np.mean([s["energy_wh"].values[x] for x in ks])),
+                         float(np.mean([max(0.0, w[x] / ((1 + eps) * w.min()) - 1) * 100 for x in ks])),
+                         float(np.mean([(c[x] / c[j] - 1) * 100 for x in ks]))))
     r = pd.DataFrame(rows, columns=["workload", "method", "eps", "ec2_type", "wall_s", "cost_x1000",
                                     "energy_wh_est", "overrun_%", "cost_regret_%"])
     r.to_csv("results/comparison_by_type.csv", index=False)

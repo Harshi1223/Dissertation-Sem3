@@ -1,0 +1,9 @@
+model,ec2_type,wall_mape,est_cost_mape
+config-only RF (Smartpick),c7i.large,28.959386045479945,17.10854547043559
+config-only RF (Smartpick),c7a.large,57.105349544890686,24.48539505550659
+config-only RF (Smartpick),c8i.large,40.809526528977734,20.519991216741314
+config-only RF (Smartpick),r6i.large,8.278165304715104,12.330967032678387
+hardware-aware RF,c7i.large,11.818202499301854,12.929343233562971
+hardware-aware RF,c7a.large,40.919645511825294,21.017664818410438
+hardware-aware RF,c8i.large,20.532642068279166,15.077902003600062
+hardware-aware RF,r6i.large,7.324861426460773,8.353981302659303

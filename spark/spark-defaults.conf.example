@@ -1,0 +1,13 @@
+# Copy to ~/splitserve/conf/spark-defaults.conf and replace <IP> (VM private IP) and <BUCKET>
+spark.dynamicAllocation.enabled        true
+spark.dynamicAllocation.minExecutors   0
+spark.dynamicAllocation.maxExecutors   32
+spark.shuffle.hdfs.enabled             true
+spark.shuffle.hdfs.node                hdfs://<IP>:9000
+spark.lambda.s3.bucket                 s3://<BUCKET>/splitserve
+spark.lambda.function.name             spark-lambda
+spark.lambda.classpath                 /opt/jars/*
+spark.lambda.executor.timeout          600s
+spark.lambda.concurrent.requests.max   32
+spark.driver.host                      <IP>
+spark.executor.cores                   1

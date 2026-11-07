@@ -80,10 +80,10 @@ def tradeoff(g):
 
 def space(g):
     rng = np.random.default_rng(0)
-    restricted = g[g["ec2_type"].str.startswith("t3.") & g["lambda_memory_mb"].isin([0, 1769])]
+    restricted = g[g["ec2_type"].str.startswith("t3.") & g["lambda_memory_mb"].isin([0, 2048])]
     targets = [8, 10, 15, 30]
-    print("\nRQ5: best cost (US$ x 1000, mean over 10 types) among configurations finishing within T seconds")
-    print("      restricted = t3 only, Lambda 1769 MB      expanded = all 10 types, 4 Lambda sizes")
+    print("\nRQ5: best cost (US$ x 1000, mean over all measured types) among configurations finishing within T seconds")
+    print("      restricted = t3 family only, Lambda 2048 MB (Smartpick setting)      expanded = all measured types, 5 Lambda sizes")
     out = []
     for T in targets:
         a = restricted.loc[restricted.wall <= T, "cost"].min() * 1000
@@ -108,7 +108,7 @@ def space(g):
 
 
 def noise():
-    files = sorted(glob.glob("results/grid_t3*_2026*.csv") + glob.glob("results/v2/grid_*_2026*.csv"))
+    files = sorted(glob.glob("results/new/grid_t3*_2026*.csv") + glob.glob("results/new/grid_[cmr]*_2026*.csv") + glob.glob("results/new_v5/grid_v5_*.csv"))
     df = pd.concat([pd.read_csv(f) for f in files], ignore_index=True)
     keys = ["ec2_type"] + sp.cfg
     grp = df.groupby(keys)["wall_seconds"].agg(["mean", "std", "count"]).reset_index()

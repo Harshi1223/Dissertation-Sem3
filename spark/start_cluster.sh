@@ -1,13 +1,11 @@
 #!/bin/bash
-# Run with:  source ~/scripts/start_cluster.sh
+# Run with:  source ~/scripts/start_cluster.sh   (uses the instance role, no keys)
 export JAVA_HOME=/usr/lib/jvm/java-1.8.0-amazon-corretto
 export AWS_REGION=us-east-1
 export HADOOP_HOME=$HOME/hadoop-2.7.7
 export SPLITSERVE_HOME=$HOME/splitserve
-export IP=172.31.42.98
+export IP=$(hostname -I | awk "{print \$1}")
 
-# Temporary Learner Lab credentials into this shell
-eval $(aws configure export-credentials --format env)
 
 # HDFS
 $HADOOP_HOME/sbin/hadoop-daemon.sh start namenode

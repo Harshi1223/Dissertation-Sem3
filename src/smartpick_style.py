@@ -75,7 +75,7 @@ def oracle(w, c, eps):
 
 
 def load():
-    files = sorted(glob.glob("results/grid_t3*_2026*.csv") + glob.glob("results/v2/grid_*_2026*.csv"))
+    files = sorted(glob.glob("results/new/grid_t3*_2026*.csv") + glob.glob("results/new/grid_[cmr]*_2026*.csv") + glob.glob("results/new_v5/grid_v5_*.csv"))
     df = pd.concat([pd.read_csv(f) for f in files], ignore_index=True)
     g = df.groupby(["ec2_type"] + cfg, as_index=False).agg(
         wall=("wall_seconds", "mean"), cost=("total_cost_usd", "mean"),

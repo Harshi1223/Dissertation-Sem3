@@ -1,0 +1,49 @@
+model,selector,ec2_type,eps,overrun_pct,cost_regret_pct
+config-only RF (Smartpick),Eq. 4 searched,c7i.large,0.25,6.436972005963226,21.505376344086024
+config-only RF (Smartpick),cheapest within bound,c7i.large,0.25,6.436972005963226,21.505376344086024
+config-only RF (Smartpick),Eq. 4 searched,c7i.large,0.5,0.0,0.0
+config-only RF (Smartpick),cheapest within bound,c7i.large,0.5,0.0,0.0
+config-only RF (Smartpick),Eq. 4 searched,c7i.large,1.0,9.346529733311248,39.173436948074865
+config-only RF (Smartpick),cheapest within bound,c7i.large,1.0,0.0,13.281525962557383
+config-only RF (Smartpick),Eq. 4 searched,c7a.large,0.25,6.17649561739424,35.27311674401999
+config-only RF (Smartpick),cheapest within bound,c7a.large,0.25,6.17649561739424,35.27311674401999
+config-only RF (Smartpick),Eq. 4 searched,c7a.large,0.5,0.0,67.51160299892895
+config-only RF (Smartpick),cheapest within bound,c7a.large,0.5,0.0,10.103534451981421
+config-only RF (Smartpick),Eq. 4 searched,c7a.large,1.0,0.0,121.54720279720279
+config-only RF (Smartpick),cheapest within bound,c7a.large,1.0,9.7268317589992,75.96153846153845
+config-only RF (Smartpick),Eq. 4 searched,c8i.large,0.25,3.160481690833117,31.938093563137528
+config-only RF (Smartpick),cheapest within bound,c8i.large,0.25,3.160481690833117,31.938093563137528
+config-only RF (Smartpick),Eq. 4 searched,c8i.large,0.5,0.0,7.351389377418216
+config-only RF (Smartpick),cheapest within bound,c8i.large,0.5,0.0,7.351389377418216
+config-only RF (Smartpick),Eq. 4 searched,c8i.large,1.0,0.0,109.91631799163186
+config-only RF (Smartpick),cheapest within bound,c8i.large,1.0,0.0,35.397489539748975
+config-only RF (Smartpick),Eq. 4 searched,r6i.large,0.25,0.0,17.758985200845668
+config-only RF (Smartpick),cheapest within bound,r6i.large,0.25,0.0,17.758985200845668
+config-only RF (Smartpick),Eq. 4 searched,r6i.large,0.5,0.0,27.12171549380851
+config-only RF (Smartpick),cheapest within bound,r6i.large,0.5,0.0,17.758985200845668
+config-only RF (Smartpick),Eq. 4 searched,r6i.large,1.0,0.0,31.310003096934057
+config-only RF (Smartpick),cheapest within bound,r6i.large,1.0,0.0,30.288014865283365
+hardware-aware RF,Eq. 4 searched,c7i.large,0.25,2.1036938876925593,15.31443466927338
+hardware-aware RF,cheapest within bound,c7i.large,0.25,0.0,0.0
+hardware-aware RF,Eq. 4 searched,c7i.large,0.5,0.0,15.31443466927338
+hardware-aware RF,cheapest within bound,c7i.large,0.5,0.0,0.0
+hardware-aware RF,Eq. 4 searched,c7i.large,1.0,4.165976478383304,32.60332038149063
+hardware-aware RF,cheapest within bound,c7i.large,1.0,0.0,0.0
+hardware-aware RF,Eq. 4 searched,c7a.large,0.25,6.17649561739424,35.27311674401999
+hardware-aware RF,cheapest within bound,c7a.large,0.25,6.17649561739424,35.27311674401999
+hardware-aware RF,Eq. 4 searched,c7a.large,0.5,0.0,21.99214566226346
+hardware-aware RF,cheapest within bound,c7a.large,0.5,0.0,10.103534451981421
+hardware-aware RF,Eq. 4 searched,c7a.large,1.0,0.0,60.48951048951048
+hardware-aware RF,cheapest within bound,c7a.large,1.0,0.0,29.851398601398582
+hardware-aware RF,Eq. 4 searched,c8i.large,0.25,0.0,19.13471684839958
+hardware-aware RF,cheapest within bound,c8i.large,0.25,0.0,7.351389377418216
+hardware-aware RF,Eq. 4 searched,c8i.large,0.5,0.0,19.13471684839958
+hardware-aware RF,cheapest within bound,c8i.large,0.5,0.0,7.351389377418216
+hardware-aware RF,Eq. 4 searched,c8i.large,1.0,0.0,83.47280334728036
+hardware-aware RF,cheapest within bound,c8i.large,1.0,0.0,19.707112970711304
+hardware-aware RF,Eq. 4 searched,r6i.large,0.25,0.0,6.553911205073981
+hardware-aware RF,cheapest within bound,r6i.large,0.25,0.0,17.758985200845668
+hardware-aware RF,Eq. 4 searched,r6i.large,0.5,0.0,6.553911205073981
+hardware-aware RF,cheapest within bound,r6i.large,0.5,0.0,17.758985200845668
+hardware-aware RF,Eq. 4 searched,r6i.large,1.0,0.0,9.25983276556208
+hardware-aware RF,cheapest within bound,r6i.large,1.0,0.0,0.8052028491793095

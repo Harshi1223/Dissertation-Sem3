@@ -20,8 +20,8 @@ W_VCPU = MIN_W + UTIL * (MAX_W - MIN_W)
 W_GB = 0.392
 LAMBDA_VCPU_MB = 1792.0
 EPS = [0.25, 0.5, 1.0]
-PATTERNS = (("skills", ["results/grid_t3*_2026*.csv", "results/v2/grid_*_2026*.csv"]),
-            ("tokens", ["results/v3/grid_tokens_*_2026*.csv"]))
+PATTERNS = (("skills", ["results/new/grid_t3*_2026*.csv", "results/new/grid_[cmr]*_2026*.csv", "results/new_v5/grid_v5_*.csv"]),
+            ("tokens", ["results/new/grid_tokens_*_2026*.csv", "results/new_v5/grid_v5tokens_*.csv"]))
 
 
 def load():

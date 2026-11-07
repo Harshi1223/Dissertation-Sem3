@@ -1,7 +1,7 @@
 import glob
 import pandas as pd
 
-files = sorted(glob.glob("results/grid_t3*_2026*.csv") + glob.glob("results/v2/grid_*_2026*.csv"))
+files = sorted(glob.glob("results/new/grid_t3*_2026*.csv") + glob.glob("results/new/grid_[cmr]*_2026*.csv") + glob.glob("results/new_v5/grid_v5_*.csv"))
 df = pd.concat([pd.read_csv(f) for f in files], ignore_index=True)
 df = df[df["hash_ok"] == True]
 keys = ["ec2_type", "ec2_share", "lambda_slices", "lambda_memory_mb"]
