@@ -16,7 +16,7 @@ Status updated 6 Nov 2026. Results are from `results/new_analysis/` and `results
 | Relay-instances, Smartpick-r | Relay model; real run to do | Modelled | relay_model.py | pending step 3.2 |
 | Retraining: error trigger, warm start, data burst | smartpick_retrain.py | Reproduced, run on new data | smartpick_retrain.py | trigger 0.1: time error 8.6% -> 2.1% and overrun 9.0% -> 1.1% after retraining, cost regret 9.9% -> 15.6% (quick run, 1 seed, 100 trees); trigger 0.3 never fires |
 | Similarity checker: SQL metadata, cosine similarity | Descriptor vector (log input bytes, patterns per posting, distinct keys, stages), cosine | Adapted (not SQL); only 2 workloads | smartpick_extras.py (2.12) | tokens matches skills at 0.92; matched pick within the time bound (0-5% overrun) but 19-100% cost regret; all-EC2 default overruns the bound by 33-106% |
-| Setting: t3.small, Lambda 2 GB | 14 types, five Lambda sizes incl. 2048 MB | Our extension | grids | 2048 MB delta grid pending (step 1.7) |
+| Setting: t3.small, Lambda 2 GB | 14 types, five Lambda sizes incl. 2048 MB | Our extension | grids | 2048 MB delta grid done (merged grid, 61 configs per type) |
 
 Limitations to state in the report: the similarity test has only two workloads, so the "catalog" holds one known entry; the paper does not
 publish its GP kernel or stopping details beyond the 1%/10-search rule; Redis and EBS costs are not modelled.

@@ -21,7 +21,7 @@ Prices change, so each source and check date is recorded. The cost model uses th
 | r6i.large | 0.126 | AWS Price List API, 6 Nov 2026 |
 
 ## Lambda (x86)
-- 0.0000166667 USD per GB-second; 0.0000002 USD per request (AWS Lambda pricing page, 21 Oct 2026) [recheck].
+- 0.0000166667 USD per GB-second; 0.0000002 USD per request (AWS Lambda pricing page, x86, first 6B GB-s tier; rechecked 8 Nov 2026, unchanged).
 
 ## Not included
 - EBS storage, data transfer, S3 requests, CloudWatch, and idle or boot time are excluded; cost counts compute time only. Cost Explorer is not used for the per-run figures.
