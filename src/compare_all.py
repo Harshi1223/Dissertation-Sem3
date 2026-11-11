@@ -101,7 +101,9 @@ def main():
                          float(np.mean([(c[x] / c[j] - 1) * 100 for x in ks]))))
     r = pd.DataFrame(rows, columns=["workload", "method", "eps", "ec2_type", "wall_s", "cost_x1000",
                                     "energy_wh_est", "overrun_%", "cost_regret_%"])
-    r.to_csv("results/comparison_by_type.csv", index=False)
+    OUT = os.environ.get("SMARTPICK_OUTDIR", "results")   # a separate folder keeps sensitivity runs from overwriting the main results
+    os.makedirs(OUT, exist_ok=True)
+    r.to_csv(f"{OUT}/comparison_by_type.csv", index=False)
     order = ["EC2 only", "Lambda only (8x1769)", "Fixed 50/50 (8x1769)", "Smartpick-style", "Cocoa (published)",
              "Cocoa (warm, sensitivity)", "Ours", "Best in grid"]
     m = r.groupby(["workload", "eps", "method"]).agg(
@@ -110,7 +112,7 @@ def main():
         regret_sd=("cost_regret_%", "std")).round(3).reset_index()
     m["method"] = pd.Categorical(m["method"], order, ordered=True)
     m = m.sort_values(["workload", "eps", "method"])
-    m.to_csv("results/comparison.csv", index=False)
+    m.to_csv(f"{OUT}/comparison.csv", index=False)
     for (wl, eps), d in m.groupby(["workload", "eps"]):
         print(f"\n=== {wl}, eps = {eps} (mean over EC2 types; energy is an ESTIMATE) ===")
         print(d.drop(columns=["workload", "eps"]).to_string(index=False))

@@ -8,7 +8,9 @@ import numpy as np
 import pandas as pd
 
 N = 5000
-d = pd.read_csv("results/comparison_by_type.csv")
+import os
+OUT = os.environ.get("SMARTPICK_OUTDIR", "results")
+d = pd.read_csv(f"{OUT}/comparison_by_type.csv")
 d["family"] = d["ec2_type"].str.split(".").str[0]
 rng = np.random.default_rng(0)
 rows = []
@@ -29,6 +31,6 @@ for (wl, eps), g in d.groupby(["workload", "eps"]):
                 row.update(diff_vs_ours=(v - ours[col].values).mean(), diff_lo=np.percentile(diff, 2.5), diff_hi=np.percentile(diff, 97.5))
             rows.append(row)
 r = pd.DataFrame(rows)
-r.to_csv("results/new_analysis/bootstrap_ci.csv", index=False)
+r.to_csv(("results/new_analysis" if OUT == "results" else OUT) + "/bootstrap_ci.csv", index=False)
 show = r[r.metric == "regret"][["workload", "eps", "method", "mean", "lo", "hi", "diff_vs_ours", "diff_lo", "diff_hi"]].round(2)
 print(show.to_string(index=False))

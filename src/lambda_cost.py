@@ -40,7 +40,7 @@ def main():
     t0 = int((rows[0]["start"] - datetime.timedelta(seconds=30)).timestamp() * 1000)
     events, tok = [], None
     while True:
-        kw = dict(logGroupName="/aws/lambda/splitserve-exec", startTime=t0, filterPattern="REPORT")
+        kw = dict(logGroupName="/aws/lambda/spark-lambda", startTime=t0, filterPattern="REPORT")
         if tok:
             kw["nextToken"] = tok
         resp = logs.filter_log_events(**kw)
