@@ -98,9 +98,16 @@ def main():
                          float(np.mean([w[x] for x in ks])), float(np.mean([c[x] * 1000 for x in ks])),
                          float(np.mean([s["energy_wh"].values[x] for x in ks])),
                          float(np.mean([max(0.0, w[x] / ((1 + eps) * w.min()) - 1) * 100 for x in ks])),
-                         float(np.mean([(c[x] / c[j] - 1) * 100 for x in ks]))))
+                         float(np.mean([(c[x] / c[j] - 1) * 100 for x in ks])),
+                         # feasibility: a pick is feasible if its true time is within the bound (1 + eps) x best time.
+                         # feasible_% = share of picks (over search seeds) that are feasible; regret_feasible = mean
+                         # regret over the feasible picks only (empty when none is feasible)
+                         float(np.mean([w[x] <= (1 + eps) * w.min() for x in ks]) * 100),
+                         (float(np.mean([(c[x] / c[j] - 1) * 100 for x in ks if w[x] <= (1 + eps) * w.min()]))
+                          if any(w[x] <= (1 + eps) * w.min() for x in ks) else float("nan"))))
     r = pd.DataFrame(rows, columns=["workload", "method", "eps", "ec2_type", "wall_s", "cost_x1000",
-                                    "energy_wh_est", "overrun_%", "cost_regret_%"])
+                                    "energy_wh_est", "overrun_%", "cost_regret_%", "feasible_%",
+                                    "cost_regret_feasible_%"])
     OUT = os.environ.get("SMARTPICK_OUTDIR", "results")   # a separate folder keeps sensitivity runs from overwriting the main results
     os.makedirs(OUT, exist_ok=True)
     r.to_csv(f"{OUT}/comparison_by_type.csv", index=False)
@@ -109,7 +116,8 @@ def main():
     m = r.groupby(["workload", "eps", "method"]).agg(
         types=("ec2_type", "count"), wall_s=("wall_s", "mean"), cost_x1000=("cost_x1000", "mean"),
         energy_wh_est=("energy_wh_est", "mean"), overrun=("overrun_%", "mean"), regret=("cost_regret_%", "mean"),
-        regret_sd=("cost_regret_%", "std")).round(3).reset_index()
+        regret_sd=("cost_regret_%", "std"), feasible=("feasible_%", "mean"),
+        regret_feasible=("cost_regret_feasible_%", "mean")).round(3).reset_index()
     m["method"] = pd.Categorical(m["method"], order, ordered=True)
     m = m.sort_values(["workload", "eps", "method"])
     m.to_csv(f"{OUT}/comparison.csv", index=False)

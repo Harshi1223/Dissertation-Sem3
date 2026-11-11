@@ -15,13 +15,13 @@ d["family"] = d["ec2_type"].str.split(".").str[0]
 rng = np.random.default_rng(0)
 rows = []
 for (wl, eps), g in d.groupby(["workload", "eps"]):
-    fam_means = {m: gm.groupby("family")[["cost_regret_%", "overrun_%"]].mean() for m, gm in g.groupby("method")}
+    fam_means = {m: gm.groupby("family")[["cost_regret_%", "overrun_%", "feasible_%"]].mean() for m, gm in g.groupby("method")}
     fams = sorted(g["family"].unique())
     idx = rng.integers(0, len(fams), size=(N, len(fams)))
     ours = fam_means["Ours"].loc[fams]
     for m, fm in fam_means.items():
         fm = fm.loc[fams]
-        for col, tag in (("cost_regret_%", "regret"), ("overrun_%", "overrun")):
+        for col, tag in (("cost_regret_%", "regret"), ("overrun_%", "overrun"), ("feasible_%", "feasible")):
             v = fm[col].values
             boot = v[idx].mean(1)
             lo, hi = np.percentile(boot, [2.5, 97.5])
