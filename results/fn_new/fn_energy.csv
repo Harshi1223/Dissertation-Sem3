@@ -1,0 +1,4 @@
+eps,cases,same_pick_pct,energy_change,cost_change,cheapest_saves_energy_vs_ec2only,greenest_saves_energy_vs_ec2only,corr_cost_energy
+0.25,80,35.0,-9.63,12.81,17.04,23.37,0.04
+0.5,80,26.25,-10.76,19.82,24.31,31.5,0.04
+1.0,80,27.5,-15.7,20.66,24.49,35.22,0.04

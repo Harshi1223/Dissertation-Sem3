@@ -1,0 +1,14 @@
+no stored reference for this size: the first run sets the hash, every later run must match it
+pyaes rep 1 relay: wall 1183.53s boot 78.91s cost $0.056531 (lambda 16 / vm 24)
+pyaes rep 1 keep: wall 293.35s boot 68.5s cost $0.06795 (lambda 36 / vm 4)
+pyaes rep 1 static: wall 339.85s boot 64.11s cost $0.065729 (lambda 34 / vm 6)
+pyaes rep 2 lambda: wall 337.6s boot s cost $0.067781 (lambda 40 / vm 0)
+pyaes rep 2 static: wall 346.31s boot 70.23s cost $0.065902 (lambda 34 / vm 6)
+pyaes rep 2 relay: wall 1223.33s boot 68.86s cost $0.053481 (lambda 15 / vm 25)
+pyaes rep 2 keep: wall 304.94s boot 78.16s cost $0.070131 (lambda 37 / vm 3)
+
+mode        n  boot_s  wall_s   sd    cost_x1000  lam_chunks vm_chunks  hash_ok
+lambda      2     nan   351.6  14.0     70.455       40.0      0.0  2/2
+static      2    67.2   343.1   3.2     65.816       34.0      6.0  2/2
+relay       2    73.9  1203.4  19.9     55.006       15.5     24.5  2/2
+keep        2    73.3   299.1   5.8     69.041       36.5      3.5  2/2

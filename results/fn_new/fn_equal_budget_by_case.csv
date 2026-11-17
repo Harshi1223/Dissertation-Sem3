@@ -1,0 +1,901 @@
+calibration,method,eps,function,ec2_type,feasible,regret
+full run,Ours,0.25,matmul_s,c5.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.25,matmul_s,c5.large,100.0,0.0
+full run,Smartpick-style (no measurement),0.25,matmul_s,c5.large,100.0,0.0
+full run,Ours,0.5,matmul_s,c5.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.5,matmul_s,c5.large,0.0,-12.313988095238093
+full run,Smartpick-style (no measurement),0.5,matmul_s,c5.large,0.0,-12.313988095238093
+full run,Ours,1.0,matmul_s,c5.large,100.0,0.0
+full run,Smartpick-style + same measurement,1.0,matmul_s,c5.large,100.0,6.230985915492959
+full run,Smartpick-style (no measurement),1.0,matmul_s,c5.large,100.0,6.230985915492959
+10% run,Ours,0.25,matmul_s,c5.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.25,matmul_s,c5.large,100.0,0.0
+10% run,Ours,0.5,matmul_s,c5.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.5,matmul_s,c5.large,0.0,-12.313988095238093
+10% run,Ours,1.0,matmul_s,c5.large,100.0,0.0
+10% run,Smartpick-style + same measurement,1.0,matmul_s,c5.large,100.0,6.230985915492959
+full run,Ours,0.25,matmul_s,c6i.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.25,matmul_s,c6i.large,0.0,12.33508626257034
+full run,Smartpick-style (no measurement),0.25,matmul_s,c6i.large,0.0,12.33508626257034
+full run,Ours,0.5,matmul_s,c6i.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.5,matmul_s,c6i.large,100.0,11.815856777493593
+full run,Smartpick-style (no measurement),0.5,matmul_s,c6i.large,100.0,11.815856777493593
+full run,Ours,1.0,matmul_s,c6i.large,100.0,0.0
+full run,Smartpick-style + same measurement,1.0,matmul_s,c6i.large,100.0,11.815856777493593
+full run,Smartpick-style (no measurement),1.0,matmul_s,c6i.large,100.0,11.815856777493593
+10% run,Ours,0.25,matmul_s,c6i.large,0.0,-27.853122981824885
+10% run,Smartpick-style + same measurement,0.25,matmul_s,c6i.large,0.0,12.33508626257034
+10% run,Ours,0.5,matmul_s,c6i.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.5,matmul_s,c6i.large,100.0,11.815856777493593
+10% run,Ours,1.0,matmul_s,c6i.large,100.0,0.0
+10% run,Smartpick-style + same measurement,1.0,matmul_s,c6i.large,100.0,11.815856777493593
+full run,Ours,0.25,matmul_s,c7a.large,0.0,-85.28066528066527
+full run,Smartpick-style + same measurement,0.25,matmul_s,c7a.large,0.0,57.90713790713793
+full run,Smartpick-style (no measurement),0.25,matmul_s,c7a.large,0.0,57.90713790713793
+full run,Ours,0.5,matmul_s,c7a.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.5,matmul_s,c7a.large,100.0,666.9491525423729
+full run,Smartpick-style (no measurement),0.5,matmul_s,c7a.large,100.0,666.9491525423729
+full run,Ours,1.0,matmul_s,c7a.large,100.0,0.0
+full run,Smartpick-style + same measurement,1.0,matmul_s,c7a.large,100.0,666.9491525423729
+full run,Smartpick-style (no measurement),1.0,matmul_s,c7a.large,100.0,666.9491525423729
+10% run,Ours,0.25,matmul_s,c7a.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.25,matmul_s,c7a.large,0.0,57.90713790713793
+10% run,Ours,0.5,matmul_s,c7a.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.5,matmul_s,c7a.large,100.0,666.9491525423729
+10% run,Ours,1.0,matmul_s,c7a.large,100.0,0.0
+10% run,Smartpick-style + same measurement,1.0,matmul_s,c7a.large,100.0,666.9491525423729
+full run,Ours,0.25,matmul_s,c7i.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.25,matmul_s,c7i.large,0.0,58.84418039427489
+full run,Smartpick-style (no measurement),0.25,matmul_s,c7i.large,0.0,58.84418039427489
+full run,Ours,0.5,matmul_s,c7i.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.5,matmul_s,c7i.large,100.0,14.636780988387809
+full run,Smartpick-style (no measurement),0.5,matmul_s,c7i.large,100.0,14.636780988387809
+full run,Ours,1.0,matmul_s,c7i.large,100.0,0.0
+full run,Smartpick-style + same measurement,1.0,matmul_s,c7i.large,100.0,14.636780988387809
+full run,Smartpick-style (no measurement),1.0,matmul_s,c7i.large,100.0,14.636780988387809
+10% run,Ours,0.25,matmul_s,c7i.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.25,matmul_s,c7i.large,0.0,58.84418039427489
+10% run,Ours,0.5,matmul_s,c7i.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.5,matmul_s,c7i.large,100.0,14.636780988387809
+10% run,Ours,1.0,matmul_s,c7i.large,100.0,0.0
+10% run,Smartpick-style + same measurement,1.0,matmul_s,c7i.large,100.0,14.636780988387809
+full run,Ours,0.25,matmul_s,m5.large,100.0,16.062127976190467
+full run,Smartpick-style + same measurement,0.25,matmul_s,m5.large,100.0,0.0
+full run,Smartpick-style (no measurement),0.25,matmul_s,m5.large,100.0,0.0
+full run,Ours,0.5,matmul_s,m5.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.5,matmul_s,m5.large,0.0,-9.15178571428572
+full run,Smartpick-style (no measurement),0.5,matmul_s,m5.large,0.0,-9.15178571428572
+full run,Ours,1.0,matmul_s,m5.large,100.0,0.0
+full run,Smartpick-style + same measurement,1.0,matmul_s,m5.large,0.0,-9.15178571428572
+full run,Smartpick-style (no measurement),1.0,matmul_s,m5.large,0.0,-9.15178571428572
+10% run,Ours,0.25,matmul_s,m5.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.25,matmul_s,m5.large,100.0,0.0
+10% run,Ours,0.5,matmul_s,m5.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.5,matmul_s,m5.large,0.0,-9.15178571428572
+10% run,Ours,1.0,matmul_s,m5.large,100.0,0.0
+10% run,Smartpick-style + same measurement,1.0,matmul_s,m5.large,0.0,-9.15178571428572
+full run,Ours,0.25,matmul_s,m6i.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.25,matmul_s,m6i.large,0.0,25.718562874251518
+full run,Smartpick-style (no measurement),0.25,matmul_s,m6i.large,0.0,25.718562874251518
+full run,Ours,0.5,matmul_s,m6i.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.5,matmul_s,m6i.large,100.0,13.98332264271971
+full run,Smartpick-style (no measurement),0.5,matmul_s,m6i.large,100.0,13.98332264271971
+full run,Ours,1.0,matmul_s,m6i.large,100.0,0.0
+full run,Smartpick-style + same measurement,1.0,matmul_s,m6i.large,100.0,13.98332264271971
+full run,Smartpick-style (no measurement),1.0,matmul_s,m6i.large,100.0,13.98332264271971
+10% run,Ours,0.25,matmul_s,m6i.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.25,matmul_s,m6i.large,0.0,25.718562874251518
+10% run,Ours,0.5,matmul_s,m6i.large,100.0,28.543938422065416
+10% run,Smartpick-style + same measurement,0.5,matmul_s,m6i.large,100.0,13.98332264271971
+10% run,Ours,1.0,matmul_s,m6i.large,100.0,0.0
+10% run,Smartpick-style + same measurement,1.0,matmul_s,m6i.large,100.0,13.98332264271971
+full run,Ours,0.25,matmul_s,m7i.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.25,matmul_s,m7i.large,0.0,60.122535961640914
+full run,Smartpick-style (no measurement),0.25,matmul_s,m7i.large,0.0,60.122535961640914
+full run,Ours,0.5,matmul_s,m7i.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.5,matmul_s,m7i.large,100.0,14.384656366542359
+full run,Smartpick-style (no measurement),0.5,matmul_s,m7i.large,100.0,14.384656366542359
+full run,Ours,1.0,matmul_s,m7i.large,0.0,-73.16196057538626
+full run,Smartpick-style + same measurement,1.0,matmul_s,m7i.large,100.0,14.384656366542359
+full run,Smartpick-style (no measurement),1.0,matmul_s,m7i.large,100.0,14.384656366542359
+10% run,Ours,0.25,matmul_s,m7i.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.25,matmul_s,m7i.large,0.0,60.122535961640914
+10% run,Ours,0.5,matmul_s,m7i.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.5,matmul_s,m7i.large,100.0,14.384656366542359
+10% run,Ours,1.0,matmul_s,m7i.large,0.0,-73.16196057538626
+10% run,Smartpick-style + same measurement,1.0,matmul_s,m7i.large,100.0,14.384656366542359
+full run,Ours,0.25,matmul_s,r6i.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.25,matmul_s,r6i.large,0.0,13.751530564189519
+full run,Smartpick-style (no measurement),0.25,matmul_s,r6i.large,0.0,13.751530564189519
+full run,Ours,0.5,matmul_s,r6i.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.5,matmul_s,r6i.large,100.0,9.104028863499703
+full run,Smartpick-style (no measurement),0.5,matmul_s,r6i.large,100.0,9.104028863499703
+full run,Ours,1.0,matmul_s,r6i.large,100.0,0.0
+full run,Smartpick-style + same measurement,1.0,matmul_s,r6i.large,100.0,9.104028863499703
+full run,Smartpick-style (no measurement),1.0,matmul_s,r6i.large,100.0,9.104028863499703
+10% run,Ours,0.25,matmul_s,r6i.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.25,matmul_s,r6i.large,0.0,13.751530564189519
+10% run,Ours,0.5,matmul_s,r6i.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.5,matmul_s,r6i.large,100.0,9.104028863499703
+10% run,Ours,1.0,matmul_s,r6i.large,100.0,0.0
+10% run,Smartpick-style + same measurement,1.0,matmul_s,r6i.large,100.0,9.104028863499703
+full run,Ours,0.25,matmul_s,t3.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.25,matmul_s,t3.large,0.0,-9.85347021145916
+full run,Smartpick-style (no measurement),0.25,matmul_s,t3.large,0.0,-9.85347021145916
+full run,Ours,0.5,matmul_s,t3.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.5,matmul_s,t3.large,0.0,-8.808643176951513
+full run,Smartpick-style (no measurement),0.5,matmul_s,t3.large,0.0,-8.808643176951513
+full run,Ours,1.0,matmul_s,t3.large,100.0,0.0
+full run,Smartpick-style + same measurement,1.0,matmul_s,t3.large,0.0,-8.808643176951513
+full run,Smartpick-style (no measurement),1.0,matmul_s,t3.large,0.0,-8.808643176951513
+10% run,Ours,0.25,matmul_s,t3.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.25,matmul_s,t3.large,0.0,-9.85347021145916
+10% run,Ours,0.5,matmul_s,t3.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.5,matmul_s,t3.large,0.0,-8.808643176951513
+10% run,Ours,1.0,matmul_s,t3.large,100.0,0.0
+10% run,Smartpick-style + same measurement,1.0,matmul_s,t3.large,0.0,-8.808643176951513
+full run,Ours,0.25,matmul_s,t3a.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.25,matmul_s,t3a.large,100.0,0.0
+full run,Smartpick-style (no measurement),0.25,matmul_s,t3a.large,100.0,0.0
+full run,Ours,0.5,matmul_s,t3a.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.5,matmul_s,t3a.large,0.0,-9.975357318876288
+full run,Smartpick-style (no measurement),0.5,matmul_s,t3a.large,0.0,-9.975357318876288
+full run,Ours,1.0,matmul_s,t3a.large,100.0,0.0
+full run,Smartpick-style + same measurement,1.0,matmul_s,t3a.large,0.0,13.18626843475028
+full run,Smartpick-style (no measurement),1.0,matmul_s,t3a.large,0.0,13.18626843475028
+10% run,Ours,0.25,matmul_s,t3a.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.25,matmul_s,t3a.large,100.0,0.0
+10% run,Ours,0.5,matmul_s,t3a.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.5,matmul_s,t3a.large,0.0,-9.975357318876288
+10% run,Ours,1.0,matmul_s,t3a.large,100.0,0.0
+10% run,Smartpick-style + same measurement,1.0,matmul_s,t3a.large,0.0,13.18626843475028
+full run,Ours,0.25,matmul_l,c5.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.25,matmul_l,c5.large,0.0,40.40822964950803
+full run,Smartpick-style (no measurement),0.25,matmul_l,c5.large,0.0,40.40822964950803
+full run,Ours,0.5,matmul_l,c5.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.5,matmul_l,c5.large,0.0,52.82589249410425
+full run,Smartpick-style (no measurement),0.5,matmul_l,c5.large,0.0,52.82589249410425
+full run,Ours,1.0,matmul_l,c5.large,100.0,3.4345491575634046
+full run,Smartpick-style + same measurement,1.0,matmul_l,c5.large,100.0,0.0
+full run,Smartpick-style (no measurement),1.0,matmul_l,c5.large,100.0,0.0
+10% run,Ours,0.25,matmul_l,c5.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.25,matmul_l,c5.large,0.0,40.40822964950803
+10% run,Ours,0.5,matmul_l,c5.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.5,matmul_l,c5.large,0.0,52.82589249410425
+10% run,Ours,1.0,matmul_l,c5.large,100.0,3.4345491575634046
+10% run,Smartpick-style + same measurement,1.0,matmul_l,c5.large,100.0,0.0
+full run,Ours,0.25,matmul_l,c6i.large,100.0,1.3799448022078886
+full run,Smartpick-style + same measurement,0.25,matmul_l,c6i.large,100.0,8.07058626745838
+full run,Smartpick-style (no measurement),0.25,matmul_l,c6i.large,100.0,8.07058626745838
+full run,Ours,0.5,matmul_l,c6i.large,100.0,1.3799448022078886
+full run,Smartpick-style + same measurement,0.5,matmul_l,c6i.large,100.0,29.179560090323655
+full run,Smartpick-style (no measurement),0.5,matmul_l,c6i.large,100.0,29.179560090323655
+full run,Ours,1.0,matmul_l,c6i.large,100.0,0.0
+full run,Smartpick-style + same measurement,1.0,matmul_l,c6i.large,100.0,0.0
+full run,Smartpick-style (no measurement),1.0,matmul_l,c6i.large,100.0,0.0
+10% run,Ours,0.25,matmul_l,c6i.large,100.0,1.3799448022078886
+10% run,Smartpick-style + same measurement,0.25,matmul_l,c6i.large,100.0,8.07058626745838
+10% run,Ours,0.5,matmul_l,c6i.large,0.0,-28.83666471522959
+10% run,Smartpick-style + same measurement,0.5,matmul_l,c6i.large,100.0,29.179560090323655
+10% run,Ours,1.0,matmul_l,c6i.large,100.0,0.0
+10% run,Smartpick-style + same measurement,1.0,matmul_l,c6i.large,100.0,0.0
+full run,Ours,0.25,matmul_l,c7a.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.25,matmul_l,c7a.large,0.0,90.48943270300336
+full run,Smartpick-style (no measurement),0.25,matmul_l,c7a.large,0.0,90.48943270300336
+full run,Ours,0.5,matmul_l,c7a.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.5,matmul_l,c7a.large,0.0,109.44382647385984
+full run,Smartpick-style (no measurement),0.5,matmul_l,c7a.large,0.0,109.44382647385984
+full run,Ours,1.0,matmul_l,c7a.large,100.0,0.0
+full run,Smartpick-style + same measurement,1.0,matmul_l,c7a.large,100.0,258.59593139210216
+full run,Smartpick-style (no measurement),1.0,matmul_l,c7a.large,100.0,258.59593139210216
+10% run,Ours,0.25,matmul_l,c7a.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.25,matmul_l,c7a.large,0.0,90.48943270300336
+10% run,Ours,0.5,matmul_l,c7a.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.5,matmul_l,c7a.large,0.0,109.44382647385984
+10% run,Ours,1.0,matmul_l,c7a.large,100.0,258.59593139210216
+10% run,Smartpick-style + same measurement,1.0,matmul_l,c7a.large,100.0,258.59593139210216
+full run,Ours,0.25,matmul_l,c7i.large,100.0,55.770626663440595
+full run,Smartpick-style + same measurement,0.25,matmul_l,c7i.large,0.0,105.05685942414709
+full run,Smartpick-style (no measurement),0.25,matmul_l,c7i.large,0.0,105.05685942414709
+full run,Ours,0.5,matmul_l,c7i.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.5,matmul_l,c7i.large,100.0,111.8799903218002
+full run,Smartpick-style (no measurement),0.5,matmul_l,c7i.large,100.0,111.8799903218002
+full run,Ours,1.0,matmul_l,c7i.large,100.0,0.0
+full run,Smartpick-style + same measurement,1.0,matmul_l,c7i.large,100.0,0.0
+full run,Smartpick-style (no measurement),1.0,matmul_l,c7i.large,100.0,0.0
+10% run,Ours,0.25,matmul_l,c7i.large,100.0,55.770626663440595
+10% run,Smartpick-style + same measurement,0.25,matmul_l,c7i.large,0.0,105.05685942414709
+10% run,Ours,0.5,matmul_l,c7i.large,100.0,55.770626663440595
+10% run,Smartpick-style + same measurement,0.5,matmul_l,c7i.large,100.0,111.8799903218002
+10% run,Ours,1.0,matmul_l,c7i.large,100.0,0.0
+10% run,Smartpick-style + same measurement,1.0,matmul_l,c7i.large,100.0,0.0
+full run,Ours,0.25,matmul_l,m5.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.25,matmul_l,m5.large,0.0,-7.6822348319511065
+full run,Smartpick-style (no measurement),0.25,matmul_l,m5.large,0.0,-7.6822348319511065
+full run,Ours,0.5,matmul_l,m5.large,100.0,13.026004728132378
+full run,Smartpick-style + same measurement,0.5,matmul_l,m5.large,0.0,58.494877856579954
+full run,Smartpick-style (no measurement),0.5,matmul_l,m5.large,0.0,58.494877856579954
+full run,Ours,1.0,matmul_l,m5.large,100.0,13.026004728132378
+full run,Smartpick-style + same measurement,1.0,matmul_l,m5.large,0.0,-15.169424743892822
+full run,Smartpick-style (no measurement),1.0,matmul_l,m5.large,0.0,-15.169424743892822
+10% run,Ours,0.25,matmul_l,m5.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.25,matmul_l,m5.large,0.0,-7.6822348319511065
+10% run,Ours,0.5,matmul_l,m5.large,100.0,13.026004728132378
+10% run,Smartpick-style + same measurement,0.5,matmul_l,m5.large,0.0,58.494877856579954
+10% run,Ours,1.0,matmul_l,m5.large,100.0,13.026004728132378
+10% run,Smartpick-style + same measurement,1.0,matmul_l,m5.large,0.0,-15.169424743892822
+full run,Ours,0.25,matmul_l,m6i.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.25,matmul_l,m6i.large,100.0,9.91340206185567
+full run,Smartpick-style (no measurement),0.25,matmul_l,m6i.large,100.0,9.91340206185567
+full run,Ours,0.5,matmul_l,m6i.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.5,matmul_l,m6i.large,0.0,61.7979381443299
+full run,Smartpick-style (no measurement),0.5,matmul_l,m6i.large,0.0,61.7979381443299
+full run,Ours,1.0,matmul_l,m6i.large,100.0,0.0
+full run,Smartpick-style + same measurement,1.0,matmul_l,m6i.large,100.0,0.0
+full run,Smartpick-style (no measurement),1.0,matmul_l,m6i.large,100.0,0.0
+10% run,Ours,0.25,matmul_l,m6i.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.25,matmul_l,m6i.large,100.0,9.91340206185567
+10% run,Ours,0.5,matmul_l,m6i.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.5,matmul_l,m6i.large,0.0,61.7979381443299
+10% run,Ours,1.0,matmul_l,m6i.large,100.0,0.0
+10% run,Smartpick-style + same measurement,1.0,matmul_l,m6i.large,100.0,0.0
+full run,Ours,0.25,matmul_l,m7i.large,0.0,16.808326105810934
+full run,Smartpick-style + same measurement,0.25,matmul_l,m7i.large,0.0,16.808326105810934
+full run,Smartpick-style (no measurement),0.25,matmul_l,m7i.large,0.0,16.808326105810934
+full run,Ours,0.5,matmul_l,m7i.large,100.0,0.28498427672958293
+full run,Smartpick-style + same measurement,0.5,matmul_l,m7i.large,0.0,89.92727987421387
+full run,Smartpick-style (no measurement),0.5,matmul_l,m7i.large,0.0,89.92727987421387
+full run,Ours,1.0,matmul_l,m7i.large,100.0,0.28498427672958293
+full run,Smartpick-style + same measurement,1.0,matmul_l,m7i.large,100.0,0.28498427672958293
+full run,Smartpick-style (no measurement),1.0,matmul_l,m7i.large,100.0,0.28498427672958293
+10% run,Ours,0.25,matmul_l,m7i.large,0.0,16.808326105810934
+10% run,Smartpick-style + same measurement,0.25,matmul_l,m7i.large,0.0,16.808326105810934
+10% run,Ours,0.5,matmul_l,m7i.large,100.0,0.28498427672958293
+10% run,Smartpick-style + same measurement,0.5,matmul_l,m7i.large,0.0,89.92727987421387
+10% run,Ours,1.0,matmul_l,m7i.large,100.0,0.28498427672958293
+10% run,Smartpick-style + same measurement,1.0,matmul_l,m7i.large,100.0,0.28498427672958293
+full run,Ours,0.25,matmul_l,r6i.large,100.0,6.259648039518373
+full run,Smartpick-style + same measurement,0.25,matmul_l,r6i.large,100.0,2.7786353812905284
+full run,Smartpick-style (no measurement),0.25,matmul_l,r6i.large,100.0,2.7786353812905284
+full run,Ours,0.5,matmul_l,r6i.large,100.0,6.259648039518373
+full run,Smartpick-style + same measurement,0.5,matmul_l,r6i.large,100.0,17.466810744056804
+full run,Smartpick-style (no measurement),0.5,matmul_l,r6i.large,100.0,17.466810744056804
+full run,Ours,1.0,matmul_l,r6i.large,100.0,0.0
+full run,Smartpick-style + same measurement,1.0,matmul_l,r6i.large,100.0,0.0
+full run,Smartpick-style (no measurement),1.0,matmul_l,r6i.large,100.0,0.0
+10% run,Ours,0.25,matmul_l,r6i.large,100.0,6.259648039518373
+10% run,Smartpick-style + same measurement,0.25,matmul_l,r6i.large,100.0,2.7786353812905284
+10% run,Ours,0.5,matmul_l,r6i.large,100.0,6.259648039518373
+10% run,Smartpick-style + same measurement,0.5,matmul_l,r6i.large,100.0,17.466810744056804
+10% run,Ours,1.0,matmul_l,r6i.large,100.0,0.0
+10% run,Smartpick-style + same measurement,1.0,matmul_l,r6i.large,100.0,0.0
+full run,Ours,0.25,matmul_l,t3.large,100.0,12.699794271245457
+full run,Smartpick-style + same measurement,0.25,matmul_l,t3.large,0.0,34.88684918499763
+full run,Smartpick-style (no measurement),0.25,matmul_l,t3.large,0.0,34.88684918499763
+full run,Ours,0.5,matmul_l,t3.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.5,matmul_l,t3.large,0.0,52.32631745529356
+full run,Smartpick-style (no measurement),0.5,matmul_l,t3.large,0.0,52.32631745529356
+full run,Ours,1.0,matmul_l,t3.large,100.0,0.0
+full run,Smartpick-style + same measurement,1.0,matmul_l,t3.large,0.0,-19.544231682228208
+full run,Smartpick-style (no measurement),1.0,matmul_l,t3.large,0.0,-19.544231682228208
+10% run,Ours,0.25,matmul_l,t3.large,100.0,12.699794271245457
+10% run,Smartpick-style + same measurement,0.25,matmul_l,t3.large,0.0,34.88684918499763
+10% run,Ours,0.5,matmul_l,t3.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.5,matmul_l,t3.large,0.0,52.32631745529356
+10% run,Ours,1.0,matmul_l,t3.large,100.0,0.0
+10% run,Smartpick-style + same measurement,1.0,matmul_l,t3.large,0.0,-19.544231682228208
+full run,Ours,0.25,matmul_l,t3a.large,100.0,12.354458620930053
+full run,Smartpick-style + same measurement,0.25,matmul_l,t3a.large,0.0,-9.677194450254479
+full run,Smartpick-style (no measurement),0.25,matmul_l,t3a.large,0.0,-9.677194450254479
+full run,Ours,0.5,matmul_l,t3a.large,100.0,12.354458620930053
+full run,Smartpick-style + same measurement,0.5,matmul_l,t3a.large,0.0,-7.487973227358301
+full run,Smartpick-style (no measurement),0.5,matmul_l,t3a.large,0.0,-7.487973227358301
+full run,Ours,1.0,matmul_l,t3a.large,100.0,6.037788468242344
+full run,Smartpick-style + same measurement,1.0,matmul_l,t3a.large,0.0,-12.361430663041206
+full run,Smartpick-style (no measurement),1.0,matmul_l,t3a.large,0.0,-12.361430663041206
+10% run,Ours,0.25,matmul_l,t3a.large,100.0,12.354458620930053
+10% run,Smartpick-style + same measurement,0.25,matmul_l,t3a.large,0.0,-9.677194450254479
+10% run,Ours,0.5,matmul_l,t3a.large,100.0,12.354458620930053
+10% run,Smartpick-style + same measurement,0.5,matmul_l,t3a.large,0.0,-7.487973227358301
+10% run,Ours,1.0,matmul_l,t3a.large,100.0,6.037788468242344
+10% run,Smartpick-style + same measurement,1.0,matmul_l,t3a.large,0.0,-12.361430663041206
+full run,Ours,0.25,gzip,c5.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.25,gzip,c5.large,100.0,0.0
+full run,Smartpick-style (no measurement),0.25,gzip,c5.large,100.0,0.0
+full run,Ours,0.5,gzip,c5.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.5,gzip,c5.large,100.0,0.0
+full run,Smartpick-style (no measurement),0.5,gzip,c5.large,100.0,0.0
+full run,Ours,1.0,gzip,c5.large,100.0,0.0
+full run,Smartpick-style + same measurement,1.0,gzip,c5.large,100.0,29.986890838206627
+full run,Smartpick-style (no measurement),1.0,gzip,c5.large,100.0,29.986890838206627
+10% run,Ours,0.25,gzip,c5.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.25,gzip,c5.large,100.0,0.0
+10% run,Ours,0.5,gzip,c5.large,100.0,7.999999999999985
+10% run,Smartpick-style + same measurement,0.5,gzip,c5.large,100.0,0.0
+10% run,Ours,1.0,gzip,c5.large,100.0,0.0
+10% run,Smartpick-style + same measurement,1.0,gzip,c5.large,100.0,29.986890838206627
+full run,Ours,0.25,gzip,c6i.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.25,gzip,c6i.large,100.0,0.0
+full run,Smartpick-style (no measurement),0.25,gzip,c6i.large,100.0,0.0
+full run,Ours,0.5,gzip,c6i.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.5,gzip,c6i.large,100.0,0.0
+full run,Smartpick-style (no measurement),0.5,gzip,c6i.large,100.0,0.0
+full run,Ours,1.0,gzip,c6i.large,100.0,0.0
+full run,Smartpick-style + same measurement,1.0,gzip,c6i.large,0.0,29.411727604409265
+full run,Smartpick-style (no measurement),1.0,gzip,c6i.large,0.0,29.411727604409265
+10% run,Ours,0.25,gzip,c6i.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.25,gzip,c6i.large,100.0,0.0
+10% run,Ours,0.5,gzip,c6i.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.5,gzip,c6i.large,100.0,0.0
+10% run,Ours,1.0,gzip,c6i.large,100.0,0.0
+10% run,Smartpick-style + same measurement,1.0,gzip,c6i.large,0.0,29.411727604409265
+full run,Ours,0.25,gzip,c7a.large,100.0,0.15483563601714767
+full run,Smartpick-style + same measurement,0.25,gzip,c7a.large,0.0,40.50738446879467
+full run,Smartpick-style (no measurement),0.25,gzip,c7a.large,0.0,40.50738446879467
+full run,Ours,0.5,gzip,c7a.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.5,gzip,c7a.large,100.0,48.36543558932674
+full run,Smartpick-style (no measurement),0.5,gzip,c7a.large,100.0,48.36543558932674
+full run,Ours,1.0,gzip,c7a.large,100.0,0.0
+full run,Smartpick-style + same measurement,1.0,gzip,c7a.large,0.0,103.1476102962832
+full run,Smartpick-style (no measurement),1.0,gzip,c7a.large,0.0,103.1476102962832
+10% run,Ours,0.25,gzip,c7a.large,100.0,0.15483563601714767
+10% run,Smartpick-style + same measurement,0.25,gzip,c7a.large,0.0,40.50738446879467
+10% run,Ours,0.5,gzip,c7a.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.5,gzip,c7a.large,100.0,48.36543558932674
+10% run,Ours,1.0,gzip,c7a.large,100.0,0.0
+10% run,Smartpick-style + same measurement,1.0,gzip,c7a.large,0.0,103.1476102962832
+full run,Ours,0.25,gzip,c7i.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.25,gzip,c7i.large,0.0,51.70117447632882
+full run,Smartpick-style (no measurement),0.25,gzip,c7i.large,0.0,51.70117447632882
+full run,Ours,0.5,gzip,c7i.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.5,gzip,c7i.large,100.0,5.64232957985229
+full run,Smartpick-style (no measurement),0.5,gzip,c7i.large,100.0,5.64232957985229
+full run,Ours,1.0,gzip,c7i.large,100.0,0.0
+full run,Smartpick-style + same measurement,1.0,gzip,c7i.large,0.0,77.61884807417971
+full run,Smartpick-style (no measurement),1.0,gzip,c7i.large,0.0,77.61884807417971
+10% run,Ours,0.25,gzip,c7i.large,100.0,6.29616176292529
+10% run,Smartpick-style + same measurement,0.25,gzip,c7i.large,0.0,51.70117447632882
+10% run,Ours,0.5,gzip,c7i.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.5,gzip,c7i.large,100.0,5.64232957985229
+10% run,Ours,1.0,gzip,c7i.large,100.0,30.90822634331907
+10% run,Smartpick-style + same measurement,1.0,gzip,c7i.large,0.0,77.61884807417971
+full run,Ours,0.25,gzip,m5.large,100.0,1.1369205135744354
+full run,Smartpick-style + same measurement,0.25,gzip,m5.large,100.0,1.1369205135744354
+full run,Smartpick-style (no measurement),0.25,gzip,m5.large,100.0,1.1369205135744354
+full run,Ours,0.5,gzip,m5.large,100.0,1.1369205135744354
+full run,Smartpick-style + same measurement,0.5,gzip,m5.large,0.0,-5.508183867489946
+full run,Smartpick-style (no measurement),0.5,gzip,m5.large,0.0,-5.508183867489946
+full run,Ours,1.0,gzip,m5.large,100.0,0.0
+full run,Smartpick-style + same measurement,1.0,gzip,m5.large,100.0,23.892175051838894
+full run,Smartpick-style (no measurement),1.0,gzip,m5.large,100.0,23.892175051838894
+10% run,Ours,0.25,gzip,m5.large,100.0,1.1369205135744354
+10% run,Smartpick-style + same measurement,0.25,gzip,m5.large,100.0,1.1369205135744354
+10% run,Ours,0.5,gzip,m5.large,100.0,1.1369205135744354
+10% run,Smartpick-style + same measurement,0.5,gzip,m5.large,0.0,-5.508183867489946
+10% run,Ours,1.0,gzip,m5.large,100.0,0.0
+10% run,Smartpick-style + same measurement,1.0,gzip,m5.large,100.0,23.892175051838894
+full run,Ours,0.25,gzip,m6i.large,100.0,4.377209399043447
+full run,Smartpick-style + same measurement,0.25,gzip,m6i.large,100.0,4.377209399043447
+full run,Smartpick-style (no measurement),0.25,gzip,m6i.large,100.0,4.377209399043447
+full run,Ours,0.5,gzip,m6i.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.5,gzip,m6i.large,100.0,1.468097120271028
+full run,Smartpick-style (no measurement),0.5,gzip,m6i.large,100.0,1.468097120271028
+full run,Ours,1.0,gzip,m6i.large,100.0,0.0
+full run,Smartpick-style + same measurement,1.0,gzip,m6i.large,0.0,28.201468097120248
+full run,Smartpick-style (no measurement),1.0,gzip,m6i.large,0.0,28.201468097120248
+10% run,Ours,0.25,gzip,m6i.large,100.0,4.377209399043447
+10% run,Smartpick-style + same measurement,0.25,gzip,m6i.large,100.0,4.377209399043447
+10% run,Ours,0.5,gzip,m6i.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.5,gzip,m6i.large,100.0,1.468097120271028
+10% run,Ours,1.0,gzip,m6i.large,100.0,0.0
+10% run,Smartpick-style + same measurement,1.0,gzip,m6i.large,0.0,28.201468097120248
+full run,Ours,0.25,gzip,m7i.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.25,gzip,m7i.large,100.0,21.11303060217178
+full run,Smartpick-style (no measurement),0.25,gzip,m7i.large,100.0,21.11303060217178
+full run,Ours,0.5,gzip,m7i.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.5,gzip,m7i.large,100.0,8.353899308983227
+full run,Smartpick-style (no measurement),0.5,gzip,m7i.large,100.0,8.353899308983227
+full run,Ours,1.0,gzip,m7i.large,100.0,0.0
+full run,Smartpick-style + same measurement,1.0,gzip,m7i.large,0.0,75.54783941158443
+full run,Smartpick-style (no measurement),1.0,gzip,m7i.large,0.0,75.54783941158443
+10% run,Ours,0.25,gzip,m7i.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.25,gzip,m7i.large,100.0,21.11303060217178
+10% run,Ours,0.5,gzip,m7i.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.5,gzip,m7i.large,100.0,8.353899308983227
+10% run,Ours,1.0,gzip,m7i.large,100.0,0.0
+10% run,Smartpick-style + same measurement,1.0,gzip,m7i.large,0.0,75.54783941158443
+full run,Ours,0.25,gzip,r6i.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.25,gzip,r6i.large,100.0,0.0
+full run,Smartpick-style (no measurement),0.25,gzip,r6i.large,100.0,0.0
+full run,Ours,0.5,gzip,r6i.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.5,gzip,r6i.large,100.0,8.77946684291695
+full run,Smartpick-style (no measurement),0.5,gzip,r6i.large,100.0,8.77946684291695
+full run,Ours,1.0,gzip,r6i.large,100.0,0.0
+full run,Smartpick-style + same measurement,1.0,gzip,r6i.large,0.0,32.21320775501213
+full run,Smartpick-style (no measurement),1.0,gzip,r6i.large,0.0,32.21320775501213
+10% run,Ours,0.25,gzip,r6i.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.25,gzip,r6i.large,100.0,0.0
+10% run,Ours,0.5,gzip,r6i.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.5,gzip,r6i.large,100.0,8.77946684291695
+10% run,Ours,1.0,gzip,r6i.large,100.0,0.0
+10% run,Smartpick-style + same measurement,1.0,gzip,r6i.large,0.0,32.21320775501213
+full run,Ours,0.25,gzip,t3.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.25,gzip,t3.large,100.0,0.0
+full run,Smartpick-style (no measurement),0.25,gzip,t3.large,100.0,0.0
+full run,Ours,0.5,gzip,t3.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.5,gzip,t3.large,0.0,-4.37344913151364
+full run,Smartpick-style (no measurement),0.5,gzip,t3.large,0.0,-4.37344913151364
+full run,Ours,1.0,gzip,t3.large,100.0,0.0
+full run,Smartpick-style + same measurement,1.0,gzip,t3.large,100.0,21.92970017248339
+full run,Smartpick-style (no measurement),1.0,gzip,t3.large,100.0,21.92970017248339
+10% run,Ours,0.25,gzip,t3.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.25,gzip,t3.large,100.0,0.0
+10% run,Ours,0.5,gzip,t3.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.5,gzip,t3.large,0.0,-4.37344913151364
+10% run,Ours,1.0,gzip,t3.large,100.0,0.0
+10% run,Smartpick-style + same measurement,1.0,gzip,t3.large,100.0,21.92970017248339
+full run,Ours,0.25,gzip,t3a.large,0.0,-0.38137294259331656
+full run,Smartpick-style + same measurement,0.25,gzip,t3a.large,0.0,-0.38137294259331656
+full run,Smartpick-style (no measurement),0.25,gzip,t3a.large,0.0,-0.38137294259331656
+full run,Ours,0.5,gzip,t3a.large,100.0,5.237489397794759
+full run,Smartpick-style + same measurement,0.5,gzip,t3a.large,0.0,-6.329516539440205
+full run,Smartpick-style (no measurement),0.5,gzip,t3a.large,0.0,-6.329516539440205
+full run,Ours,1.0,gzip,t3a.large,100.0,6.078098471986437
+full run,Smartpick-style + same measurement,1.0,gzip,t3a.large,100.0,0.0
+full run,Smartpick-style (no measurement),1.0,gzip,t3a.large,100.0,0.0
+10% run,Ours,0.25,gzip,t3a.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.25,gzip,t3a.large,0.0,-0.38137294259331656
+10% run,Ours,0.5,gzip,t3a.large,100.0,5.237489397794759
+10% run,Smartpick-style + same measurement,0.5,gzip,t3a.large,0.0,-6.329516539440205
+10% run,Ours,1.0,gzip,t3a.large,100.0,6.078098471986437
+10% run,Smartpick-style + same measurement,1.0,gzip,t3a.large,100.0,0.0
+full run,Ours,0.25,pyaes,c5.large,100.0,0.6769641495042
+full run,Smartpick-style + same measurement,0.25,pyaes,c5.large,100.0,10.192601067887086
+full run,Smartpick-style (no measurement),0.25,pyaes,c5.large,100.0,10.192601067887086
+full run,Ours,0.5,pyaes,c5.large,100.0,0.6769641495042
+full run,Smartpick-style + same measurement,0.5,pyaes,c5.large,0.0,-9.830282227307407
+full run,Smartpick-style (no measurement),0.5,pyaes,c5.large,0.0,-9.830282227307407
+full run,Ours,1.0,pyaes,c5.large,100.0,0.0
+full run,Smartpick-style + same measurement,1.0,pyaes,c5.large,100.0,27.886882732367564
+full run,Smartpick-style (no measurement),1.0,pyaes,c5.large,100.0,27.886882732367564
+10% run,Ours,0.25,pyaes,c5.large,100.0,0.6769641495042
+10% run,Smartpick-style + same measurement,0.25,pyaes,c5.large,100.0,10.192601067887086
+10% run,Ours,0.5,pyaes,c5.large,100.0,0.6769641495042
+10% run,Smartpick-style + same measurement,0.5,pyaes,c5.large,0.0,-9.830282227307407
+10% run,Ours,1.0,pyaes,c5.large,100.0,0.0
+10% run,Smartpick-style + same measurement,1.0,pyaes,c5.large,100.0,27.886882732367564
+full run,Ours,0.25,pyaes,c6i.large,100.0,7.0059756851432065
+full run,Smartpick-style + same measurement,0.25,pyaes,c6i.large,100.0,16.24768184628067
+full run,Smartpick-style (no measurement),0.25,pyaes,c6i.large,100.0,16.24768184628067
+full run,Ours,0.5,pyaes,c6i.large,0.0,-5.007212033793507
+full run,Smartpick-style + same measurement,0.5,pyaes,c6i.large,0.0,-5.007212033793507
+full run,Smartpick-style (no measurement),0.5,pyaes,c6i.large,0.0,-5.007212033793507
+full run,Ours,1.0,pyaes,c6i.large,100.0,0.0
+full run,Smartpick-style + same measurement,1.0,pyaes,c6i.large,100.0,31.174213665943597
+full run,Smartpick-style (no measurement),1.0,pyaes,c6i.large,100.0,31.174213665943597
+10% run,Ours,0.25,pyaes,c6i.large,100.0,7.0059756851432065
+10% run,Smartpick-style + same measurement,0.25,pyaes,c6i.large,100.0,16.24768184628067
+10% run,Ours,0.5,pyaes,c6i.large,100.0,7.0059756851432065
+10% run,Smartpick-style + same measurement,0.5,pyaes,c6i.large,0.0,-5.007212033793507
+10% run,Ours,1.0,pyaes,c6i.large,100.0,0.0
+10% run,Smartpick-style + same measurement,1.0,pyaes,c6i.large,100.0,31.174213665943597
+full run,Ours,0.25,pyaes,c7a.large,100.0,27.922462266942883
+full run,Smartpick-style + same measurement,0.25,pyaes,c7a.large,0.0,63.19917135247115
+full run,Smartpick-style (no measurement),0.25,pyaes,c7a.large,0.0,45.82716780112457
+full run,Ours,0.5,pyaes,c7a.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.5,pyaes,c7a.large,100.0,63.19917135247115
+full run,Smartpick-style (no measurement),0.5,pyaes,c7a.large,0.0,88.8132583604617
+full run,Ours,1.0,pyaes,c7a.large,100.0,0.0
+full run,Smartpick-style + same measurement,1.0,pyaes,c7a.large,0.0,84.84367860313702
+full run,Smartpick-style (no measurement),1.0,pyaes,c7a.large,0.0,84.84367860313702
+10% run,Ours,0.25,pyaes,c7a.large,100.0,27.922462266942883
+10% run,Smartpick-style + same measurement,0.25,pyaes,c7a.large,0.0,63.19917135247115
+10% run,Ours,0.5,pyaes,c7a.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.5,pyaes,c7a.large,100.0,63.19917135247115
+10% run,Ours,1.0,pyaes,c7a.large,100.0,0.0
+10% run,Smartpick-style + same measurement,1.0,pyaes,c7a.large,0.0,84.84367860313702
+full run,Ours,0.25,pyaes,c7i.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.25,pyaes,c7i.large,100.0,22.560975609756095
+full run,Smartpick-style (no measurement),0.25,pyaes,c7i.large,100.0,22.560975609756095
+full run,Ours,0.5,pyaes,c7i.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.5,pyaes,c7i.large,100.0,22.560975609756095
+full run,Smartpick-style (no measurement),0.5,pyaes,c7i.large,100.0,22.560975609756095
+full run,Ours,1.0,pyaes,c7i.large,100.0,0.0
+full run,Smartpick-style + same measurement,1.0,pyaes,c7i.large,0.0,70.132946615492
+full run,Smartpick-style (no measurement),1.0,pyaes,c7i.large,0.0,70.132946615492
+10% run,Ours,0.25,pyaes,c7i.large,100.0,18.83341003221353
+10% run,Smartpick-style + same measurement,0.25,pyaes,c7i.large,100.0,22.560975609756095
+10% run,Ours,0.5,pyaes,c7i.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.5,pyaes,c7i.large,100.0,22.560975609756095
+10% run,Ours,1.0,pyaes,c7i.large,100.0,21.31193300767622
+10% run,Smartpick-style + same measurement,1.0,pyaes,c7i.large,0.0,70.132946615492
+full run,Ours,0.25,pyaes,m5.large,100.0,8.939605341837753
+full run,Smartpick-style + same measurement,0.25,pyaes,m5.large,100.0,30.267091887582232
+full run,Smartpick-style (no measurement),0.25,pyaes,m5.large,100.0,0.0
+full run,Ours,0.5,pyaes,m5.large,100.0,8.939605341837753
+full run,Smartpick-style + same measurement,0.5,pyaes,m5.large,0.0,5.401634442894165
+full run,Smartpick-style (no measurement),0.5,pyaes,m5.large,0.0,5.401634442894165
+full run,Ours,1.0,pyaes,m5.large,100.0,0.0
+full run,Smartpick-style + same measurement,1.0,pyaes,m5.large,100.0,27.356516355381295
+full run,Smartpick-style (no measurement),1.0,pyaes,m5.large,100.0,27.356516355381295
+10% run,Ours,0.25,pyaes,m5.large,100.0,10.932828383496119
+10% run,Smartpick-style + same measurement,0.25,pyaes,m5.large,100.0,30.267091887582232
+10% run,Ours,0.5,pyaes,m5.large,100.0,8.939605341837753
+10% run,Smartpick-style + same measurement,0.5,pyaes,m5.large,0.0,5.401634442894165
+10% run,Ours,1.0,pyaes,m5.large,100.0,27.3565163553813
+10% run,Smartpick-style + same measurement,1.0,pyaes,m5.large,100.0,27.356516355381295
+full run,Ours,0.25,pyaes,m6i.large,100.0,4.484657749803311
+full run,Smartpick-style + same measurement,0.25,pyaes,m6i.large,100.0,0.0
+full run,Smartpick-style (no measurement),0.25,pyaes,m6i.large,100.0,0.0
+full run,Ours,0.5,pyaes,m6i.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.5,pyaes,m6i.large,100.0,6.944883549372949
+full run,Smartpick-style (no measurement),0.5,pyaes,m6i.large,100.0,6.944883549372949
+full run,Ours,1.0,pyaes,m6i.large,100.0,0.0
+full run,Smartpick-style + same measurement,1.0,pyaes,m6i.large,100.0,30.067657287385384
+full run,Smartpick-style (no measurement),1.0,pyaes,m6i.large,100.0,30.067657287385384
+10% run,Ours,0.25,pyaes,m6i.large,100.0,4.484657749803311
+10% run,Smartpick-style + same measurement,0.25,pyaes,m6i.large,100.0,0.0
+10% run,Ours,0.5,pyaes,m6i.large,100.0,11.961218252713657
+10% run,Smartpick-style + same measurement,0.5,pyaes,m6i.large,100.0,6.944883549372949
+10% run,Ours,1.0,pyaes,m6i.large,100.0,0.0
+10% run,Smartpick-style + same measurement,1.0,pyaes,m6i.large,100.0,30.067657287385384
+full run,Ours,0.25,pyaes,m7i.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.25,pyaes,m7i.large,100.0,7.272930398838096
+full run,Smartpick-style (no measurement),0.25,pyaes,m7i.large,100.0,7.272930398838096
+full run,Ours,0.5,pyaes,m7i.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.5,pyaes,m7i.large,100.0,7.272930398838096
+full run,Smartpick-style (no measurement),0.5,pyaes,m7i.large,100.0,35.29214612892413
+full run,Ours,1.0,pyaes,m7i.large,100.0,0.0
+full run,Smartpick-style + same measurement,1.0,pyaes,m7i.large,0.0,69.09243514871658
+full run,Smartpick-style (no measurement),1.0,pyaes,m7i.large,0.0,69.09243514871658
+10% run,Ours,0.25,pyaes,m7i.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.25,pyaes,m7i.large,100.0,7.272930398838096
+10% run,Ours,0.5,pyaes,m7i.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.5,pyaes,m7i.large,100.0,7.272930398838096
+10% run,Ours,1.0,pyaes,m7i.large,100.0,21.56729593915525
+10% run,Smartpick-style + same measurement,1.0,pyaes,m7i.large,0.0,69.09243514871658
+full run,Ours,0.25,pyaes,r6i.large,100.0,6.9477491196345165
+full run,Smartpick-style + same measurement,0.25,pyaes,r6i.large,100.0,0.0
+full run,Smartpick-style (no measurement),0.25,pyaes,r6i.large,100.0,0.0
+full run,Ours,0.5,pyaes,r6i.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.5,pyaes,r6i.large,100.0,6.182580902916501
+full run,Smartpick-style (no measurement),0.5,pyaes,r6i.large,100.0,6.182580902916501
+full run,Ours,1.0,pyaes,r6i.large,100.0,30.024920095884955
+full run,Smartpick-style + same measurement,1.0,pyaes,r6i.large,100.0,30.024920095884955
+full run,Smartpick-style (no measurement),1.0,pyaes,r6i.large,100.0,30.024920095884955
+10% run,Ours,0.25,pyaes,r6i.large,100.0,6.9477491196345165
+10% run,Smartpick-style + same measurement,0.25,pyaes,r6i.large,100.0,0.0
+10% run,Ours,0.5,pyaes,r6i.large,100.0,12.235317618857366
+10% run,Smartpick-style + same measurement,0.5,pyaes,r6i.large,100.0,6.182580902916501
+10% run,Ours,1.0,pyaes,r6i.large,100.0,30.024920095884955
+10% run,Smartpick-style + same measurement,1.0,pyaes,r6i.large,100.0,30.024920095884955
+full run,Ours,0.25,pyaes,t3.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.25,pyaes,t3.large,100.0,12.771691879673085
+full run,Smartpick-style (no measurement),0.25,pyaes,t3.large,100.0,0.0
+full run,Ours,0.5,pyaes,t3.large,100.0,2.991493835420056
+full run,Smartpick-style + same measurement,0.5,pyaes,t3.large,0.0,-2.226894772053911
+full run,Smartpick-style (no measurement),0.5,pyaes,t3.large,0.0,-2.226894772053911
+full run,Ours,1.0,pyaes,t3.large,100.0,0.0
+full run,Smartpick-style + same measurement,1.0,pyaes,t3.large,100.0,20.068771790018936
+full run,Smartpick-style (no measurement),1.0,pyaes,t3.large,100.0,20.068771790018936
+10% run,Ours,0.25,pyaes,t3.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.25,pyaes,t3.large,100.0,12.771691879673085
+10% run,Ours,0.5,pyaes,t3.large,100.0,2.991493835420056
+10% run,Smartpick-style + same measurement,0.5,pyaes,t3.large,0.0,-2.226894772053911
+10% run,Ours,1.0,pyaes,t3.large,100.0,0.0
+10% run,Smartpick-style + same measurement,1.0,pyaes,t3.large,100.0,20.068771790018936
+full run,Ours,0.25,pyaes,t3a.large,100.0,3.9259127968805263
+full run,Smartpick-style + same measurement,0.25,pyaes,t3a.large,100.0,3.925912796880526
+full run,Smartpick-style (no measurement),0.25,pyaes,t3a.large,100.0,3.925912796880526
+full run,Ours,0.5,pyaes,t3a.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.5,pyaes,t3a.large,0.0,-5.2075399847676955
+full run,Smartpick-style (no measurement),0.5,pyaes,t3a.large,0.0,-5.2075399847676955
+full run,Ours,1.0,pyaes,t3a.large,100.0,13.037357197258181
+full run,Smartpick-style + same measurement,1.0,pyaes,t3a.large,100.0,13.037357197258183
+full run,Smartpick-style (no measurement),1.0,pyaes,t3a.large,100.0,13.037357197258183
+10% run,Ours,0.25,pyaes,t3a.large,100.0,3.9259127968805263
+10% run,Smartpick-style + same measurement,0.25,pyaes,t3a.large,100.0,3.925912796880526
+10% run,Ours,0.5,pyaes,t3a.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.5,pyaes,t3a.large,0.0,-5.2075399847676955
+10% run,Ours,1.0,pyaes,t3a.large,100.0,13.037357197258181
+10% run,Smartpick-style + same measurement,1.0,pyaes,t3a.large,100.0,13.037357197258183
+full run,Ours,0.25,s3xfer,c5.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.25,s3xfer,c5.large,100.0,0.0
+full run,Smartpick-style (no measurement),0.25,s3xfer,c5.large,100.0,0.0
+full run,Ours,0.5,s3xfer,c5.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.5,s3xfer,c5.large,100.0,101.16399902113429
+full run,Smartpick-style (no measurement),0.5,s3xfer,c5.large,100.0,101.16399902113429
+full run,Ours,1.0,s3xfer,c5.large,100.0,0.0
+full run,Smartpick-style + same measurement,1.0,s3xfer,c5.large,100.0,101.16399902113429
+full run,Smartpick-style (no measurement),1.0,s3xfer,c5.large,100.0,101.16399902113429
+10% run,Ours,0.25,s3xfer,c5.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.25,s3xfer,c5.large,100.0,0.0
+10% run,Ours,0.5,s3xfer,c5.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.5,s3xfer,c5.large,100.0,101.16399902113429
+10% run,Ours,1.0,s3xfer,c5.large,100.0,0.0
+10% run,Smartpick-style + same measurement,1.0,s3xfer,c5.large,100.0,101.16399902113429
+full run,Ours,0.25,s3xfer,c6i.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.25,s3xfer,c6i.large,100.0,0.0
+full run,Smartpick-style (no measurement),0.25,s3xfer,c6i.large,100.0,0.0
+full run,Ours,0.5,s3xfer,c6i.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.5,s3xfer,c6i.large,100.0,94.58148170478688
+full run,Smartpick-style (no measurement),0.5,s3xfer,c6i.large,100.0,94.58148170478688
+full run,Ours,1.0,s3xfer,c6i.large,100.0,0.0
+full run,Smartpick-style + same measurement,1.0,s3xfer,c6i.large,100.0,94.58148170478688
+full run,Smartpick-style (no measurement),1.0,s3xfer,c6i.large,100.0,94.58148170478688
+10% run,Ours,0.25,s3xfer,c6i.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.25,s3xfer,c6i.large,100.0,0.0
+10% run,Ours,0.5,s3xfer,c6i.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.5,s3xfer,c6i.large,100.0,94.58148170478688
+10% run,Ours,1.0,s3xfer,c6i.large,100.0,0.0
+10% run,Smartpick-style + same measurement,1.0,s3xfer,c6i.large,100.0,94.58148170478688
+full run,Ours,0.25,s3xfer,c7a.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.25,s3xfer,c7a.large,100.0,0.0
+full run,Smartpick-style (no measurement),0.25,s3xfer,c7a.large,100.0,0.0
+full run,Ours,0.5,s3xfer,c7a.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.5,s3xfer,c7a.large,100.0,94.64863713035297
+full run,Smartpick-style (no measurement),0.5,s3xfer,c7a.large,100.0,94.64863713035297
+full run,Ours,1.0,s3xfer,c7a.large,100.0,0.0
+full run,Smartpick-style + same measurement,1.0,s3xfer,c7a.large,100.0,94.64863713035297
+full run,Smartpick-style (no measurement),1.0,s3xfer,c7a.large,100.0,94.64863713035297
+10% run,Ours,0.25,s3xfer,c7a.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.25,s3xfer,c7a.large,100.0,0.0
+10% run,Ours,0.5,s3xfer,c7a.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.5,s3xfer,c7a.large,100.0,94.64863713035297
+10% run,Ours,1.0,s3xfer,c7a.large,100.0,0.0
+10% run,Smartpick-style + same measurement,1.0,s3xfer,c7a.large,100.0,94.64863713035297
+full run,Ours,0.25,s3xfer,c7i.large,0.0,-20.49216629869831
+full run,Smartpick-style + same measurement,0.25,s3xfer,c7i.large,0.0,-20.49216629869831
+full run,Smartpick-style (no measurement),0.25,s3xfer,c7i.large,0.0,-20.49216629869831
+full run,Ours,0.5,s3xfer,c7i.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.5,s3xfer,c7i.large,100.0,101.03134140281101
+full run,Smartpick-style (no measurement),0.5,s3xfer,c7i.large,100.0,101.03134140281101
+full run,Ours,1.0,s3xfer,c7i.large,100.0,0.0
+full run,Smartpick-style + same measurement,1.0,s3xfer,c7i.large,100.0,101.03134140281101
+full run,Smartpick-style (no measurement),1.0,s3xfer,c7i.large,100.0,101.03134140281101
+10% run,Ours,0.25,s3xfer,c7i.large,0.0,-20.49216629869831
+10% run,Smartpick-style + same measurement,0.25,s3xfer,c7i.large,0.0,-20.49216629869831
+10% run,Ours,0.5,s3xfer,c7i.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.5,s3xfer,c7i.large,100.0,101.03134140281101
+10% run,Ours,1.0,s3xfer,c7i.large,100.0,0.0
+10% run,Smartpick-style + same measurement,1.0,s3xfer,c7i.large,100.0,101.03134140281101
+full run,Ours,0.25,s3xfer,m5.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.25,s3xfer,m5.large,100.0,0.0
+full run,Smartpick-style (no measurement),0.25,s3xfer,m5.large,100.0,0.0
+full run,Ours,0.5,s3xfer,m5.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.5,s3xfer,m5.large,100.0,91.29374186420466
+full run,Smartpick-style (no measurement),0.5,s3xfer,m5.large,100.0,91.29374186420466
+full run,Ours,1.0,s3xfer,m5.large,100.0,0.0
+full run,Smartpick-style + same measurement,1.0,s3xfer,m5.large,100.0,91.29374186420466
+full run,Smartpick-style (no measurement),1.0,s3xfer,m5.large,100.0,91.29374186420466
+10% run,Ours,0.25,s3xfer,m5.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.25,s3xfer,m5.large,100.0,0.0
+10% run,Ours,0.5,s3xfer,m5.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.5,s3xfer,m5.large,100.0,91.29374186420466
+10% run,Ours,1.0,s3xfer,m5.large,100.0,0.0
+10% run,Smartpick-style + same measurement,1.0,s3xfer,m5.large,100.0,91.29374186420466
+full run,Ours,0.25,s3xfer,m6i.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.25,s3xfer,m6i.large,100.0,0.0
+full run,Smartpick-style (no measurement),0.25,s3xfer,m6i.large,100.0,0.0
+full run,Ours,0.5,s3xfer,m6i.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.5,s3xfer,m6i.large,100.0,90.52801995252524
+full run,Smartpick-style (no measurement),0.5,s3xfer,m6i.large,100.0,90.52801995252524
+full run,Ours,1.0,s3xfer,m6i.large,100.0,0.0
+full run,Smartpick-style + same measurement,1.0,s3xfer,m6i.large,100.0,90.52801995252524
+full run,Smartpick-style (no measurement),1.0,s3xfer,m6i.large,100.0,90.52801995252524
+10% run,Ours,0.25,s3xfer,m6i.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.25,s3xfer,m6i.large,100.0,0.0
+10% run,Ours,0.5,s3xfer,m6i.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.5,s3xfer,m6i.large,100.0,90.52801995252524
+10% run,Ours,1.0,s3xfer,m6i.large,100.0,0.0
+10% run,Smartpick-style + same measurement,1.0,s3xfer,m6i.large,100.0,90.52801995252524
+full run,Ours,0.25,s3xfer,m7i.large,0.0,-26.07579105976896
+full run,Smartpick-style + same measurement,0.25,s3xfer,m7i.large,0.0,-26.07579105976896
+full run,Smartpick-style (no measurement),0.25,s3xfer,m7i.large,0.0,-26.07579105976896
+full run,Ours,0.5,s3xfer,m7i.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.5,s3xfer,m7i.large,100.0,95.6727988963925
+full run,Smartpick-style (no measurement),0.5,s3xfer,m7i.large,100.0,95.6727988963925
+full run,Ours,1.0,s3xfer,m7i.large,100.0,0.0
+full run,Smartpick-style + same measurement,1.0,s3xfer,m7i.large,100.0,95.6727988963925
+full run,Smartpick-style (no measurement),1.0,s3xfer,m7i.large,100.0,95.6727988963925
+10% run,Ours,0.25,s3xfer,m7i.large,0.0,-26.07579105976896
+10% run,Smartpick-style + same measurement,0.25,s3xfer,m7i.large,0.0,-26.07579105976896
+10% run,Ours,0.5,s3xfer,m7i.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.5,s3xfer,m7i.large,100.0,95.6727988963925
+10% run,Ours,1.0,s3xfer,m7i.large,100.0,0.0
+10% run,Smartpick-style + same measurement,1.0,s3xfer,m7i.large,100.0,95.6727988963925
+full run,Ours,0.25,s3xfer,r6i.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.25,s3xfer,r6i.large,100.0,0.0
+full run,Smartpick-style (no measurement),0.25,s3xfer,r6i.large,100.0,0.0
+full run,Ours,0.5,s3xfer,r6i.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.5,s3xfer,r6i.large,100.0,87.29439996216274
+full run,Smartpick-style (no measurement),0.5,s3xfer,r6i.large,100.0,87.29439996216274
+full run,Ours,1.0,s3xfer,r6i.large,100.0,0.0
+full run,Smartpick-style + same measurement,1.0,s3xfer,r6i.large,100.0,87.29439996216274
+full run,Smartpick-style (no measurement),1.0,s3xfer,r6i.large,100.0,87.29439996216274
+10% run,Ours,0.25,s3xfer,r6i.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.25,s3xfer,r6i.large,100.0,0.0
+10% run,Ours,0.5,s3xfer,r6i.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.5,s3xfer,r6i.large,100.0,87.29439996216274
+10% run,Ours,1.0,s3xfer,r6i.large,100.0,0.0
+10% run,Smartpick-style + same measurement,1.0,s3xfer,r6i.large,100.0,87.29439996216274
+full run,Ours,0.25,s3xfer,t3.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.25,s3xfer,t3.large,100.0,0.0
+full run,Smartpick-style (no measurement),0.25,s3xfer,t3.large,100.0,0.0
+full run,Ours,0.5,s3xfer,t3.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.5,s3xfer,t3.large,100.0,92.04329267317873
+full run,Smartpick-style (no measurement),0.5,s3xfer,t3.large,100.0,92.04329267317873
+full run,Ours,1.0,s3xfer,t3.large,100.0,0.0
+full run,Smartpick-style + same measurement,1.0,s3xfer,t3.large,100.0,92.04329267317873
+full run,Smartpick-style (no measurement),1.0,s3xfer,t3.large,100.0,92.04329267317873
+10% run,Ours,0.25,s3xfer,t3.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.25,s3xfer,t3.large,100.0,0.0
+10% run,Ours,0.5,s3xfer,t3.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.5,s3xfer,t3.large,100.0,92.04329267317873
+10% run,Ours,1.0,s3xfer,t3.large,100.0,0.0
+10% run,Smartpick-style + same measurement,1.0,s3xfer,t3.large,100.0,92.04329267317873
+full run,Ours,0.25,s3xfer,t3a.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.25,s3xfer,t3a.large,100.0,0.0
+full run,Smartpick-style (no measurement),0.25,s3xfer,t3a.large,100.0,0.0
+full run,Ours,0.5,s3xfer,t3a.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.5,s3xfer,t3a.large,100.0,102.07143771303508
+full run,Smartpick-style (no measurement),0.5,s3xfer,t3a.large,100.0,102.07143771303508
+full run,Ours,1.0,s3xfer,t3a.large,100.0,0.0
+full run,Smartpick-style + same measurement,1.0,s3xfer,t3a.large,100.0,102.07143771303508
+full run,Smartpick-style (no measurement),1.0,s3xfer,t3a.large,100.0,102.07143771303508
+10% run,Ours,0.25,s3xfer,t3a.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.25,s3xfer,t3a.large,100.0,0.0
+10% run,Ours,0.5,s3xfer,t3a.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.5,s3xfer,t3a.large,100.0,102.07143771303508
+10% run,Ours,1.0,s3xfer,t3a.large,100.0,0.0
+10% run,Smartpick-style + same measurement,1.0,s3xfer,t3a.large,100.0,102.07143771303508
+full run,Ours,0.25,thumb,c5.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.25,thumb,c5.large,100.0,0.0
+full run,Smartpick-style (no measurement),0.25,thumb,c5.large,100.0,0.0
+full run,Ours,0.5,thumb,c5.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.5,thumb,c5.large,100.0,0.0
+full run,Smartpick-style (no measurement),0.5,thumb,c5.large,100.0,0.0
+full run,Ours,1.0,thumb,c5.large,100.0,7.891274418121363
+full run,Smartpick-style + same measurement,1.0,thumb,c5.large,100.0,7.891274418121364
+full run,Smartpick-style (no measurement),1.0,thumb,c5.large,100.0,7.891274418121364
+10% run,Ours,0.25,thumb,c5.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.25,thumb,c5.large,100.0,20.74629015991931
+10% run,Ours,0.5,thumb,c5.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.5,thumb,c5.large,100.0,0.0
+10% run,Ours,1.0,thumb,c5.large,100.0,7.891274418121363
+10% run,Smartpick-style + same measurement,1.0,thumb,c5.large,100.0,7.891274418121364
+full run,Ours,0.25,thumb,c6i.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.25,thumb,c6i.large,100.0,0.0
+full run,Smartpick-style (no measurement),0.25,thumb,c6i.large,100.0,0.0
+full run,Ours,0.5,thumb,c6i.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.5,thumb,c6i.large,100.0,10.19279393173198
+full run,Smartpick-style (no measurement),0.5,thumb,c6i.large,100.0,10.19279393173198
+full run,Ours,1.0,thumb,c6i.large,100.0,9.391658765276034
+full run,Smartpick-style + same measurement,1.0,thumb,c6i.large,100.0,0.0
+full run,Smartpick-style (no measurement),1.0,thumb,c6i.large,100.0,0.0
+10% run,Ours,0.25,thumb,c6i.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.25,thumb,c6i.large,100.0,0.0
+10% run,Ours,0.5,thumb,c6i.large,100.0,7.332490518331225
+10% run,Smartpick-style + same measurement,0.5,thumb,c6i.large,100.0,10.19279393173198
+10% run,Ours,1.0,thumb,c6i.large,100.0,9.391658765276034
+10% run,Smartpick-style + same measurement,1.0,thumb,c6i.large,100.0,0.0
+full run,Ours,0.25,thumb,c7a.large,0.0,-4.79962721342031
+full run,Smartpick-style + same measurement,0.25,thumb,c7a.large,0.0,24.75924200062134
+full run,Smartpick-style (no measurement),0.25,thumb,c7a.large,0.0,24.75924200062134
+full run,Ours,0.5,thumb,c7a.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.5,thumb,c7a.large,100.0,9.85478870941423
+full run,Smartpick-style (no measurement),0.5,thumb,c7a.large,100.0,9.85478870941423
+full run,Ours,1.0,thumb,c7a.large,0.0,-17.229564366128248
+full run,Smartpick-style + same measurement,1.0,thumb,c7a.large,100.0,0.0
+full run,Smartpick-style (no measurement),1.0,thumb,c7a.large,100.0,0.0
+10% run,Ours,0.25,thumb,c7a.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.25,thumb,c7a.large,0.0,24.75924200062134
+10% run,Ours,0.5,thumb,c7a.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.5,thumb,c7a.large,100.0,9.85478870941423
+10% run,Ours,1.0,thumb,c7a.large,100.0,16.70635448958504
+10% run,Smartpick-style + same measurement,1.0,thumb,c7a.large,100.0,0.0
+full run,Ours,0.25,thumb,c7i.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.25,thumb,c7i.large,100.0,25.154894671623328
+full run,Smartpick-style (no measurement),0.25,thumb,c7i.large,100.0,25.154894671623328
+full run,Ours,0.5,thumb,c7i.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.5,thumb,c7i.large,100.0,11.856010568031717
+full run,Smartpick-style (no measurement),0.5,thumb,c7i.large,100.0,11.856010568031717
+full run,Ours,1.0,thumb,c7i.large,100.0,15.222413721928696
+full run,Smartpick-style + same measurement,1.0,thumb,c7i.large,100.0,0.0
+full run,Smartpick-style (no measurement),1.0,thumb,c7i.large,100.0,0.0
+10% run,Ours,0.25,thumb,c7i.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.25,thumb,c7i.large,100.0,25.154894671623328
+10% run,Ours,0.5,thumb,c7i.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.5,thumb,c7i.large,100.0,11.856010568031717
+10% run,Ours,1.0,thumb,c7i.large,100.0,15.222413721928696
+10% run,Smartpick-style + same measurement,1.0,thumb,c7i.large,100.0,0.0
+full run,Ours,0.25,thumb,m5.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.25,thumb,m5.large,100.0,23.170904958090645
+full run,Smartpick-style (no measurement),0.25,thumb,m5.large,100.0,23.170904958090645
+full run,Ours,0.5,thumb,m5.large,0.0,0.3852820002841373
+full run,Smartpick-style + same measurement,0.5,thumb,m5.large,0.0,0.3852820002841373
+full run,Smartpick-style (no measurement),0.5,thumb,m5.large,0.0,0.3852820002841373
+full run,Ours,1.0,thumb,m5.large,100.0,5.3229989566254465
+full run,Smartpick-style + same measurement,1.0,thumb,m5.large,100.0,5.3229989566254465
+full run,Smartpick-style (no measurement),1.0,thumb,m5.large,100.0,5.3229989566254465
+10% run,Ours,0.25,thumb,m5.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.25,thumb,m5.large,100.0,23.170904958090645
+10% run,Ours,0.5,thumb,m5.large,0.0,0.3852820002841373
+10% run,Smartpick-style + same measurement,0.5,thumb,m5.large,0.0,0.3852820002841373
+10% run,Ours,1.0,thumb,m5.large,100.0,5.3229989566254465
+10% run,Smartpick-style + same measurement,1.0,thumb,m5.large,100.0,5.3229989566254465
+full run,Ours,0.25,thumb,m6i.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.25,thumb,m6i.large,100.0,23.0898533007335
+full run,Smartpick-style (no measurement),0.25,thumb,m6i.large,100.0,23.0898533007335
+full run,Ours,0.5,thumb,m6i.large,0.0,-3.789731051344747
+full run,Smartpick-style + same measurement,0.5,thumb,m6i.large,0.0,7.978606356968231
+full run,Smartpick-style (no measurement),0.5,thumb,m6i.large,0.0,7.978606356968231
+full run,Ours,1.0,thumb,m6i.large,100.0,12.231893265565464
+full run,Smartpick-style + same measurement,1.0,thumb,m6i.large,100.0,12.231893265565464
+full run,Smartpick-style (no measurement),1.0,thumb,m6i.large,100.0,12.231893265565464
+10% run,Ours,0.25,thumb,m6i.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.25,thumb,m6i.large,100.0,23.0898533007335
+10% run,Ours,0.5,thumb,m6i.large,0.0,7.978606356968232
+10% run,Smartpick-style + same measurement,0.5,thumb,m6i.large,0.0,7.978606356968231
+10% run,Ours,1.0,thumb,m6i.large,100.0,12.231893265565464
+10% run,Smartpick-style + same measurement,1.0,thumb,m6i.large,100.0,12.231893265565464
+full run,Ours,0.25,thumb,m7i.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.25,thumb,m7i.large,100.0,0.0
+full run,Smartpick-style (no measurement),0.25,thumb,m7i.large,0.0,27.571595558153113
+full run,Ours,0.5,thumb,m7i.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.5,thumb,m7i.large,100.0,8.88581952117866
+full run,Smartpick-style (no measurement),0.5,thumb,m7i.large,100.0,8.88581952117866
+full run,Ours,1.0,thumb,m7i.large,100.0,9.405709023941089
+full run,Smartpick-style + same measurement,1.0,thumb,m7i.large,100.0,0.0
+full run,Smartpick-style (no measurement),1.0,thumb,m7i.large,100.0,0.0
+10% run,Ours,0.25,thumb,m7i.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.25,thumb,m7i.large,0.0,27.571595558153113
+10% run,Ours,0.5,thumb,m7i.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.5,thumb,m7i.large,100.0,8.88581952117866
+10% run,Ours,1.0,thumb,m7i.large,100.0,9.405709023941089
+10% run,Smartpick-style + same measurement,1.0,thumb,m7i.large,100.0,0.0
+full run,Ours,0.25,thumb,r6i.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.25,thumb,r6i.large,100.0,25.99577762139338
+full run,Smartpick-style (no measurement),0.25,thumb,r6i.large,100.0,25.99577762139338
+full run,Ours,0.5,thumb,r6i.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.5,thumb,r6i.large,0.0,8.67470493953082
+full run,Smartpick-style (no measurement),0.5,thumb,r6i.large,0.0,8.67470493953082
+full run,Ours,1.0,thumb,r6i.large,100.0,8.67470493953082
+full run,Smartpick-style + same measurement,1.0,thumb,r6i.large,100.0,8.67470493953082
+full run,Smartpick-style (no measurement),1.0,thumb,r6i.large,100.0,8.67470493953082
+10% run,Ours,0.25,thumb,r6i.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.25,thumb,r6i.large,100.0,25.99577762139338
+10% run,Ours,0.5,thumb,r6i.large,0.0,8.67470493953082
+10% run,Smartpick-style + same measurement,0.5,thumb,r6i.large,0.0,8.67470493953082
+10% run,Ours,1.0,thumb,r6i.large,100.0,8.67470493953082
+10% run,Smartpick-style + same measurement,1.0,thumb,r6i.large,100.0,8.67470493953082
+full run,Ours,0.25,thumb,t3.large,100.0,0.0
+full run,Smartpick-style + same measurement,0.25,thumb,t3.large,100.0,22.84980744544287
+full run,Smartpick-style (no measurement),0.25,thumb,t3.large,100.0,22.84980744544287
+full run,Ours,0.5,thumb,t3.large,100.0,1.626801915239784
+full run,Smartpick-style + same measurement,0.5,thumb,t3.large,0.0,6.395767516454143
+full run,Smartpick-style (no measurement),0.5,thumb,t3.large,0.0,6.395767516454143
+full run,Ours,1.0,thumb,t3.large,100.0,0.0
+full run,Smartpick-style + same measurement,1.0,thumb,t3.large,100.0,0.0
+full run,Smartpick-style (no measurement),1.0,thumb,t3.large,100.0,0.0
+10% run,Ours,0.25,thumb,t3.large,100.0,9.912993866780774
+10% run,Smartpick-style + same measurement,0.25,thumb,t3.large,100.0,22.84980744544287
+10% run,Ours,0.5,thumb,t3.large,100.0,1.626801915239784
+10% run,Smartpick-style + same measurement,0.5,thumb,t3.large,0.0,6.395767516454143
+10% run,Ours,1.0,thumb,t3.large,100.0,0.0
+10% run,Smartpick-style + same measurement,1.0,thumb,t3.large,100.0,0.0
+full run,Ours,0.25,thumb,t3a.large,0.0,-7.071838678056297
+full run,Smartpick-style + same measurement,0.25,thumb,t3a.large,0.0,-7.071838678056297
+full run,Smartpick-style (no measurement),0.25,thumb,t3a.large,0.0,-7.071838678056297
+full run,Ours,0.5,thumb,t3a.large,0.0,2.383624673498108
+full run,Smartpick-style + same measurement,0.5,thumb,t3a.large,0.0,-5.27426160337553
+full run,Smartpick-style (no measurement),0.5,thumb,t3a.large,0.0,-5.27426160337553
+full run,Ours,1.0,thumb,t3a.large,100.0,8.084271927033626
+full run,Smartpick-style + same measurement,1.0,thumb,t3a.large,100.0,8.084271927033626
+full run,Smartpick-style (no measurement),1.0,thumb,t3a.large,100.0,8.084271927033626
+10% run,Ours,0.25,thumb,t3a.large,100.0,0.0
+10% run,Smartpick-style + same measurement,0.25,thumb,t3a.large,100.0,12.575269570088231
+10% run,Ours,0.5,thumb,t3a.large,0.0,2.383624673498108
+10% run,Smartpick-style + same measurement,0.5,thumb,t3a.large,0.0,-5.27426160337553
+10% run,Ours,1.0,thumb,t3a.large,100.0,8.084271927033626
+10% run,Smartpick-style + same measurement,1.0,thumb,t3a.large,100.0,8.084271927033626

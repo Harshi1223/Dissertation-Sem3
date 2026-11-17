@@ -1,0 +1,16 @@
+calibration,method,eps,cases,feasible,regret
+10% run,Ours,0.25,60,93.3,2.2
+10% run,Ours,0.5,60,91.7,2.9
+10% run,Ours,1.0,60,98.3,7.5
+10% run,Smartpick-style + same measurement,0.25,60,63.3,15.9
+10% run,Smartpick-style + same measurement,0.5,60,60.0,40.4
+10% run,Smartpick-style + same measurement,1.0,60,75.0,46.0
+full run,Ours,0.25,60,88.3,0.7
+full run,Ours,0.5,60,93.3,0.8
+full run,Ours,1.0,60,96.7,1.0
+full run,Smartpick-style (no measurement),0.25,60,61.7,14.2
+full run,Smartpick-style (no measurement),0.5,60,58.3,41.3
+full run,Smartpick-style (no measurement),1.0,60,75.0,46.0
+full run,Smartpick-style + same measurement,0.25,60,63.3,14.8
+full run,Smartpick-style + same measurement,0.5,60,60.0,40.4
+full run,Smartpick-style + same measurement,1.0,60,75.0,46.0

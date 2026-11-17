@@ -1,0 +1,6 @@
+,feasible,feasible,feasible,regret,regret,regret
+eps,0.25,0.5,1.0,0.25,0.5,1.0
+method,,,,,,
+"Cheapest-within-bound, hardware RF",75.0,73.8,88.8,3.7,11.4,12.7
+"Cocoa (informed, warm)",85.0,100.0,100.0,3.4,25.6,26.7
+Smartpick + hardware features,62.8,73.8,76.2,11.8,23.6,30.8

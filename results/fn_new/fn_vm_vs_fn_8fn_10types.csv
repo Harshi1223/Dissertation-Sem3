@@ -1,0 +1,11 @@
+,wall_s,wall_s,wall_s,cost_x1e3,cost_x1e3,cost_x1e3
+kind,Function only,Hybrid,VM only,Function only,Hybrid,VM only
+function,,,,,,
+forkjob,6.19,14.41,28.68,1.48,1.03,0.73
+gzip,23.29,28.7,56.5,3.75,2.41,1.45
+matmul_l,34.38,32.8,65.95,5.46,3.32,1.65
+matmul_s,24.64,20.86,41.47,4.9,2.7,1.05
+nodejson,4.87,11.46,22.59,1.1,0.8,0.58
+pyaes,24.25,34.89,69.73,4.07,2.72,1.79
+s3xfer,14.42,24.25,49.16,1.21,2.03,1.28
+thumb,16.84,25.82,50.6,2.34,1.92,1.31

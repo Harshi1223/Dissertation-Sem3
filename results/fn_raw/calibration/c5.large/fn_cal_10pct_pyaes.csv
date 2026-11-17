@@ -1,0 +1,4 @@
+ec2_type,ec2_price_usd_per_hour,ec2_share,ec2_workers,lambda_slices,lambda_version,lambda_memory_mb,repeat,wall_seconds,ec2_part_seconds,lambda_part_seconds,lambda_billed_ms_total,ec2_cost_usd,lambda_cost_usd,total_cost_usd,hash_ok,timestamp,workload
+c5.large,0.085,1.0,2,0,-,0,1,8.36,8.355,0.0,0,0.000197,0.0,0.000197,True,2026-11-17T10:44:05,pyaes
+c5.large,0.085,1.0,2,0,-,0,2,8.281,8.275,0.0,0,0.000196,0.0,0.000196,True,2026-11-17T10:44:13,pyaes
+c5.large,0.085,1.0,2,0,-,0,3,8.274,8.269,0.0,0,0.000195,0.0,0.000195,True,2026-11-17T10:44:21,pyaes

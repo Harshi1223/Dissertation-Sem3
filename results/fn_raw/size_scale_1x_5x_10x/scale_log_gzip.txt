@@ -1,0 +1,28 @@
+t3.large [gzip, 3500 items]: 6 configurations x 2 repeats; 12 runs to do
+  no reference file: EC2-only run saved hash 9e120a2dd1eeb6ed... (compare it with `fn_run.py reference` when you can)
+[1/12] rep1 f=1.0 s=0 v=-: 360.463s $0.008331
+[2/12] rep1 f=0.5 s=8 v=3: 181.159s $0.013191
+[3/12] rep1 f=0.3 s=8 v=3: 109.411s $0.013802
+[4/12] rep1 f=0.1 s=8 v=3: 82.17s $0.01587
+[5/12] rep1 f=0.2 s=8 v=3: 73.171s $0.014139
+[6/12] rep1 f=0.0 s=8 v=3: 92.078s $0.017732
+[7/12] rep2 f=0.2 s=8 v=3: 72.846s $0.014163
+[8/12] rep2 f=0.1 s=8 v=3: 83.119s $0.018438
+[9/12] rep2 f=1.0 s=0 v=-: 361.293s $0.00835
+[10/12] rep2 f=0.0 s=8 v=3: 91.645s $0.020483
+[11/12] rep2 f=0.5 s=8 v=3: 181.208s $0.013318
+[12/12] rep2 f=0.3 s=8 v=3: 108.731s $0.01378
+t3.large [gzip, 7000 items]: 6 configurations x 2 repeats; 12 runs to do
+  no reference file: EC2-only run saved hash 761b6849b910b1b9... (compare it with `fn_run.py reference` when you can)
+[1/12] rep1 f=1.0 s=0 v=-: 724.394s $0.016742
+[2/12] rep1 f=0.5 s=8 v=3: 360.068s $0.025935
+[3/12] rep1 f=0.3 s=8 v=3: 214.271s $0.029684
+[4/12] rep1 f=0.1 s=8 v=3: 163.155s $0.03585
+[5/12] rep1 f=0.2 s=8 v=3: 144.825s $0.031734
+[6/12] rep1 f=0.0 s=8 v=3: 181.108s $0.039614
+[7/12] rep2 f=0.2 s=8 v=3: 144.786s $0.031665
+[8/12] rep2 f=0.1 s=8 v=3: 163.073s $0.035613
+[9/12] rep2 f=1.0 s=0 v=-: 713.768s $0.016496
+[10/12] rep2 f=0.0 s=8 v=3: 181.907s $0.035787
+[11/12] rep2 f=0.5 s=8 v=3: 357.477s $0.023673
+[12/12] rep2 f=0.3 s=8 v=3: 215.702s $0.025054

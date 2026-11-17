@@ -1,0 +1,90 @@
+m6i.large [matmul_s, 4000 items]: 1 configurations x 3 repeats; 3 runs to do
+  no reference file: EC2-only run saved hash a098c9f3b1101412... (compare it with `fn_run.py reference` when you can)
+[1/3] rep1 f=1.0 s=0 v=-: 2.125s $5.7e-05
+[2/3] rep2 f=1.0 s=0 v=-: 2.109s $5.6e-05
+[3/3] rep3 f=1.0 s=0 v=-: 2.08s $5.5e-05
+m6i.large [matmul_s, 8000 items]: 1 configurations x 3 repeats; 3 runs to do
+  no reference file: EC2-only run saved hash 36498fd9de7a1b1f... (compare it with `fn_run.py reference` when you can)
+[1/3] rep1 f=1.0 s=0 v=-: 4.034s $0.000108
+[2/3] rep2 f=1.0 s=0 v=-: 3.974s $0.000106
+[3/3] rep3 f=1.0 s=0 v=-: 4.041s $0.000108
+m6i.large [matmul_s, 20000 items]: 1 configurations x 3 repeats; 3 runs to do
+  no reference file: EC2-only run saved hash e46101dd697e6428... (compare it with `fn_run.py reference` when you can)
+[1/3] rep1 f=1.0 s=0 v=-: 9.271s $0.000247
+[2/3] rep2 f=1.0 s=0 v=-: 9.302s $0.000248
+[3/3] rep3 f=1.0 s=0 v=-: 9.293s $0.000248
+m6i.large [matmul_l, 18 items]: 1 configurations x 3 repeats; 3 runs to do
+  no reference file: EC2-only run saved hash c94e410aaa737ea7... (compare it with `fn_run.py reference` when you can)
+[1/3] rep1 f=1.0 s=0 v=-: 3.034s $8.1e-05
+[2/3] rep2 f=1.0 s=0 v=-: 2.999s $8e-05
+[3/3] rep3 f=1.0 s=0 v=-: 3.027s $8.1e-05
+m6i.large [matmul_l, 36 items]: 1 configurations x 3 repeats; 3 runs to do
+  no reference file: EC2-only run saved hash 9dd23eefb11a3041... (compare it with `fn_run.py reference` when you can)
+[1/3] rep1 f=1.0 s=0 v=-: 5.777s $0.000154
+[2/3] rep2 f=1.0 s=0 v=-: 5.584s $0.000149
+[3/3] rep3 f=1.0 s=0 v=-: 5.489s $0.000146
+m6i.large [matmul_l, 90 items]: 1 configurations x 3 repeats; 3 runs to do
+  no reference file: EC2-only run saved hash 352003f23d6c927b... (compare it with `fn_run.py reference` when you can)
+[1/3] rep1 f=1.0 s=0 v=-: 13.607s $0.000363
+[2/3] rep2 f=1.0 s=0 v=-: 13.914s $0.000371
+[3/3] rep3 f=1.0 s=0 v=-: 13.834s $0.000369
+m6i.large [gzip, 35 items]: 1 configurations x 3 repeats; 3 runs to do
+  no reference file: EC2-only run saved hash 6374b4597c47917b... (compare it with `fn_run.py reference` when you can)
+[1/3] rep1 f=1.0 s=0 v=-: 3.188s $8.5e-05
+[2/3] rep2 f=1.0 s=0 v=-: 3.19s $8.5e-05
+[3/3] rep3 f=1.0 s=0 v=-: 3.169s $8.5e-05
+m6i.large [gzip, 70 items]: 1 configurations x 3 repeats; 3 runs to do
+  no reference file: EC2-only run saved hash 589af3407d25f852... (compare it with `fn_run.py reference` when you can)
+[1/3] rep1 f=1.0 s=0 v=-: 6.053s $0.000161
+[2/3] rep2 f=1.0 s=0 v=-: 6.083s $0.000162
+[3/3] rep3 f=1.0 s=0 v=-: 6.095s $0.000163
+m6i.large [gzip, 175 items]: 1 configurations x 3 repeats; 3 runs to do
+  no reference file: EC2-only run saved hash 63444ec750cb633a... (compare it with `fn_run.py reference` when you can)
+[1/3] rep1 f=1.0 s=0 v=-: 14.193s $0.000378
+[2/3] rep2 f=1.0 s=0 v=-: 14.754s $0.000393
+[3/3] rep3 f=1.0 s=0 v=-: 14.819s $0.000395
+m6i.large [pyaes, 125 items]: 1 configurations x 3 repeats; 3 runs to do
+  no reference file: EC2-only run saved hash b99406fe6d98777c... (compare it with `fn_run.py reference` when you can)
+[1/3] rep1 f=1.0 s=0 v=-: 3.811s $0.000102
+[2/3] rep2 f=1.0 s=0 v=-: 3.805s $0.000101
+[3/3] rep3 f=1.0 s=0 v=-: 3.809s $0.000102
+m6i.large [pyaes, 250 items]: 1 configurations x 3 repeats; 3 runs to do
+  no reference file: EC2-only run saved hash b94d8b3db902e46a... (compare it with `fn_run.py reference` when you can)
+[1/3] rep1 f=1.0 s=0 v=-: 7.404s $0.000197
+[2/3] rep2 f=1.0 s=0 v=-: 7.377s $0.000197
+[3/3] rep3 f=1.0 s=0 v=-: 7.355s $0.000196
+m6i.large [pyaes, 625 items]: 1 configurations x 3 repeats; 3 runs to do
+  no reference file: EC2-only run saved hash 1b2bf4bb64012801... (compare it with `fn_run.py reference` when you can)
+[1/3] rep1 f=1.0 s=0 v=-: 17.769s $0.000474
+[2/3] rep2 f=1.0 s=0 v=-: 17.818s $0.000475
+[3/3] rep3 f=1.0 s=0 v=-: 17.78s $0.000474
+m6i.large [s3xfer, 45 items]: 1 configurations x 3 repeats; 3 runs to do
+  no reference file: EC2-only run saved hash bddb11d29f27b512... (compare it with `fn_run.py reference` when you can)
+[1/3] rep1 f=1.0 s=0 v=-: 2.719s $7.2e-05
+[2/3] rep2 f=1.0 s=0 v=-: 2.704s $7.2e-05
+[3/3] rep3 f=1.0 s=0 v=-: 2.579s $6.9e-05
+m6i.large [s3xfer, 90 items]: 1 configurations x 3 repeats; 3 runs to do
+  no reference file: EC2-only run saved hash fd4c1afac79bfa9f... (compare it with `fn_run.py reference` when you can)
+[1/3] rep1 f=1.0 s=0 v=-: 5.224s $0.000139
+[2/3] rep2 f=1.0 s=0 v=-: 4.637s $0.000124
+[3/3] rep3 f=1.0 s=0 v=-: 5.205s $0.000139
+m6i.large [s3xfer, 225 items]: 1 configurations x 3 repeats; 3 runs to do
+  no reference file: EC2-only run saved hash f102e262764b5316... (compare it with `fn_run.py reference` when you can)
+[1/3] rep1 f=1.0 s=0 v=-: 12.543s $0.000334
+[2/3] rep2 f=1.0 s=0 v=-: 12.467s $0.000332
+[3/3] rep3 f=1.0 s=0 v=-: 12.104s $0.000323
+m6i.large [thumb, 50 items]: 1 configurations x 3 repeats; 3 runs to do
+  no reference file: EC2-only run saved hash 9fa37398b3e4c632... (compare it with `fn_run.py reference` when you can)
+[1/3] rep1 f=1.0 s=0 v=-: 2.971s $7.9e-05
+[2/3] rep2 f=1.0 s=0 v=-: 3.228s $8.6e-05
+[3/3] rep3 f=1.0 s=0 v=-: 3.001s $8e-05
+m6i.large [thumb, 100 items]: 1 configurations x 3 repeats; 3 runs to do
+  no reference file: EC2-only run saved hash 4a010618f2fcd2b9... (compare it with `fn_run.py reference` when you can)
+[1/3] rep1 f=1.0 s=0 v=-: 5.529s $0.000147
+[2/3] rep2 f=1.0 s=0 v=-: 5.402s $0.000144
+[3/3] rep3 f=1.0 s=0 v=-: 5.34s $0.000142
+m6i.large [thumb, 250 items]: 1 configurations x 3 repeats; 3 runs to do
+  no reference file: EC2-only run saved hash bc821a401b7d11d8... (compare it with `fn_run.py reference` when you can)
+[1/3] rep1 f=1.0 s=0 v=-: 12.906s $0.000344
+[2/3] rep2 f=1.0 s=0 v=-: 12.798s $0.000341
+[3/3] rep3 f=1.0 s=0 v=-: 12.986s $0.000346

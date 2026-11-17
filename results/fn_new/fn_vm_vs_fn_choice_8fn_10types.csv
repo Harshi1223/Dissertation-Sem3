@@ -1,0 +1,25 @@
+function,eps,Function only,Hybrid,VM only
+forkjob,0.25,0,10,0
+forkjob,0.5,0,10,0
+forkjob,1.0,0,10,0
+gzip,0.25,0,10,0
+gzip,0.5,0,10,0
+gzip,1.0,0,10,0
+matmul_l,0.25,0,10,0
+matmul_l,0.5,0,10,0
+matmul_l,1.0,0,9,1
+matmul_s,0.25,0,10,0
+matmul_s,0.5,0,9,1
+matmul_s,1.0,0,9,1
+nodejson,0.25,0,10,0
+nodejson,0.5,0,10,0
+nodejson,1.0,0,10,0
+pyaes,0.25,0,10,0
+pyaes,0.5,0,10,0
+pyaes,1.0,0,10,0
+s3xfer,0.25,8,2,0
+s3xfer,0.5,10,0,0
+s3xfer,1.0,10,0,0
+thumb,0.25,0,10,0
+thumb,0.5,2,8,0
+thumb,1.0,1,9,0

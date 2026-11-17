@@ -1,0 +1,191 @@
+"""Representative function workloads for the EC2/Lambda split study.
+
+Every function works on numbered work items. process(fn, start, end, ctx) runs items [start, end)
+and returns [[item, value], ...]. The value is a short string that does not depend on the machine,
+so merging the rows from EC2 and Lambda and hashing the CSV proves that the split gave the right result.
+
+Functions (what they stress, where the idea comes from):
+  matmul_s  small float matrix multiply          CPU           FunctionBench "MatMul"
+  matmul_l  large float matrix multiply          CPU + memory  FunctionBench "MatMul"
+  gzip      write, gzip, read back, gunzip       disk + CPU    FunctionBench "gzip-compression", SeBS "compression"
+  pyaes     AES-CTR in pure Python               CPU           FunctionBench "pyaes"
+  s3xfer    S3 download then upload              network + I/O FunctionBench "cloud storage download-upload"
+  thumb     S3 image download, decode, resize    CPU + I/O     SeBS "thumbnailer"
+  forkjob   many short child processes (sha256sum) forking + processes   FunctionBench "linpack"/shell-style, SeBS-style process spawn
+  nodejson  JSON serialise/parse/sort in Node.js  CPU + memory, 2nd language   FunctionBench "json-serdes"
+
+Matrices hold small whole numbers, so every sum is exact in float64 and does not depend on the BLAS build.
+"""
+import hashlib
+import io
+import os
+import time
+import zlib
+
+# One BLAS thread per process, set before numpy is imported, so EC2 and Lambda are compared per core.
+for _v in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
+    os.environ.setdefault(_v, "1")
+
+IN_PREFIX = "fnbench/in/"
+OUT_PREFIX = "fnbench/out/"
+S3_OBJECTS = 16          # input objects for s3xfer
+S3_OBJECT_BYTES = 2 * 1024 * 1024
+IMAGES = 16              # input images for thumb
+IMAGE_SIZE = (1600, 1200)
+THUMB_SIZE = (128, 96)
+
+# Default number of items per job. Tune with:  python3 src/fn_run.py calibrate --fn NAME
+DEFAULT_ITEMS = {"matmul_s": 80000, "matmul_l": 360, "gzip": 700, "pyaes": 2500, "s3xfer": 900, "thumb": 1000,
+                 "forkjob": 800, "nodejson": 1100}
+
+
+def make_ctx(bucket="", tag="t", s3=None, scratch="/tmp"):
+    """Context shared by the items: S3 client, bucket, run tag and a scratch directory."""
+    if s3 is None and bucket:
+        import boto3
+        s3 = boto3.client("s3")
+    return {"bucket": bucket, "tag": tag, "s3": s3, "scratch": scratch}
+
+
+def _lcg_bytes(n, seed):
+    """Deterministic pseudo-random bytes (no dependence on library versions)."""
+    out = bytearray(n)
+    x = (seed * 2654435761 + 12345) & 0x7FFFFFFF
+    for j in range(n):
+        x = (x * 1103515245 + 12345) & 0x7FFFFFFF
+        out[j] = (x >> 16) & 0xFF
+    return bytes(out)
+
+
+# ---------------- items ----------------
+def _matmul(i, ctx, n):
+    import numpy as np
+    r = np.arange(n, dtype=np.float64)
+    a = (r[:, None] * 31 + r[None, :] * 17 + i * 7) % 10
+    b = (r[:, None] * 13 + r[None, :] * 29 + i * 3) % 10
+    return str(int((a @ b).sum()))
+
+
+def item_matmul_s(i, ctx):
+    return _matmul(i, ctx, 120)
+
+
+def item_matmul_l(i, ctx):
+    return _matmul(i, ctx, 1500)
+
+
+def item_gzip(i, ctx):
+    import gzip
+    base = _lcg_bytes(256 * 1024, i)
+    data = base * 8                                  # 2 MB, matches are farther apart than the gzip window
+    path = os.path.join(ctx["scratch"], f"fn_{os.getpid()}_{i}.gz")
+    with open(path, "wb") as f:
+        f.write(gzip.compress(data, 6))
+    with open(path, "rb") as f:
+        back = gzip.decompress(f.read())
+    os.remove(path)
+    if back != data:
+        raise RuntimeError(f"gzip round trip failed for item {i}")
+    return str(zlib.crc32(back))
+
+
+def item_pyaes(i, ctx):
+    import pyaes
+    key = bytes((i * 7 + j) % 256 for j in range(16))
+    data = bytes((i * 131 + j * 17) % 251 for j in range(16 * 1024))
+    aes = pyaes.AESModeOfOperationCTR(key, pyaes.Counter(initial_value=i + 1))
+    return hashlib.sha256(aes.encrypt(data)).hexdigest()[:16]
+
+
+def item_s3xfer(i, ctx):
+    k = i % S3_OBJECTS
+    body = ctx["s3"].get_object(Bucket=ctx["bucket"], Key=f"{IN_PREFIX}obj_{k}.bin")["Body"].read()
+    ctx["s3"].put_object(Bucket=ctx["bucket"], Key=f"{OUT_PREFIX}{ctx['tag']}/{i}.bin", Body=body)
+    return str(zlib.crc32(body))
+
+
+def item_thumb(i, ctx):
+    from PIL import Image
+    k = i % IMAGES
+    body = ctx["s3"].get_object(Bucket=ctx["bucket"], Key=f"{IN_PREFIX}img_{k}.jpg")["Body"].read()
+    img = Image.open(io.BytesIO(body)).convert("RGB").resize(THUMB_SIZE, Image.LANCZOS)
+    return hashlib.sha256(img.tobytes()).hexdigest()[:16]
+
+
+FORKS_PER_ITEM = 40
+
+
+def item_forkjob(i, ctx):
+    """Forking: 40 short child processes per item, each hashes the previous digest plus 4 KB of data."""
+    import subprocess
+    h = b"seed%d" % i
+    data = bytes((i * 31 + j * 7) % 251 for j in range(4096))
+    for _ in range(FORKS_PER_ITEM):
+        out = subprocess.run(["sha256sum"], input=h + data, capture_output=True, check=True).stdout
+        h = out.split()[0]
+    return h.decode()[:16]
+
+
+NODE_JOB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "nodejob.js")
+
+
+def process_nodejson(start, end):
+    """Node.js function: one node process handles the whole range. Needs `node` on the machine."""
+    import json
+    import subprocess
+    out = subprocess.run(["node", NODE_JOB, str(start), str(end)], capture_output=True, check=True).stdout
+    return [[int(i), v] for i, v in json.loads(out)]
+
+
+ITEMS = {"matmul_s": item_matmul_s, "matmul_l": item_matmul_l, "gzip": item_gzip,
+         "pyaes": item_pyaes, "s3xfer": item_s3xfer, "thumb": item_thumb,
+         "forkjob": item_forkjob, "nodejson": None}
+NEEDS_S3_INPUT = {"s3xfer", "thumb"}
+
+
+def process(fn, start, end, ctx):
+    """Run items [start, end) of function fn. Returns [[item, value], ...] in item order."""
+    if fn == "nodejson":
+        return process_nodejson(start, end)
+    f = ITEMS[fn]
+    return [[i, f(i, ctx)] for i in range(start, end)]
+
+
+def result_csv(rows):
+    """The CSV text whose hash we check."""
+    return "item,value\n" + "".join(f"{i},{v}\n" for i, v in sorted(rows))
+
+
+def result_sha(rows):
+    return hashlib.sha256(result_csv(rows).encode("utf-8")).hexdigest()
+
+
+def prepare_inputs(fn, bucket, s3=None):
+    """Create the S3 inputs for s3xfer and thumb (deterministic, run once)."""
+    ctx = make_ctx(bucket, s3=s3)
+    s3 = ctx["s3"]
+    if fn == "s3xfer":
+        for k in range(S3_OBJECTS):
+            body = _lcg_bytes(S3_OBJECT_BYTES, 1000 + k)
+            s3.put_object(Bucket=bucket, Key=f"{IN_PREFIX}obj_{k}.bin", Body=body)
+    elif fn == "thumb":
+        from PIL import Image
+        w, h = IMAGE_SIZE
+        for k in range(IMAGES):
+            row = _lcg_bytes(w * 3, 2000 + k)
+            pix = bytearray()
+            for y in range(h):
+                shift = (y * 5 + k * 11) % 255
+                pix += bytes((b + shift) & 0xFF for b in row)
+            img = Image.frombytes("RGB", (w, h), bytes(pix))
+            buf = io.BytesIO()
+            img.save(buf, "JPEG", quality=90)
+            s3.put_object(Bucket=bucket, Key=f"{IN_PREFIX}img_{k}.jpg", Body=buf.getvalue())
+    return fn
+
+
+def seconds_per_item(fn, ctx, n=5):
+    process(fn, 0, 1, ctx)                           # warm-up (loads libraries, starts node)
+    t = time.perf_counter()
+    process(fn, 0, n, ctx)
+    return (time.perf_counter() - t) / n
