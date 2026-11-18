@@ -1,0 +1,20 @@
+[1 catalogue] function gzip
+[2 calibrate] 70 of 700 items (10%), EC2 only and Lambda probe
+  EC2 7.65 s, Lambda 1.97 s for 70 items
+[3 select] predicted wall time / cost per EC2 share
+  share 0.0:    17.0 s  $0.00392
+  share 0.1:    15.6 s  $0.00389
+  share 0.2:    15.3 s  $0.00350
+  share 0.3:    22.6 s  $0.00329  <- pick
+  share 0.5:    37.3 s  $0.00286
+  share 1.0:    73.8 s  $0.00171
+  bound: within 22.9 s (50% over the best predicted 15.3 s)
+[4 run] share 0.3 on the full job
+  measured 22.7 s, $0.00289, hash ok: None
+[5 check] predicted 22.6 s vs measured 22.7 s: error 0.3% (tolerance 15%)
+[6 recalibrate] not needed
+[compare] EC2 only and Lambda only on the full job
+  EC2 only: 72.2 s, $0.00167
+  Lambda only: 18.3 s, $0.00377
+summary: pick share 0.3: 22.7 s, $0.00289 (calibration cost $0.00056)
+(hash ok None: no stored reference on the machine for this run)
