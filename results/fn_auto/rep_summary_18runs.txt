@@ -1,0 +1,170 @@
+~ $ mkdir -p rep && aws s3 cp s3://smartpick-ext-4731ef21/results/fn_auto/rep rep --recursive --quiet && for f in rep/*_e*_r*.log; do echo "== $f"; grep -E "pick|measured|\[5 check\]|Lambda only|EC2 only|summary|Error|Traceback" $f; done
+== rep/gzip_e0.25_r1.log
+[2 calibrate] 70 of 700 items (10%), EC2 only and Lambda probe
+  share 0.1:    11.1 s  $0.00275  <- pick
+  measured 12.3 s, $0.00303, hash ok: True
+[5 check] predicted 11.1 s vs measured 12.3 s: error 9.4% (tolerance 15%)
+[compare] EC2 only and Lambda only on the full job
+  EC2 only: 72.4 s, $0.00167
+  Lambda only: 13.4 s, $0.00334
+summary: pick share 0.1: 12.3 s, $0.00303 (calibration cost $0.00052)
+== rep/gzip_e0.25_r2.log
+[2 calibrate] 70 of 700 items (10%), EC2 only and Lambda probe
+  share 0.1:    11.1 s  $0.00276  <- pick
+  measured 12.1 s, $0.00301, hash ok: True
+[5 check] predicted 11.1 s vs measured 12.1 s: error 8.2% (tolerance 15%)
+[compare] EC2 only and Lambda only on the full job
+  EC2 only: 72.5 s, $0.00168
+  Lambda only: 13.6 s, $0.00335
+summary: pick share 0.1: 12.1 s, $0.00301 (calibration cost $0.00051)
+== rep/gzip_e0.25_r3.log
+[2 calibrate] 70 of 700 items (10%), EC2 only and Lambda probe
+  share 0.1:    11.0 s  $0.00272  <- pick
+  measured 12.3 s, $0.00301, hash ok: True
+[5 check] predicted 11.0 s vs measured 12.3 s: error 10.7% (tolerance 15%)
+[compare] EC2 only and Lambda only on the full job
+  EC2 only: 72.5 s, $0.00168
+  Lambda only: 13.6 s, $0.00334
+summary: pick share 0.1: 12.3 s, $0.00301 (calibration cost $0.00052)
+== rep/gzip_e0.5_r1.log
+[2 calibrate] 70 of 700 items (10%), EC2 only and Lambda probe
+  share 0.2:    15.3 s  $0.00260  <- pick
+  measured 14.7 s, $0.00276, hash ok: True
+[5 check] predicted 15.3 s vs measured 14.7 s: error 4.0% (tolerance 15%)
+[compare] EC2 only and Lambda only on the full job
+  EC2 only: 72.2 s, $0.00167
+  Lambda only: 13.4 s, $0.00333
+summary: pick share 0.2: 14.7 s, $0.00276 (calibration cost $0.00052)
+== rep/gzip_e0.5_r2.log
+[2 calibrate] 70 of 700 items (10%), EC2 only and Lambda probe
+  share 0.2:    15.4 s  $0.00258  <- pick
+  measured 15.0 s, $0.00277, hash ok: True
+[5 check] predicted 15.4 s vs measured 15.0 s: error 2.5% (tolerance 15%)
+[compare] EC2 only and Lambda only on the full job
+  EC2 only: 72.7 s, $0.00168
+  Lambda only: 13.5 s, $0.00334
+summary: pick share 0.2: 15.0 s, $0.00277 (calibration cost $0.00052)
+== rep/gzip_e0.5_r3.log
+[2 calibrate] 70 of 700 items (10%), EC2 only and Lambda probe
+  share 0.2:    15.0 s  $0.00260  <- pick
+  measured 14.9 s, $0.00276, hash ok: True
+[5 check] predicted 15.0 s vs measured 14.9 s: error 1.0% (tolerance 15%)
+[compare] EC2 only and Lambda only on the full job
+  EC2 only: 72.2 s, $0.00167
+  Lambda only: 13.5 s, $0.00337
+summary: pick share 0.2: 14.9 s, $0.00276 (calibration cost $0.00051)
+== rep/matmul_l_e0.25_r1.log
+[2 calibrate] 36 of 360 items (10%), EC2 only and Lambda probe
+  share 0.3:    24.4 s  $0.00551  <- pick
+  measured 22.3 s, $0.00373, hash ok: True
+[5 check] predicted 24.4 s vs measured 22.3 s: error 9.3% (tolerance 15%)
+[compare] EC2 only and Lambda only on the full job
+  EC2 only: 76.9 s, $0.00178
+  Lambda only: 29.3 s, $0.00526
+summary: pick share 0.3: 22.3 s, $0.00373 (calibration cost $0.00074)
+== rep/matmul_l_e0.25_r2.log
+[2 calibrate] 36 of 360 items (10%), EC2 only and Lambda probe
+  share 0.3:    24.5 s  $0.00550  <- pick
+  measured 24.6 s, $0.00379, hash ok: True
+[5 check] predicted 24.5 s vs measured 24.6 s: error 0.2% (tolerance 15%)
+[compare] EC2 only and Lambda only on the full job
+  EC2 only: 81.2 s, $0.00188
+  Lambda only: 29.2 s, $0.00526
+summary: pick share 0.3: 24.6 s, $0.00379 (calibration cost $0.00074)
+== rep/matmul_l_e0.25_r3.log
+[2 calibrate] 36 of 360 items (10%), EC2 only and Lambda probe
+  share 0.3:    24.5 s  $0.00558  <- pick
+  measured 24.6 s, $0.00378, hash ok: True
+[5 check] predicted 24.5 s vs measured 24.6 s: error 0.1% (tolerance 15%)
+[compare] EC2 only and Lambda only on the full job
+  EC2 only: 81.5 s, $0.00188
+  Lambda only: 29.2 s, $0.00527
+summary: pick share 0.3: 24.6 s, $0.00378 (calibration cost $0.00074)
+== rep/matmul_l_e0.5_r1.log
+[2 calibrate] 36 of 360 items (10%), EC2 only and Lambda probe
+  share 0.3:    24.6 s  $0.00551  <- pick
+  measured 24.9 s, $0.00379, hash ok: True
+[5 check] predicted 24.6 s vs measured 24.9 s: error 0.9% (tolerance 15%)
+[compare] EC2 only and Lambda only on the full job
+  EC2 only: 75.9 s, $0.00175
+  Lambda only: 29.2 s, $0.00527
+summary: pick share 0.3: 24.9 s, $0.00379 (calibration cost $0.00075)
+== rep/matmul_l_e0.5_r2.log
+[2 calibrate] 36 of 360 items (10%), EC2 only and Lambda probe
+  share 0.3:    24.9 s  $0.00551  <- pick
+  measured 23.5 s, $0.00376, hash ok: True
+[5 check] predicted 24.9 s vs measured 23.5 s: error 5.8% (tolerance 15%)
+[compare] EC2 only and Lambda only on the full job
+  EC2 only: 80.9 s, $0.00187
+  Lambda only: 29.3 s, $0.00527
+summary: pick share 0.3: 23.5 s, $0.00376 (calibration cost $0.00074)
+== rep/matmul_l_e0.5_r3.log
+[2 calibrate] 36 of 360 items (10%), EC2 only and Lambda probe
+  share 0.3:    24.9 s  $0.00549  <- pick
+  measured 24.3 s, $0.00378, hash ok: True
+[5 check] predicted 24.9 s vs measured 24.3 s: error 2.7% (tolerance 15%)
+[compare] EC2 only and Lambda only on the full job
+  EC2 only: 82.2 s, $0.00190
+  Lambda only: 29.2 s, $0.00526
+summary: pick share 0.3: 24.3 s, $0.00378 (calibration cost $0.00074)
+== rep/s3xfer_e0.25_r1.log
+[2 calibrate] 90 of 900 items (10%), EC2 only and Lambda probe
+  share 0.2:    13.0 s  $0.00285  <- pick
+  measured 11.2 s, $0.00250, hash ok: True
+[5 check] predicted 13.0 s vs measured 11.2 s: error 16.2% (tolerance 15%)
+[6 recalibrate] error above tolerance: scaling the model by measured / predicted
+  factors: EC2 x0.88, Lambda x1.01; new pick share 0.2 (was 0.2)
+[compare] EC2 only and Lambda only on the full job
+  EC2 only: 54.2 s, $0.00125
+  Lambda only: 14.1 s, $0.00323
+summary: pick share 0.2: 11.2 s, $0.00250 (calibration cost $0.00048)
+== rep/s3xfer_e0.25_r2.log
+[2 calibrate] 90 of 900 items (10%), EC2 only and Lambda probe
+  share 0.2:    12.6 s  $0.00313  <- pick
+  measured 10.7 s, $0.00248, hash ok: True
+[5 check] predicted 12.6 s vs measured 10.7 s: error 17.9% (tolerance 15%)
+[6 recalibrate] error above tolerance: scaling the model by measured / predicted
+  factors: EC2 x0.88, Lambda x0.87; new pick share 0.2 (was 0.2)
+[compare] EC2 only and Lambda only on the full job
+  EC2 only: 48.8 s, $0.00113
+  Lambda only: 14.6 s, $0.00324
+summary: pick share 0.2: 10.7 s, $0.00248 (calibration cost $0.00050)
+== rep/s3xfer_e0.25_r3.log
+[2 calibrate] 90 of 900 items (10%), EC2 only and Lambda probe
+  share 0.3:    14.5 s  $0.00274  <- pick
+  measured 16.0 s, $0.00244, hash ok: True
+[5 check] predicted 14.5 s vs measured 16.0 s: error 9.6% (tolerance 15%)
+[compare] EC2 only and Lambda only on the full job
+  EC2 only: 50.9 s, $0.00118
+  Lambda only: 13.0 s, $0.00312
+summary: pick share 0.3: 16.0 s, $0.00244 (calibration cost $0.00046)
+== rep/s3xfer_e0.5_r1.log
+[2 calibrate] 90 of 900 items (10%), EC2 only and Lambda probe
+  share 0.3:    14.4 s  $0.00232  <- pick
+  measured 15.3 s, $0.00229, hash ok: True
+[5 check] predicted 14.4 s vs measured 15.3 s: error 6.1% (tolerance 15%)
+[compare] EC2 only and Lambda only on the full job
+  EC2 only: 52.7 s, $0.00122
+  Lambda only: 12.7 s, $0.00300
+summary: pick share 0.3: 15.3 s, $0.00229 (calibration cost $0.00043)
+== rep/s3xfer_e0.5_r2.log
+[2 calibrate] 90 of 900 items (10%), EC2 only and Lambda probe
+  share 0.2:    16.0 s  $0.00288  <- pick
+  measured 11.1 s, $0.00252, hash ok: True
+[5 check] predicted 16.0 s vs measured 11.1 s: error 43.7% (tolerance 15%)
+[6 recalibrate] error above tolerance: scaling the model by measured / predicted
+  factors: EC2 x0.71, Lambda x1.02; new pick share 0.3 (was 0.2)
+[compare] EC2 only and Lambda only on the full job
+  EC2 only: 53.5 s, $0.00124
+  Lambda only: 12.6 s, $0.00307
+summary: pick share 0.2: 11.1 s, $0.00252 (calibration cost $0.00052)
+== rep/s3xfer_e0.5_r3.log
+[2 calibrate] 90 of 900 items (10%), EC2 only and Lambda probe
+  share 0.3:    14.8 s  $0.00337  <- pick
+  measured 15.0 s, $0.00232, hash ok: True
+[5 check] predicted 14.8 s vs measured 15.0 s: error 1.6% (tolerance 15%)
+[compare] EC2 only and Lambda only on the full job
+  EC2 only: 52.5 s, $0.00121
+  Lambda only: 13.5 s, $0.00308
+summary: pick share 0.3: 15.0 s, $0.00232 (calibration cost $0.00049)
+~ $ 
