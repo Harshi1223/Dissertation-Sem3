@@ -1,0 +1,5 @@
+eps,restricted_feasible_pct,time_gap_restricted,cost_gap_restricted,cost_gap_t3_family
+0.0,0.0,32.5,,
+0.25,16.7,32.5,18.1,26.6
+0.5,83.3,32.5,72.8,183.4
+1.0,100.0,32.5,216.9,173.2
