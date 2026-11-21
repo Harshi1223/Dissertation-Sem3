@@ -21,7 +21,7 @@ import sys
 import fn_bench
 import fn_run
 
-SHARES = [0.0, 0.1, 0.2, 0.3, 0.5, 1.0]
+SHARES = [0.0] + [round(0.05 * i, 2) for i in range(1, 11)] + [0.6, 0.7, 0.8, 1.0]   # 0.05 steps up to 0.5 (best shares are 0.15-0.4)
 MEM_BY_VERSION = {"1": 512, "2": 1024, "3": 1769, "4": 3008, "5": 2048}
 
 
@@ -99,7 +99,7 @@ def main(argv=None):
     say("[3 select] predicted wall time / cost per EC2 share")
     for s in SHARES:
         mark = "  <- pick" if s == share else ""
-        say(f"  share {s:.1f}: {pred[s][2]:7.1f} s  ${cost[s]:.5f}{mark}")
+        say(f"  share {s:.2f}: {pred[s][2]:7.1f} s  ${cost[s]:.5f}{mark}")
     say(f"  bound: within {(1 + a.eps) * best:.1f} s ({a.eps:.0%} over the best predicted {best:.1f} s)")
 
     say(f"[4 run] share {share} on the full job")
