@@ -1,0 +1,7 @@
+function,T_ec2_mean_s,T_ec2_spread_across_types_%,T_lambda_s,balance_share_s*
+matmul_s,41.47,45.32,21.47,0.34
+matmul_l,65.95,56.32,26.59,0.29
+gzip,56.5,27.79,17.04,0.23
+pyaes,69.73,31.21,18.19,0.21
+s3xfer,49.16,3.53,13.9,0.22
+thumb,50.6,16.9,11.74,0.19

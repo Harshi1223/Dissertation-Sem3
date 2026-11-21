@@ -59,6 +59,14 @@ def choose(pred, cost, eps):
     return min(ok, key=lambda s: cost[s]), best
 
 
+def choose_deadline(pred, cost, deadline):
+    """Cheapest share whose predicted time is within the deadline (seconds). If none fits, the fastest share, flagged."""
+    ok = [s for s, (_, _, w) in pred.items() if w <= deadline]
+    if ok:
+        return min(ok, key=lambda s: cost[s]), True
+    return min(pred, key=lambda s: pred[s][2]), False
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--fn", required=True)
@@ -70,6 +78,7 @@ def main(argv=None):
     ap.add_argument("--total", type=int, default=0)
     ap.add_argument("--lambda-version", default="3")
     ap.add_argument("--lambda-slices", type=int, default=8)
+    ap.add_argument("--deadline", type=float, default=0.0, help="time limit in seconds; picks the cheapest share predicted to meet it (instead of eps)")
     ap.add_argument("--tol", type=float, default=0.15)
     ap.add_argument("--rerun", action="store_true", help="after recalibrating, run the new pick as well")
     ap.add_argument("--compare", action="store_true", help="also run EC2 only and Lambda only for comparison")
@@ -96,6 +105,10 @@ def main(argv=None):
     pred = predict(cal, total)
     cost = est_cost(pred, a.ec2_price, mem, a.lambda_slices)
     share, best = choose(pred, cost, a.eps)
+    if a.deadline:
+        share, met = choose_deadline(pred, cost, a.deadline)
+        if not met:
+            say(f"  WARNING: no share is predicted to meet {a.deadline:.0f} s; using the fastest (share {share}, {pred[share][2]:.1f} s)")
     say("[3 select] predicted wall time / cost per EC2 share")
     for s in SHARES:
         mark = "  <- pick" if s == share else ""

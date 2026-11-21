@@ -1,0 +1,8 @@
+method,within_best_exact_%,within_5%_%,within_10%_%
+Ours (10% run),63.3,86.7,91.7
+Smartpick-style,18.3,36.7,43.3
+Cocoa (published),0.0,0.0,0.0
+Fixed 50/50,5.0,6.7,6.7
+Lambda only,0.0,0.0,0.0
+EC2 only,0.0,0.0,0.0
+Best in grid,100.0,100.0,100.0

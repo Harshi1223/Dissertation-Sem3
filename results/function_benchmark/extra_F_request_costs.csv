@@ -1,0 +1,7 @@
+function,request_cost_x1000,modelled_cost_x1000,request_%_of_cost,best_pick_changes_%,saving_vs_lambda_with_requests_%
+matmul_s,0.0,2.73,0.0,0.0,44.32
+matmul_l,0.0,3.88,0.0,0.0,33.66
+gzip,0.0,2.88,0.0,0.0,26.63
+pyaes,0.0,3.17,0.0,0.0,24.84
+s3xfer,4.86,1.21,401.48,0.0,24.4
+thumb,0.4,2.2,18.2,0.0,18.93

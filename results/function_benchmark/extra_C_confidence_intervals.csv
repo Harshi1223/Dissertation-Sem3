@@ -1,0 +1,13 @@
+method,metric,mean [95% CI over cases]
+Ours (10% run),"in bound, eps 0.25","nan [nan, nan]"
+Ours (10% run),"in bound, eps 0.5","91.7 [83.3, 98.3]"
+Ours (10% run),"in bound, eps 1.0","98.3 [95.0, 100.0]"
+Ours (10% run),eps 0: time vs Lambda-only (% faster),"25.4 [22.6, 28.4]"
+Ours (10% run),eps 0: cost vs Lambda-only (% cheaper),"13.8 [8.8, 18.3]"
+Ours (10% run),eps 0: time vs EC2-only (% faster),"73.5 [70.5, 76.2]"
+Smartpick-style,"in bound, eps 0.25","nan [nan, nan]"
+Smartpick-style,"in bound, eps 0.5","58.3 [46.7, 70.0]"
+Smartpick-style,"in bound, eps 1.0","75.0 [63.3, 85.0]"
+Smartpick-style,eps 0: time vs Lambda-only (% faster),"18.0 [14.7, 20.9]"
+Smartpick-style,eps 0: cost vs Lambda-only (% cheaper),"3.6 [-1.2, 8.0]"
+Smartpick-style,eps 0: time vs EC2-only (% faster),"70.0 [65.3, 73.6]"
