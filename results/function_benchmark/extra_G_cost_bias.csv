@@ -1,0 +1,11 @@
+,bias_%,bias_%,lambda_share_of_cost_%,lambda_share_of_cost_%
+,mean,std,mean,std
+workload,,,,
+forkjob,14.5,5.4,80.7,9.9
+gzip,11.2,4.1,83.5,8.1
+matmul_l,14.6,6.8,85.3,6.5
+matmul_s,8.2,3.7,87.4,4.7
+nodejson,13.2,5.1,80.3,10.5
+pyaes,8.5,3.3,82.5,9.3
+s3xfer,11.5,5.2,83.5,8.1
+thumb,7.9,3.2,81.8,9.4
