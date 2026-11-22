@@ -32,7 +32,7 @@ PRICE_PER_GB_S = 0.0000166667   # Lambda x86, us-east-1 (AWS pricing page, 21 Oc
 PRICE_PER_REQUEST = 0.0000002
 DEFAULT_LAMBDA = "smartpick-fn"
 # forkjob and nodejson were added later: forkjob needs its own Python deployment, nodejson is Node.js.
-LAMBDA_FOR = {"forkjob": "smartpick-fn2", "nodejson": "smartpick-fn-node"}
+LAMBDA_FOR = {"forkjob": "smartpick-fn2", "nodejson": "smartpick-fn-node", "sortint": "smartpick-fn-new"}
 
 
 def lambda_for(fn, function=None):

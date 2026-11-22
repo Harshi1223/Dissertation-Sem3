@@ -13,6 +13,7 @@ Functions (what they stress, where the idea comes from):
   thumb     S3 image download, decode, resize    CPU + I/O     SeBS "thumbnailer"
   forkjob   many short child processes (sha256sum) forking + processes   FunctionBench "linpack"/shell-style, SeBS-style process spawn
   nodejson  JSON serialise/parse/sort in Node.js  CPU + memory, 2nd language   FunctionBench "json-serdes"
+  sortint   sort a list of 200,000 integers       CPU + memory   ninth function, added 22 Nov 2026 as an UNSEEN function for the live tool (never used in any grid or model)
 
 Matrices hold small whole numbers, so every sum is exact in float64 and does not depend on the BLAS build.
 """
@@ -36,7 +37,7 @@ THUMB_SIZE = (128, 96)
 
 # Default number of items per job. Tune with:  python3 src/fn_run.py calibrate --fn NAME
 DEFAULT_ITEMS = {"matmul_s": 80000, "matmul_l": 360, "gzip": 700, "pyaes": 2500, "s3xfer": 900, "thumb": 1000,
-                 "forkjob": 800, "nodejson": 1100}
+                 "forkjob": 800, "nodejson": 1100, "sortint": 1000}
 
 
 def make_ctx(bucket="", tag="t", s3=None, scratch="/tmp"):
@@ -115,6 +116,17 @@ def item_thumb(i, ctx):
 FORKS_PER_ITEM = 40
 
 
+def item_sortint(i, ctx):
+    """Generate 200,000 integers with an LCG, sort them, hash every 997th value (machine independent)."""
+    x = (i * 2654435761 + 12345) & 0x7FFFFFFF
+    vals = []
+    for _ in range(200000):
+        x = (x * 1103515245 + 12345) & 0x7FFFFFFF
+        vals.append(x)
+    vals.sort()
+    return hashlib.sha256(",".join(map(str, vals[::997])).encode()).hexdigest()[:16]
+
+
 def item_forkjob(i, ctx):
     """Forking: 40 short child processes per item, each hashes the previous digest plus 4 KB of data."""
     import subprocess
@@ -139,7 +151,7 @@ def process_nodejson(start, end):
 
 ITEMS = {"matmul_s": item_matmul_s, "matmul_l": item_matmul_l, "gzip": item_gzip,
          "pyaes": item_pyaes, "s3xfer": item_s3xfer, "thumb": item_thumb,
-         "forkjob": item_forkjob, "nodejson": None}
+         "forkjob": item_forkjob, "nodejson": None, "sortint": item_sortint}
 NEEDS_S3_INPUT = {"s3xfer", "thumb"}
 
 

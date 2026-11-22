@@ -1,4 +1,5 @@
 method,cases,lam_err_pct,time_over_best_pct,in_bound_025,in_bound_05
 average,80,37.4,24.2,60.0,90.0
+metadata,80,51.9,29.4,58.8,76.2
 nearest,80,28.2,15.2,81.2,96.2
 probe,80,0.0,0.0,100.0,100.0
