@@ -1,12 +1,20 @@
-# Research question to evidence map (step 6.3)
+# Research question to evidence map
 
-Updated 11 November 2026. "Pending" means evidence still to be produced; nothing is pending for RQ1 to RQ6 at the moment.
+Updated 22 November 2026. Four research questions. Energy, SplitServe and component fidelity are outside the questions (see the end).
+Main evidence: the function benchmark (6 headline functions, 10 EC2 types, 60 leave-one-family-out cases). Earlier skills/tokens grids and the Spark phase are supporting evidence.
+
+**Main question.** Can one short calibration run on the target instance, plus a simple formula, choose the EC2/Lambda split better than Smartpick-style, the Cocoa rule and fixed splits, including on instance types the model has not seen?
 
 | Question | Evidence (script, output) | Status |
 |---|---|---|
-| RQ1 coverage: how cost and time vary across EC2 families, splits and Lambda sizes | `src/analyze_grid.py`; `results/figures/cost_time.png`, `time_vs_share.png`; 14 skills and 8 tokens grids in `results/new/` | Done, including 2048 MB (merged grid, 61 configs per type) |
-| RQ2 prediction: formula model, Smartpick RF, hardware RF, calibration RF on held-out types, families, workloads | `src/model_eval_family2.py`, `src/calibration_eval.py`, `src/workload_transfer.py`; `results/new_analysis/train10_predict4_*.csv` | Done (10-type and 14-type held-out; tokens held-out) |
-| RQ3 selection and trade-off: cheapest-within-bound vs Eq. 4; trade-off curves; energy | `src/compare_all.py`, `src/smartpick_extras.py` (eps sweep), `src/tradeoff_and_space.py`, `src/energy_model.py`; `results/new_analysis/compare_all.txt`, `eps_sweep_summary.csv`, `bootstrap_ci.csv`, `mae1000/`; paired validation `src/validate_paired.py`, `results/validate_t3large.csv` | Done, including the paper RF setting and the paired validation on t3.large |
-| RQ4 comparison: fixed splits, SplitServe, Cocoa rule, Smartpick as published, relay scenario | `src/compare_all.py`, `src/cocoa_rule.py`, `src/relay_model.py`; SplitServe rows from `results/spark_*.csv` | Fixed splits, Cocoa, Smartpick and SplitServe rerun (9 Nov) done; real relay run done (11 Nov): `src/relay_run.py`, `results/relay_runs.csv`, `docs/relay_run.md` |
-| RQ5 search space: expanded vs restricted (t3 only, 2048 MB) at equal budget | `src/tradeoff_and_space.py` | Rerun on the merged grid including 2048 MB (done) |
-| RQ6 component fidelity: RF, augmentation, GP+PI, Eq. 4, relay, retraining, similarity matching, cost model | `docs/smartpick_fidelity.md`; `src/smartpick_style.py`, `smartpick_extras.py`, `smartpick_retrain.py` | Done, including the real relay run, retraining and the paper RF setting |
+| RQ1 coverage and search space: how time and cost vary across EC2 families, splits and Lambda sizes; does a wider search space find better picks than the baseline's restricted one? | `src/analyze_grid.py`, `src/fn_search_space.py`; `results/figures/`, `results/function_benchmark/` (search-space CSVs); `src/fn_extra_offline.py` (diminishing returns with 1/2/5/10 types, function profiles) | Done. Restricted space (one t3 type, 2048 MB): best time 32.5% slower. More EC2 types give cheaper picks, with gains continuing up to 10 types |
+| RQ2 prediction: how accurately does each method predict run time on unseen types, families and functions? | `src/fn_compare.py`, `src/fn_paper_metrics.py` (accuracy within 10 s, RMSE), `src/fn_unknown.py` (unseen functions), `src/fn_cal_startup.py` (start-up correction); earlier `src/model_eval_family2.py`, `src/calibration_eval.py` | Done. Smartpick-style: 69.8% within 10 s, RMSE 7.5 s on our data (paper: 98.5%, 6.2 s on its own data) |
+| RQ3 selection and trade-off: does cheapest within (1 + epsilon) of the best time give a good trade-off as epsilon changes? | `src/fn_epsilon_explain.py` (per-case picks, non-monotonic dip), `src/fn_paper_metrics.py` (epsilon curve); `src/fn_extra_offline.py` (epsilon 0 tolerance, bootstrap intervals) | Done. Ours in bound 91.7% at eps 0.5 and 98.3% at eps 1.0; epsilon 0 within 5% of best 86.7% |
+| RQ4 comparison: Smartpick-style, Cocoa rule, fixed splits, EC2-only, Lambda-only | `src/fn_compare.py`, `src/smartpick_style.py`, `src/cocoa_rule.py`, `src/fn_sensitivity.py` (1000 trees, 30 seeds); live tool `src/fn_auto.py` with real runs (t3.large, m6i.xlarge) | Done. Smartpick-style 58.3% in bound at eps 0.5 [47, 70]; result unchanged with 1000 trees and 30 seeds |
+
+## Outside the four questions
+
+- **Energy**: modelled, not measured, not compared with the baseline. One labelled extension item; code and CSVs kept (`src/energy_model.py`, `results/function_benchmark/fn_energy*.csv`).
+- **SplitServe**: related work. Real evidence only in the Spark phase (`results/spark_*.csv`); in the function benchmark only a fixed-share default row (`results/function_benchmark/extra_A_*`).
+- **Component fidelity** (RF, GP+PI, Eq. 4, relay, retraining, similarity matching, cost model): a table in the method section, from `docs/smartpick_fidelity.md`. Real relay run: `docs/relay_run.md`, `results/relay_runs.csv`.
+- **Cost-model gaps**: `src/fn_cost_bias.py` (about 11% overstatement from slice billing), `src/fn_request_cost.py` (S3 requests, picks unchanged).
