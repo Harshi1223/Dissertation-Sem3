@@ -27,12 +27,13 @@ Can one short calibration run on the target instance, plus a simple formula, cho
 ## Research questions and where the evidence is
 | RQ | Evidence |
 |---|---|
-| RQ1 coverage | `src/fn_grid.py`, `src/fn_compare.py`; `results/fn_new/fn_comparison_*`, `fn_grid_gap.csv`, `fn_fine_gzip_runs.csv`; `results/figures/` |
+| RQ1 coverage and search space | `src/fn_grid.py`, `src/fn_compare.py`, `src/fn_search_space.py` (`fn_search_space.csv`); `results/fn_new/fn_comparison_*`, `fn_grid_gap.csv`, `fn_fine_gzip_runs.csv`; `results/figures/` |
 | RQ2 prediction | `src/fn_paper_metrics.py` (`paper_A_accuracy_rmse.csv`), `src/fn_cal_subset.py`, `src/fn_cal_startup.py`, `src/fn_unknown.py` |
 | RQ3 selection and trade-off | `src/fn_paper_metrics.py` (`paper_B_*`, `paper_C_eps_curve.csv`), `src/fn_epsilon_explain.py` |
 | RQ4 comparison | `src/fn_compare.py`, `src/fn_equal_budget.py`, `src/fn_hard_baseline.py`, `src/fn_relay.py` (real relay runs, see `docs/relay_run.md`) |
-| RQ5 search space | `src/fn_search_space.py` (`fn_search_space.csv`) |
-| Live tool | `src/fn_auto.py`; `results/fn_new/fn_auto_repeats_summary.csv` (t3.large), `fn_auto_m6i_runs.csv` (m6i.xlarge) |
+| Live tool | `src/fn_auto.py`; `results/fn_new/fn_auto_repeats_summary.csv` (t3.large), `fn_auto_m6i_runs.csv` (m6i.xlarge), `fn_auto_sortint_wcount_runs.csv` (`sortint` and `wcount`, t3.large) |
+
+The full question-to-evidence map, with status, is in `docs/rq_map.md`.
 
 Energy (`src/fn_energy.py`, `fn_energy_sens.py`) is a modelled, labelled extension. It is not measured and not compared with the baseline.
 
