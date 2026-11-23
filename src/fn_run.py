@@ -32,7 +32,7 @@ PRICE_PER_GB_S = 0.0000166667   # Lambda x86, us-east-1 (AWS pricing page, 21 Oc
 PRICE_PER_REQUEST = 0.0000002
 DEFAULT_LAMBDA = "smartpick-fn"
 # forkjob and nodejson were added later: forkjob needs its own Python deployment, nodejson is Node.js.
-LAMBDA_FOR = {"forkjob": "smartpick-fn2", "nodejson": "smartpick-fn-node", "sortint": "smartpick-fn-new"}
+LAMBDA_FOR = {"forkjob": "smartpick-fn2", "nodejson": "smartpick-fn-node", "sortint": "smartpick-fn-new", "wcount": "smartpick-fn-new"}
 
 
 def lambda_for(fn, function=None):
@@ -123,10 +123,14 @@ def run(fn, bucket, ec2_price, ec2_share, lambda_slices, lambda_version="3", ec2
     if pool:
         pool.close()
         pool.join()
-    wall = time.perf_counter() - t0
-
     rows = [r for part in ec2_results + lam_results for r in part["rows"]]
-    sha = fn_bench.result_sha(rows)
+    red, red_s = None, 0.0                           # final stage (map-reduce functions): runs here, after every slice is done
+    if fn in fn_bench.REDUCERS:
+        tr = time.perf_counter()
+        red = fn_bench.REDUCERS[fn](fn_bench.make_ctx(bucket, tag), ec2_ranges + lam_ranges)
+        red_s = time.perf_counter() - tr
+    wall = time.perf_counter() - t0
+    sha = fn_bench.result_sha(rows, red)
     mem = lam_results[0]["memory_mb"] if lam_results else 0
     billed = sum(r["billed_ms"] for r in lam_results)
     lambda_cost = billed / 1000 * mem / 1024 * PRICE_PER_GB_S + len(lam_results) * PRICE_PER_REQUEST
@@ -138,7 +142,7 @@ def run(fn, bucket, ec2_price, ec2_share, lambda_slices, lambda_version="3", ec2
         "items": len(rows), "items_expected": total, "all_items_present": complete,
         "wall_seconds": round(wall, 3),
         "ec2_part_seconds": round(ec2_wall, 3), "lambda_part_seconds": round(lam_wall, 3),
-        "lambda_billed_ms_total": billed,
+        "lambda_billed_ms_total": billed, "reduce_seconds": round(red_s, 3), "parts": len(ec2_ranges) + len(lam_ranges),
         "ec2_cost_usd": round(ec2_cost, 6), "lambda_cost_usd": round(lambda_cost, 6),
         "total_cost_usd": round(ec2_cost + lambda_cost, 6),
         "csv_sha256": sha, "hash_matches_expected": ((sha == expect) and complete) if expect else None,
@@ -149,8 +153,10 @@ def reference(fn, bucket, total=None):
     """Serial run of every item on this machine; saves the expected hash."""
     total = total or fn_bench.DEFAULT_ITEMS[fn]
     t = time.perf_counter()
-    rows = fn_bench.process(fn, 0, total, fn_bench.make_ctx(bucket, "ref"))
-    sha = fn_bench.result_sha(rows)
+    ctx = fn_bench.make_ctx(bucket, "ref")
+    rows = fn_bench.process(fn, 0, total, ctx)
+    red = fn_bench.REDUCERS[fn](ctx, [(0, total)]) if fn in fn_bench.REDUCERS else None
+    sha = fn_bench.result_sha(rows, red)
     save_expected(fn, total, sha)
     return {"fn": fn, "items": total, "seconds": round(time.perf_counter() - t, 2), "sha256": sha}
 

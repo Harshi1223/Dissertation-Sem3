@@ -29,9 +29,12 @@ def say(msg):
     print(msg, flush=True)
 
 
-def predict(cal, total, shares=SHARES, startup=0.3, overhead=0.3):
-    """cal = {'ec2': (items, seconds), 'lam': (items, seconds)} -> predicted (ec2_part, lambda_part, wall) per share."""
+def predict(cal, total, shares=SHARES, startup=0.3, overhead=0.3, workers=None, slices=8):
+    """cal = {'ec2': (items, seconds), 'lam': (items, seconds), 'red_pp': seconds per partial (optional)}
+    -> predicted (ec2_part, lambda_part, wall) per share. Functions with a reduce stage add red_pp x number of partials."""
     out = {}
+    workers = workers or os.cpu_count() or 1
+    red_pp = cal.get("red_pp", 0.0)
     for s in shares:
         e = l = 0.0
         if s > 0:
@@ -40,7 +43,8 @@ def predict(cal, total, shares=SHARES, startup=0.3, overhead=0.3):
         if s < 1:
             n, t = cal["lam"]
             l = startup + max(t - startup, 0) * ((1 - s) * total / n)
-        out[s] = (e, l, max(e, l) + (overhead if 0 < s < 1 else 0.0))
+        parts = (workers if s > 0 else 0) + (slices if s < 1 else 0)
+        out[s] = (e, l, max(e, l) + (overhead if 0 < s < 1 else 0.0) + red_pp * parts)
     return out
 
 
@@ -98,11 +102,15 @@ def main(argv=None):
     fn_run.run(a.fn, a.bucket, ec2_share=0.0, lambda_slices=a.lambda_slices, total=min(a.lambda_slices, n), tag="warm", **common)  # warm-up
     ce = fn_run.run(a.fn, a.bucket, ec2_share=1.0, lambda_slices=0, total=n, tag="cal", **common)
     cl = fn_run.run(a.fn, a.bucket, ec2_share=0.0, lambda_slices=a.lambda_slices, total=n, tag="cal", **common)
-    cal = {"ec2": (n, ce["wall_seconds"]), "lam": (n, cl["wall_seconds"])}
+    # a reduce stage (wcount) is not part of the item work: take it out of the two times and model it per partial
+    red_pp = 0.0
+    if ce.get("reduce_seconds") or cl.get("reduce_seconds"):
+        red_pp = (ce["reduce_seconds"] / max(ce["parts"], 1) + cl["reduce_seconds"] / max(cl["parts"], 1)) / 2
+    cal = {"ec2": (n, ce["wall_seconds"] - ce.get("reduce_seconds", 0.0)), "lam": (n, cl["wall_seconds"] - cl.get("reduce_seconds", 0.0)), "red_pp": red_pp}
     say(f"  EC2 {cal['ec2'][1]:.2f} s, Lambda {cal['lam'][1]:.2f} s for {n} items")
     cal_cost = ce["total_cost_usd"] + cl["total_cost_usd"]
 
-    pred = predict(cal, total)
+    pred = predict(cal, total, slices=a.lambda_slices)
     cost = est_cost(pred, a.ec2_price, mem, a.lambda_slices)
     share, best = choose(pred, cost, a.eps)
     if a.deadline:
@@ -127,8 +135,8 @@ def main(argv=None):
         say("[6 recalibrate] error above tolerance: scaling the model by measured / predicted")
         fe = r["ec2_part_seconds"] / pred[share][0] if pred[share][0] and r["ec2_part_seconds"] else 1.0
         fl = r["lambda_part_seconds"] / pred[share][1] if pred[share][1] and r["lambda_part_seconds"] else 1.0
-        cal2 = {"ec2": (n, cal["ec2"][1] * fe), "lam": (n, cal["lam"][1] * fl)}
-        pred2 = predict(cal2, total); cost2 = est_cost(pred2, a.ec2_price, mem, a.lambda_slices)
+        cal2 = {"ec2": (n, cal["ec2"][1] * fe), "lam": (n, cal["lam"][1] * fl), "red_pp": cal["red_pp"]}
+        pred2 = predict(cal2, total, slices=a.lambda_slices); cost2 = est_cost(pred2, a.ec2_price, mem, a.lambda_slices)
         share2, best2 = choose(pred2, cost2, a.eps)
         say(f"  factors: EC2 x{fe:.2f}, Lambda x{fl:.2f}; new pick share {share2} (was {share})")
         report.update(recalibrated=True, new_pick_share=share2, factors={"ec2": fe, "lambda": fl})
