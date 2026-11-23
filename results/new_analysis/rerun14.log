@@ -1,0 +1,133 @@
+##### analyze_grid 23:02:18
+
+c7a.large: 49 configs
+  fastest : share=0.3 slices=8 mem=3008 -> 5.9s, $0.00212
+  cheapest: share=1.0 slices=0 mem=0 -> 19.7s, $0.00056
+  all-EC2 : 19.7s, $0.00056  | fastest hybrid is 3.4x faster for 3.8x the cost
+
+c7i.large: 49 configs
+  fastest : share=0.2 slices=8 mem=3008 -> 6.1s, $0.00213
+  cheapest: share=1.0 slices=0 mem=0 -> 30.3s, $0.00075
+  all-EC2 : 30.3s, $0.00075  | fastest hybrid is 5.0x faster for 2.8x the cost
+
+c8i.large: 49 configs
+  fastest : share=0.2 slices=8 mem=3008 -> 6.1s, $0.00224
+  cheapest: share=1.0 slices=0 mem=0 -> 24.1s, $0.00063
+  all-EC2 : 24.1s, $0.00063  | fastest hybrid is 4.0x faster for 3.6x the cost
+
+m5.large: 49 configs
+  fastest : share=0.1 slices=8 mem=3008 -> 6.8s, $0.00247
+  cheapest: share=1.0 slices=0 mem=0 -> 49.1s, $0.00131
+  all-EC2 : 49.1s, $0.00131  | fastest hybrid is 7.2x faster for 1.9x the cost
+
+m6i.large: 49 configs
+  fastest : share=0.1 slices=8 mem=3008 -> 6.6s, $0.00254
+  cheapest: share=1.0 slices=0 mem=0 -> 41.1s, $0.00110
+  all-EC2 : 41.1s, $0.00110  | fastest hybrid is 6.2x faster for 2.3x the cost
+
+m7i.large: 49 configs
+  fastest : share=0.2 slices=8 mem=3008 -> 6.4s, $0.00232
+  cheapest: share=1.0 slices=0 mem=0 -> 29.8s, $0.00083
+  all-EC2 : 29.8s, $0.00083  | fastest hybrid is 4.6x faster for 2.8x the cost
+
+r6i.large: 49 configs
+  fastest : share=0.1 slices=8 mem=3008 -> 6.6s, $0.00230
+  cheapest: share=1.0 slices=0 mem=0 -> 41.1s, $0.00144
+  all-EC2 : 41.1s, $0.00144  | fastest hybrid is 6.3x faster for 1.6x the cost
+
+t3.large: 49 configs
+  fastest : share=0.1 slices=8 mem=3008 -> 6.7s, $0.00252
+  cheapest: share=1.0 slices=0 mem=0 -> 49.3s, $0.00114
+  all-EC2 : 49.3s, $0.00114  | fastest hybrid is 7.4x faster for 2.2x the cost
+
+t3.medium: 49 configs
+  fastest : share=0.1 slices=8 mem=3008 -> 6.6s, $0.00245
+  cheapest: share=1.0 slices=0 mem=0 -> 49.2s, $0.00057
+  all-EC2 : 49.2s, $0.00057  | fastest hybrid is 7.4x faster for 4.3x the cost
+
+t3.small: 49 configs
+  fastest : share=0.1 slices=8 mem=3008 -> 6.7s, $0.00241
+  cheapest: share=1.0 slices=0 mem=0 -> 51.5s, $0.00030
+  all-EC2 : 51.5s, $0.00030  | fastest hybrid is 7.7x faster for 8.1x the cost
+
+t3a.large: 49 configs
+  fastest : share=0.1 slices=8 mem=3008 -> 7.2s, $0.00256
+  cheapest: share=1.0 slices=0 mem=0 -> 58.6s, $0.00122
+  all-EC2 : 58.6s, $0.00122  | fastest hybrid is 8.2x faster for 2.1x the cost
+
+t3a.medium: 49 configs
+  fastest : share=0.1 slices=8 mem=1769 -> 7.2s, $0.00162
+  cheapest: share=1.0 slices=0 mem=0 -> 58.3s, $0.00061
+  all-EC2 : 58.3s, $0.00061  | fastest hybrid is 8.1x faster for 2.7x the cost
+##### model_eval_family2 23:02:26
+Prediction error (mean over held-out types):
+                                  wall_mape  cost_mape
+method                                                
+RF without price                        8.7        7.1
+Smartpick-style RF (config only)       14.4       10.0
+hardware-aware RF                       9.4        5.7
+
+Epsilon policy (mean over held-out types):
+                                      regret  overrun
+method                           eps                 
+RF without price                 0.1     1.2      1.4
+                                 0.5     0.8      1.2
+                                 1.0     3.1      2.4
+Smartpick-style RF (config only) 0.1    -0.0      3.2
+                                 0.5     1.0      1.2
+                                 1.0     1.0      6.4
+hardware-aware RF                0.1     1.2      1.4
+                                 0.5     1.9      1.2
+                                 1.0     2.1      3.6
+
+Cost regret % at eps=0.1, by held-out family:
+method  RF without price  Smartpick-style RF (config only)  hardware-aware RF
+family                                                                       
+c5                 -32.3                             -32.3              -32.3
+c6i                  0.0                             -31.1                0.0
+c7a                 22.2                              22.2               22.2
+c7i                  0.0                              15.3                0.0
+c8i                  0.0                              11.0                0.0
+m5                  42.0                               0.0               42.0
+m6i                -29.5                             -29.5              -29.5
+m7i                  0.0                              12.4                0.0
+r6i                 30.6                               0.0               30.6
+t3                 -21.1                             -21.1              -21.1
+t3a                 23.4                              47.3               23.4
+
+hardware-aware RF: regret at eps=0.1 mean 1.2%, 95% CI [-11.9, 14.7] (bootstrap over 14 types)
+RF without price: regret at eps=0.1 mean 1.2%, 95% CI [-12.0, 14.5] (bootstrap over 14 types)
+Smartpick-style RF (config only): regret at eps=0.1 mean -0.0%, 95% CI [-13.8, 14.2] (bootstrap over 14 types)
+##### smartpick_style 23:03:21
+Cost-model sanity: mean Spearman(estimated cost, measured cost) = 0.89
+                                              wall_s  cost_x1000  overrun_%  cost_regret_%  searches
+method                                  eps                                                         
+Smartpick algorithm (config features)   0.25   8.806       1.762      8.974          9.871    17.714
+                                        0.50   8.676       1.565      1.179          1.032    17.714
+                                        1.00  12.270       1.950      2.591         33.050    17.714
+Smartpick algorithm + hardware features 0.25   7.740       1.749      0.385          8.458    18.000
+                                        0.50   8.657       1.694      1.179          9.453    18.000
+                                        1.00  12.032       1.778      2.599         21.719    18.000
+##### cocoa_rule 23:03:51
+Chosen mix (most common) and mean outcome per workload / variant / eps
+                         types  n_sl  share  wall_s  cost_x1000  overrun  regret
+workload variant   eps                                                          
+skills   informed  0.25     14  8.00    0.0    7.84        1.86     1.05   15.63
+                   0.50     14  8.00    0.0    7.84        1.86     0.00   20.14
+                   1.00     14  5.14    0.0   13.26        1.97    12.12   35.73
+         published 0.25     14  8.00    0.0    7.84        1.86     1.05   15.63
+                   0.50     14  8.00    0.0    7.84        1.86     0.00   20.14
+                   1.00     14  4.00    0.0   15.51        2.03    18.10   39.94
+         warm      0.25     14  8.00    0.2    8.68        1.57     9.45   -2.75
+                   0.50     14  8.00    0.2    8.68        1.57     1.18    1.03
+                   1.00     14  4.00    0.3   13.48        1.51     6.16    3.61
+tokens   informed  0.25      8  8.00    0.0    1.50        0.23     7.32   26.02
+                   0.50      8  8.00    0.0    1.50        0.23     0.19   99.45
+                   1.00      8  5.00    0.0    1.95        0.22     1.13  133.01
+         published 0.25      8  8.00    0.0    1.50        0.23     7.32   26.02
+                   0.50      8  8.00    0.0    1.50        0.23     0.19   99.45
+                   1.00      8  4.50    0.0    2.01        0.22     1.13  132.39
+         warm      0.25      8  8.00    0.2    1.30        0.21     1.71   14.40
+                   0.50      8  8.00    0.2    1.30        0.21     0.00   81.52
+                   1.00      8  4.00    0.3    1.79        0.18     0.00   90.86
+##### smartpick_extras 23:03:54
