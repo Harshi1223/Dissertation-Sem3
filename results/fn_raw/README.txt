@@ -4,3 +4,5 @@ memory_sweep/                                      : Lambda-only runs at 512/102
 calibration/<ec2 type>/fn_cal_<5|10|25>pct_<fn>.csv: short EC2-only calibration runs
 size_scale_1x_5x_10x/                              : job-size runs (best share at 1x, 5x, 10x)
 relay_5x/ relay_20x/                               : relay runs (modes lambda, vm_cold, static, relay, keep) and logs
+relay_8vcpu/                                      : relay runs on 8-vCPU VMs (gzip, 40 chunks): t3.2xlarge (relay8_t3_adjusted.csv adds surplus credits) and m6i.2xlarge
+overnight_queue/                                  : raw results of the 22-23 Nov overnight queue and follow-up runs (see README.txt inside)
