@@ -1,0 +1,28 @@
+[1 catalogue] function pyaes
+[2 calibrate] 250 of 2500 items (10%), EC2 only and Lambda probe
+  EC2 1.50 s, Lambda 1.94 s for 250 items
+[3 select] predicted wall time / cost per EC2 share
+  share 0.00:    16.7 s  $0.00385
+  share 0.05:    16.2 s  $0.00527
+  share 0.10:    15.4 s  $0.00500
+  share 0.15:    14.6 s  $0.00473
+  share 0.20:    13.7 s  $0.00446
+  share 0.25:    12.9 s  $0.00419
+  share 0.30:    12.1 s  $0.00392
+  share 0.35:    11.3 s  $0.00365
+  share 0.40:    10.5 s  $0.00338
+  share 0.45:     9.6 s  $0.00311
+  share 0.50:     8.8 s  $0.00284
+  share 0.60:     7.8 s  $0.00236
+  share 0.70:     9.0 s  $0.00210  <- pick
+  share 0.80:    10.2 s  $0.00184
+  share 1.00:    12.3 s  $0.00122
+  bound: within 9.8 s (25% over the best predicted 7.8 s)
+[4 run] share 0.7 on the full job
+  measured 9.9 s, $0.00208, hash ok: True
+[5 check] predicted 9.0 s vs measured 9.9 s: error 9.1% (tolerance 15%)
+[6 recalibrate] not needed
+[compare] EC2 only and Lambda only on the full job
+  EC2 only: 14.1 s, $0.00139
+  Lambda only: 18.4 s, $0.00547
+summary: pick share 0.7: 9.9 s, $0.00208 (calibration cost $0.00071)

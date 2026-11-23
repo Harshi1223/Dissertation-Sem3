@@ -1,4 +1,4 @@
-# Limitations 2, 3, 17 and 24: what they are, why, what could be done, time, decision
+# Limitations 2, 3, 7, 11, 17 and 24: what they are, why, what could be done, time, decision
 
 Written 22 November 2026. Time and cost figures are my estimates from the steps involved, not measurements. "Decision" is filled in as the project goes.
 
@@ -43,7 +43,7 @@ The fidelity table in the method section lists each component as followed or dep
 - Check first: the account's vCPU quota for standard instances (the controller uses 2, the new VM would use 8). Check Service Quotas before starting.
 - Risk: the result may still show relay losing; that is still a valid finding.
 
-**Decision.** Pending: do it on Monday if time allows, as part of the third-instance session; otherwise stated.
+**Decision.** Done on 23 Nov 2026 (`docs/relay_run.md`): relay runs on a t3.2xlarge and an m6i.2xlarge. On the m6i.2xlarge the relay was 23.6% faster and 41.8% cheaper than Lambda-only; on the t3.2xlarge, with surplus CPU credits counted, it was 3.3% slower and 9.2% cheaper. So the relay does beat Lambda-only on a VM with 8 vCPUs and no credit system, and the result depends on how the VM is billed.
 
 ## 24. The live tool refuses functions it does not know
 
@@ -57,4 +57,30 @@ The fidelity table in the method section lists each component as followed or dep
 - Risk: touching the Lambda package. Use a new function name so the existing versions used in all results are not changed.
 - Value: replaces "tested offline only" with a live test.
 
-**Decision.** Pending: optional, after the Monday basics (job size, third instance type, CPU credits).
+**Decision.** Done on 23 Nov 2026: a ninth function, `sortint`, was added and run live on a t3.large (3 runs, prediction error 0.1 to 3.7%) and on a c7i.2xlarge (3 runs, 7.7 to 8.8%); all hashes matched (`docs/report_tables.md` sections 5 and 5b).
+
+## 7. Jobs are independent items only (no shuffle or final stage)
+
+**What.** Every function in the main grid processes independent items and the results are simply merged, so the split between EC2 and Lambda changes nothing but time and cost. Many data jobs have a shuffle and a final stage.
+
+**What we did (partial fix).** One two-stage function, `wcount` (word count as map-reduce), added on 23 Nov 2026 (`src/fn_bench.py`). Map tasks on EC2 and Lambda each count words in a range of items and write one partial result to S3; a serial reduce on the orchestrating EC2 reads all partials, merges them and hashes the 20 most frequent words. The live tool measures the reduce time per partial during calibration and adds it to the prediction (`red_pp` in `src/fn_auto.py`). The merged result matches a serial reference hash.
+
+**Result** (`docs/report_tables.md` sections 5 and 5b):
+- t3.large (2 vCPUs), 3 runs: the pick (EC2 share 0.20, 0.25, 0.25) was on average 20.3% slower and 18.0% cheaper than Lambda-only; in run 3 it was 33% slower than Lambda-only, outside the 25% bound, because the Lambda probe read 1.24 s for the same 300 items that took 0.99 s in run 1. Prediction error 6.6 to 9.8%.
+- c7i.2xlarge (8 vCPUs), 3 runs: the tool picked EC2 only (share 1.0) every time; 39.7% faster and 77.2% cheaper than Lambda-only; prediction error 2.7 to 4.2%.
+- The serial reduce took 0.56 to 0.62 s of a 5.9 s run on the c7i.2xlarge (9.5 to 10.4%) and about the same whatever the split, so it is time that more Lambda slices cannot remove.
+- On the c7i.2xlarge the calibration ($0.00052) cost almost as much as the job itself ($0.00058).
+
+**What is still not covered.** One shuffle stage with small partials; one function; the reduce is serial on one machine; no multi-stage jobs, stateful jobs or Spark-style analytics; short jobs (6 to 12 s). No run where the reduce dominates the job. Stated as a limitation, with this as a partial answer.
+
+**Decision.** Done as stated above (23 Nov 2026).
+
+## 11. Live tool tested on few instance types
+
+**What.** The live tool runs on the machine it calibrates. Before 23 Nov it was run on a t3.large and an m6i.xlarge.
+
+**What we did.** Added a third, larger type: c7i.2xlarge (8 vCPUs, compute-optimised), by resizing the controller for the session. Four functions, three runs each (`docs/report_tables.md` section 5b). Prediction error 2.7 to 10.6%, no recalibration needed, all hashes matched. The picks moved to a higher EC2 share on the larger machine (for example `sortint` 0.15 to 0.70).
+
+**Still not covered.** Single VM only (no multi-VM fleets); still no check of the pick against the full grid on this type; three types out of the ten measured in the offline grid.
+
+**Decision.** Done as stated above (23 Nov 2026); multi-VM stays a stated limitation.

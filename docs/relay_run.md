@@ -110,5 +110,5 @@ Boot time: m6i 12.3 to 15.2 s (median 13.7 s); t3.2xlarge 16.6 to 27.1 s (median
 - Run 2 has 3 runs per mode on m6i and 2 on t3.2xlarge, one workload (`gzip`), one job size. Quote direction and spread, not tight intervals.
 - Our relay is a policy-level re-implementation (handover when the VM reports ready); the paper's relay is guided by its own predictions.
 - EC2 cost counts launch to terminate, which slightly overstates it; EBS and S3 request costs are not counted. Boot is the time from the launch call until the VM reports ready, so it depends on the image the VM starts from; a plain Amazon Linux image that installs the software at boot is a worst case (the header of `src/fn_relay.py` says so).
-- The surplus-credit price ($0.05 per vCPU-hour) is the AWS rate for Linux unlimited mode; the t3.2xlarge hourly price should be re-checked against the AWS price list before the final numbers are quoted.
+- The surplus-credit price ($0.05 per vCPU-hour) is the AWS rate for Linux unlimited mode; the t3.2xlarge ($0.3328 per hour) and t3.large prices were checked against the AWS Price List API on 23 Nov 2026.
 - The job in run 1 is the sample repeated ten times, not ten different samples. Throughput does not depend on duplicates, but it is not new data.

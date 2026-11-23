@@ -67,9 +67,10 @@ Source: `results/fn_new/fn_equal_budget.csv`.
 | Lambda request | $0.0000002 per request | |
 | Lambda memory used in live runs | 1769 MB (version 3) | versions 1 and 2 are 512 and 1024 MB |
 | EC2 | hourly price x seconds from start to end of the run | on-demand; EBS and S3 requests not counted |
-| t3.large | $0.0832 per hour | to be re-checked against the AWS price list |
-| t3.2xlarge | $0.3328 per hour | to be re-checked against the AWS price list |
-| m6i.2xlarge | $0.384 per hour | |
+| t3.large | $0.0832 per hour | AWS Price List API, 23 Nov 2026 |
+| t3.2xlarge | $0.3328 per hour | AWS Price List API, 23 Nov 2026 |
+| c7i.2xlarge | $0.357 per hour | AWS Price List API, 23 Nov 2026 (4 times the c7i.large price) |
+| m6i.2xlarge | $0.384 per hour | 4 times the m6i.large price; not re-checked on 23 Nov |
 | T3 surplus CPU credits | $0.05 per vCPU-hour (1 credit = 1 vCPU-minute) | unlimited mode; added to t3 costs in the relay table; controller not charged |
 | Relay VM | max(60 s, launch to terminate) x hourly price | `src/fn_relay.py` |
 | Calibration | priced separately | the 10% EC2 run plus the Lambda probe; reported next to each live run |
@@ -90,6 +91,42 @@ The analysis cost model overstates cost by about 11% from slice billing (`src/fn
 Means: `sortint` pick is 8.1% faster and 14.7% cheaper than Lambda-only; `wcount` pick is 20.3% slower and 18.0% cheaper. Calibration costs $0.0006 (`sortint`) and $0.0004 (`wcount`) per run; with it included the pick costs 2.1% and 3.0% more than Lambda-only on a single job. In `wcount` run 3 the pick took 1.33 times the Lambda-only time, outside ε = 0.25 against measured Lambda-only; the Lambda probe measured 0.99, 1.18 and 1.24 s for the same 300 items across the three runs, which moved the pick from 0.20 to 0.25.
 The serial reduce step of `wcount` took 1.5 to 1.7 s of a 9.6 to 11.8 s run.
 Source: `results/fn_new/fn_auto_sortint_wcount_runs.csv`.
+
+## 5b. Live tool on an 8-vCPU instance (c7i.2xlarge, ε = 0.25, 3 repeats each, 23 Nov 2026)
+
+Same live tool as section 5, run on a c7i.2xlarge (8 vCPUs, $0.357 per hour; the controller was resized from t3.large for the session). Four functions: `gzip` (700 items), `pyaes` (2,500), `sortint` (1,000), `wcount` (3,000). Lambda 1769 MB, 8 slices. Each run also measured EC2-only and Lambda-only on the full job.
+
+| Function | Pick (EC2 share) | Pick time, s | Pick cost, $ x1000 | Lambda-only, s / $ x1000 | EC2-only, s / $ x1000 | Prediction error, % | Hashes |
+|---|---|---|---|---|---|---|---|
+| `gzip` run 1 | 0.70 | 8.72 | 1.898 | 18.17 / 5.183 | 12.30 / 1.220 | 8.8 | match |
+| `gzip` run 2 | 0.70 | 8.66 | 1.877 | 18.19 / 5.198 | 12.08 / 1.198 | 10.6 | match |
+| `gzip` run 3 | 0.70 | 8.53 | 1.864 | 18.22 / 5.172 | 12.25 / 1.215 | 8.6 | match |
+| `pyaes` run 1 | 0.70 | 9.96 | 2.076 | 18.55 / 5.467 | 14.11 / 1.399 | 9.2 | match |
+| `pyaes` run 2 | 0.70 | 9.91 | 2.076 | 18.45 / 5.465 | 14.06 / 1.394 | 9.1 | match |
+| `pyaes` run 3 | 0.70 | 9.79 | 2.062 | 18.57 / 5.477 | 13.91 / 1.380 | 8.2 | match |
+| `sortint` run 1 | 0.70 | 8.80 | 1.842 | 16.97 / 4.865 | 12.55 / 1.244 | 8.8 | match |
+| `sortint` run 2 | 0.70 | 8.73 | 1.820 | 17.03 / 4.880 | 12.52 / 1.241 | 8.2 | match |
+| `sortint` run 3 | 0.70 | 8.87 | 1.840 | 17.04 / 4.897 | 12.45 / 1.234 | 7.7 | match |
+| `wcount` run 1 | 1.00 | 5.93 | 0.588 | 9.68 / 2.516 | 5.89 / 0.584 | 4.2 | match |
+| `wcount` run 2 | 1.00 | 5.86 | 0.581 | 9.85 / 2.567 | 5.71 / 0.566 | 3.6 | match |
+| `wcount` run 3 | 1.00 | 5.88 | 0.583 | 9.79 / 2.590 | 5.71 / 0.567 | 2.7 | match |
+
+Means over the three runs of each function:
+
+| Function | Pick vs Lambda-only | Pick vs EC2-only | Mean prediction error, % | Calibration cost, $ x1000 (share of pick cost) |
+|---|---|---|---|---|
+| `gzip` | 52.5% faster, 63.7% cheaper | 29.3% faster, 55.2% dearer | 9.3 | 0.66 (35%) |
+| `pyaes` | 46.6% faster, 62.1% cheaper | 29.5% faster, 48.9% dearer | 8.8 | 0.71 (34%) |
+| `sortint` | 48.3% faster, 62.4% cheaper | 29.6% faster, 47.9% dearer | 8.2 | 0.64 (35%) |
+| `wcount` | 39.7% faster, 77.2% cheaper | same configuration (EC2 only); the pick took 2.1% longer and cost 2.0% more than the separate EC2-only run, which is run-to-run noise | 3.5 | 0.52 (88%) |
+
+- All 12 runs and all their EC2-only and Lambda-only comparison runs matched the reference hashes. No run needed recalibration (every error was below the 15% tolerance; range 2.7 to 10.6%).
+- The picks moved with the hardware: `sortint` picked EC2 share 0.15 on the t3.large (2 vCPUs) and 0.70 here; `wcount` picked 0.20 to 0.25 there and 1.0 (EC2 only) here. The prediction error stayed in the same range or lower.
+- The calibration is a large part of the cost of one short job. For `wcount` the job costs $0.00058 and the calibration $0.00052, so it only pays off if the pick is reused.
+- The Lambda probe was steadier here than on the t3.large for `wcount`: 1.16, 1.19 and 1.21 s on the same 300 items (spread 4%), against 0.99, 1.18 and 1.24 s on the t3.large (spread 25%).
+- The serial reduce of `wcount` took 0.56 to 0.62 s of a 5.86 to 5.93 s run (9.5 to 10.4%), and was about the same in the pick, the EC2-only and the Lambda-only runs.
+- Not measured: whether the pick is the best configuration in the full grid. The comparison is against EC2-only and Lambda-only only.
+Source: `results/fn_new/fn_auto_c7i2xlarge_runs.csv`; raw logs and reports in `results/fn_raw/live_c7i2xlarge/`.
 
 ## 6. Worked example (`sortint`, run 1)
 

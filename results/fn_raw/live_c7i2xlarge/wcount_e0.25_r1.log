@@ -1,0 +1,28 @@
+[1 catalogue] function wcount
+[2 calibrate] 300 of 3000 items (10%), EC2 only and Lambda probe
+  EC2 0.78 s, Lambda 1.16 s for 300 items
+[3 select] predicted wall time / cost per EC2 share
+  share 0.00:     9.4 s  $0.00204
+  share 0.05:     9.8 s  $0.00292
+  share 0.10:     9.4 s  $0.00278
+  share 0.15:     9.0 s  $0.00264
+  share 0.20:     8.6 s  $0.00250
+  share 0.25:     8.1 s  $0.00236
+  share 0.30:     7.7 s  $0.00221
+  share 0.35:     7.3 s  $0.00207
+  share 0.40:     6.8 s  $0.00193
+  share 0.45:     6.4 s  $0.00179
+  share 0.50:     6.0 s  $0.00165
+  share 0.60:     5.1 s  $0.00137
+  share 0.70:     5.1 s  $0.00117
+  share 0.80:     5.6 s  $0.00102
+  share 1.00:     5.7 s  $0.00056  <- pick
+  bound: within 6.4 s (25% over the best predicted 5.1 s)
+[4 run] share 1.0 on the full job
+  measured 5.9 s, $0.00059, hash ok: True
+[5 check] predicted 5.7 s vs measured 5.9 s: error 4.2% (tolerance 15%)
+[6 recalibrate] not needed
+[compare] EC2 only and Lambda only on the full job
+  EC2 only: 5.9 s, $0.00058
+  Lambda only: 9.7 s, $0.00252
+summary: pick share 1.0: 5.9 s, $0.00059 (calibration cost $0.00051)
