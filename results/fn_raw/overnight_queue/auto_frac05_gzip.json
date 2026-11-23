@@ -1,0 +1,41 @@
+{
+  "fn": "gzip",
+  "total": 700,
+  "eps": 0.5,
+  "calibration": {
+    "ec2": [
+      35,
+      3.988
+    ],
+    "lam": [
+      35,
+      1.084
+    ]
+  },
+  "calibration_cost_usd": 0.000282,
+  "pick_share": 0.25,
+  "predicted_wall": 19.040000000000003,
+  "run": {
+    "fn": "gzip",
+    "ec2_type": "",
+    "ec2_share": 0.25,
+    "ec2_workers": 2,
+    "lambda_slices": 8,
+    "lambda_version": "3",
+    "lambda_memory_mb": 1769,
+    "items": 700,
+    "items_expected": 700,
+    "all_items_present": true,
+    "wall_seconds": 18.258,
+    "ec2_part_seconds": 18.25,
+    "lambda_part_seconds": 13.398,
+    "lambda_billed_ms_total": 83177,
+    "ec2_cost_usd": 0.000422,
+    "lambda_cost_usd": 0.002396,
+    "total_cost_usd": 0.002818,
+    "csv_sha256": "4e97f559d1994d5bb3e19d161b15da0c8cbeba1f6ce4e4bdc07a60782609675d",
+    "hash_matches_expected": true
+  },
+  "error": 0.042830540037244146,
+  "recalibrated": false
+}

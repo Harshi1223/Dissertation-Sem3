@@ -1,0 +1,88 @@
+{
+  "fn": "thumb",
+  "total": 1000,
+  "eps": 0.5,
+  "calibration": {
+    "ec2": [
+      100,
+      6.869
+    ],
+    "lam": [
+      100,
+      1.306
+    ]
+  },
+  "calibration_cost_usd": 0.000455,
+  "pick_share": 0.2,
+  "predicted_wall": 13.738000000000001,
+  "run": {
+    "fn": "thumb",
+    "ec2_type": "",
+    "ec2_share": 0.2,
+    "ec2_workers": 2,
+    "lambda_slices": 8,
+    "lambda_version": "3",
+    "lambda_memory_mb": 1769,
+    "items": 1000,
+    "items_expected": 1000,
+    "all_items_present": true,
+    "wall_seconds": 11.914,
+    "ec2_part_seconds": 11.906,
+    "lambda_part_seconds": 9.275,
+    "lambda_billed_ms_total": 70429,
+    "ec2_cost_usd": 0.000275,
+    "lambda_cost_usd": 0.002029,
+    "total_cost_usd": 0.002305,
+    "csv_sha256": "eeb75908fd4c0b29a74a382210b10e5f4938a246c2b3cb526b8e19eb22a492c4",
+    "hash_matches_expected": null
+  },
+  "error": 0.1530971965754576,
+  "recalibrated": true,
+  "new_pick_share": 0.25,
+  "factors": {
+    "ec2": 0.8859949397231731,
+    "lambda": 1.1110445615716338
+  },
+  "EC2 only": {
+    "fn": "thumb",
+    "ec2_type": "",
+    "ec2_share": 1.0,
+    "ec2_workers": 2,
+    "lambda_slices": 0,
+    "lambda_version": "3",
+    "lambda_memory_mb": 0,
+    "items": 1000,
+    "items_expected": 1000,
+    "all_items_present": true,
+    "wall_seconds": 59.378,
+    "ec2_part_seconds": 59.37,
+    "lambda_part_seconds": 0.0,
+    "lambda_billed_ms_total": 0,
+    "ec2_cost_usd": 0.001372,
+    "lambda_cost_usd": 0.0,
+    "total_cost_usd": 0.001372,
+    "csv_sha256": "eeb75908fd4c0b29a74a382210b10e5f4938a246c2b3cb526b8e19eb22a492c4",
+    "hash_matches_expected": null
+  },
+  "Lambda only": {
+    "fn": "thumb",
+    "ec2_type": "",
+    "ec2_share": 0.0,
+    "ec2_workers": 0,
+    "lambda_slices": 8,
+    "lambda_version": "3",
+    "lambda_memory_mb": 1769,
+    "items": 1000,
+    "items_expected": 1000,
+    "all_items_present": true,
+    "wall_seconds": 11.937,
+    "ec2_part_seconds": 0.0,
+    "lambda_part_seconds": 11.937,
+    "lambda_billed_ms_total": 87879,
+    "ec2_cost_usd": 0.000276,
+    "lambda_cost_usd": 0.002532,
+    "total_cost_usd": 0.002808,
+    "csv_sha256": "eeb75908fd4c0b29a74a382210b10e5f4938a246c2b3cb526b8e19eb22a492c4",
+    "hash_matches_expected": null
+  }
+}

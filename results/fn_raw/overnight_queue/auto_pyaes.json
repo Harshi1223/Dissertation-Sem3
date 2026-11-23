@@ -1,0 +1,83 @@
+{
+  "fn": "pyaes",
+  "total": 2500,
+  "eps": 0.5,
+  "calibration": {
+    "ec2": [
+      250,
+      9.228
+    ],
+    "lam": [
+      250,
+      1.954
+    ]
+  },
+  "calibration_cost_usd": 0.000616,
+  "pick_share": 0.2,
+  "predicted_wall": 18.456,
+  "run": {
+    "fn": "pyaes",
+    "ec2_type": "",
+    "ec2_share": 0.2,
+    "ec2_workers": 2,
+    "lambda_slices": 8,
+    "lambda_version": "3",
+    "lambda_memory_mb": 1769,
+    "items": 2500,
+    "items_expected": 2500,
+    "all_items_present": true,
+    "wall_seconds": 18.355,
+    "ec2_part_seconds": 18.349,
+    "lambda_part_seconds": 14.49,
+    "lambda_billed_ms_total": 97168,
+    "ec2_cost_usd": 0.000424,
+    "lambda_cost_usd": 0.002799,
+    "total_cost_usd": 0.003223,
+    "csv_sha256": "a4825a59354f135b3af8b31f2bcc8404ff930b96f0a42b4b9bfb863c61cfce55",
+    "hash_matches_expected": null
+  },
+  "error": 0.005502587850721824,
+  "recalibrated": false,
+  "EC2 only": {
+    "fn": "pyaes",
+    "ec2_type": "",
+    "ec2_share": 1.0,
+    "ec2_workers": 2,
+    "lambda_slices": 0,
+    "lambda_version": "3",
+    "lambda_memory_mb": 0,
+    "items": 2500,
+    "items_expected": 2500,
+    "all_items_present": true,
+    "wall_seconds": 91.45,
+    "ec2_part_seconds": 91.445,
+    "lambda_part_seconds": 0.0,
+    "lambda_billed_ms_total": 0,
+    "ec2_cost_usd": 0.002114,
+    "lambda_cost_usd": 0.0,
+    "total_cost_usd": 0.002114,
+    "csv_sha256": "a4825a59354f135b3af8b31f2bcc8404ff930b96f0a42b4b9bfb863c61cfce55",
+    "hash_matches_expected": null
+  },
+  "Lambda only": {
+    "fn": "pyaes",
+    "ec2_type": "",
+    "ec2_share": 0.0,
+    "ec2_workers": 0,
+    "lambda_slices": 8,
+    "lambda_version": "3",
+    "lambda_memory_mb": 1769,
+    "items": 2500,
+    "items_expected": 2500,
+    "all_items_present": true,
+    "wall_seconds": 18.106,
+    "ec2_part_seconds": 0.0,
+    "lambda_part_seconds": 18.106,
+    "lambda_billed_ms_total": 121327,
+    "ec2_cost_usd": 0.000418,
+    "lambda_cost_usd": 0.003495,
+    "total_cost_usd": 0.003913,
+    "csv_sha256": "a4825a59354f135b3af8b31f2bcc8404ff930b96f0a42b4b9bfb863c61cfce55",
+    "hash_matches_expected": null
+  }
+}

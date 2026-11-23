@@ -1,0 +1,41 @@
+{
+  "fn": "matmul_l",
+  "total": 360,
+  "eps": 0.5,
+  "calibration": {
+    "ec2": [
+      18,
+      4.379
+    ],
+    "lam": [
+      18,
+      2.05
+    ]
+  },
+  "calibration_cost_usd": 0.000394,
+  "pick_share": 0.45,
+  "predicted_wall": 37.31099999999999,
+  "run": {
+    "fn": "matmul_l",
+    "ec2_type": "",
+    "ec2_share": 0.45,
+    "ec2_workers": 2,
+    "lambda_slices": 8,
+    "lambda_version": "3",
+    "lambda_memory_mb": 1769,
+    "items": 360,
+    "items_expected": 360,
+    "all_items_present": true,
+    "wall_seconds": 33.379,
+    "ec2_part_seconds": 33.369,
+    "lambda_part_seconds": 16.318,
+    "lambda_billed_ms_total": 89825,
+    "ec2_cost_usd": 0.000771,
+    "lambda_cost_usd": 0.002588,
+    "total_cost_usd": 0.003359,
+    "csv_sha256": "a58e39209c207c32ae6896206f261b28023b384c56a34a2a0c053cf43e0d8c91",
+    "hash_matches_expected": true
+  },
+  "error": 0.11779861589622204,
+  "recalibrated": false
+}

@@ -1,0 +1,24 @@
+t3.large [gzip, 700 items]: 1 configurations x 1 repeats; 1 runs to do
+[1/1] rep1 f=0.0 s=8 v=3: 17.094s $0.003674
+t3.large [gzip, 700 items]: 1 configurations x 1 repeats; 1 runs to do
+[1/1] rep1 f=0.0 s=8 v=3: 20.004s $0.003802
+t3.large [gzip, 700 items]: 1 configurations x 1 repeats; 1 runs to do
+[1/1] rep1 f=0.0 s=8 v=3: 20.201s $0.003978
+t3.large [gzip, 700 items]: 1 configurations x 1 repeats; 1 runs to do
+[1/1] rep1 f=0.0 s=8 v=3: 18.976s $0.003783
+t3.large [gzip, 700 items]: 1 configurations x 1 repeats; 1 runs to do
+[1/1] rep1 f=0.0 s=8 v=3: 20.473s $0.003967
+t3.large [gzip, 700 items]: 1 configurations x 1 repeats; 1 runs to do
+[1/1] rep1 f=0.0 s=8 v=3: 19.624s $0.00392
+t3.large [gzip, 700 items]: 1 configurations x 1 repeats; 1 runs to do
+[1/1] rep1 f=0.0 s=8 v=3: 19.834s $0.00384
+t3.large [gzip, 700 items]: 1 configurations x 1 repeats; 1 runs to do
+[1/1] rep1 f=0.0 s=8 v=3: 15.634s $0.003533
+t3.large [gzip, 700 items]: 1 configurations x 1 repeats; 1 runs to do
+[1/1] rep1 f=0.0 s=8 v=3: 20.706s $0.003766
+t3.large [gzip, 700 items]: 1 configurations x 1 repeats; 1 runs to do
+[1/1] rep1 f=0.0 s=8 v=3: 19.873s $0.003911
+t3.large [gzip, 700 items]: 1 configurations x 1 repeats; 1 runs to do
+[1/1] rep1 f=0.0 s=8 v=3: 19.334s $0.003674
+t3.large [gzip, 700 items]: 1 configurations x 1 repeats; 1 runs to do
+[1/1] rep1 f=0.0 s=8 v=3: 18.652s $0.003564

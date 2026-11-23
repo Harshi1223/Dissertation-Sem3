@@ -1,0 +1,591 @@
+
+=== 22:53:18 gzip reference 1400 and 2100 items
+{
+  "fn": "gzip",
+  "items": 1400,
+  "seconds": 177.34,
+  "sha256": "7689bc6afc829ff1715e070a04878569c50f056c8fcd2159299741b4412a4e9f"
+}
+{
+  "fn": "gzip",
+  "items": 2100,
+  "seconds": 267.08,
+  "sha256": "6a99b32b204bfb72375b2d202a5052f434bfc33d22760bfedddaaf6552a88ec7"
+}
+
+=== 23:00:43 gzip 2x job size grid
+t3.large [gzip, 1400 items]: 7 configurations x 2 repeats; 14 runs to do
+[1/14] rep1 f=0.5 s=8 v=3: 73.297s $0.00479
+[2/14] rep1 f=1.0 s=0 v=-: 144.11s $0.003331
+[3/14] rep1 f=0.4 s=8 v=3: 58.536s $0.005098
+[4/14] rep1 f=0.3 s=8 v=3: 43.36s $0.005355
+[5/14] rep1 f=0.1 s=8 v=3: 25.78s $0.006168
+[6/14] rep1 f=0.2 s=8 v=3: 29.183s $0.005604
+[7/14] rep1 f=0.0 s=8 v=3: 28.495s $0.006834
+[8/14] rep2 f=0.2 s=8 v=3: 29.04s $0.005626
+[9/14] rep2 f=0.1 s=8 v=3: 25.726s $0.006157
+[10/14] rep2 f=1.0 s=0 v=-: 143.735s $0.003322
+[11/14] rep2 f=0.0 s=8 v=3: 37.646s $0.007761
+[12/14] rep2 f=0.5 s=8 v=3: 72.045s $0.005017
+[13/14] rep2 f=0.4 s=8 v=3: 57.74s $0.005376
+[14/14] rep2 f=0.3 s=8 v=3: 43.921s $0.005719
+
+=== 23:14:16 gzip 3x job size grid
+t3.large [gzip, 2100 items]: 7 configurations x 2 repeats; 14 runs to do
+[1/14] rep1 f=0.5 s=8 v=3: 108.319s $0.007516
+[2/14] rep1 f=1.0 s=0 v=-: 215.834s $0.004988
+[3/14] rep1 f=0.4 s=8 v=3: 87.388s $0.008229
+[4/14] rep1 f=0.3 s=8 v=3: 65.307s $0.008615
+[5/14] rep1 f=0.1 s=8 v=3: 49.038s $0.010092
+[6/14] rep1 f=0.2 s=8 v=3: 43.82s $0.008957
+[7/14] rep1 f=0.0 s=8 v=3: 54.238s $0.011167
+[8/14] rep2 f=0.2 s=8 v=3: 44.345s $0.008979
+[9/14] rep2 f=0.1 s=8 v=3: 49.502s $0.010158
+[10/14] rep2 f=1.0 s=0 v=-: 216.299s $0.004999
+[11/14] rep2 f=0.0 s=8 v=3: 54.373s $0.010937
+[12/14] rep2 f=0.5 s=8 v=3: 109.072s $0.007368
+[13/14] rep2 f=0.4 s=8 v=3: 86.916s $0.007845
+[14/14] rep2 f=0.3 s=8 v=3: 65.366s $0.008302
+
+=== 23:35:06 live tool pyaes
+[1 catalogue] function pyaes
+[2 calibrate] 250 of 2500 items (10%), EC2 only and Lambda probe
+  EC2 9.23 s, Lambda 1.95 s for 250 items
+[3 select] predicted wall time / cost per EC2 share
+  share 0.00:    16.8 s  $0.00388
+  share 0.05:    16.3 s  $0.00407
+  share 0.10:    15.5 s  $0.00386
+  share 0.15:    14.7 s  $0.00365
+  share 0.20:    18.5 s  $0.00355  <- pick
+  share 0.25:    22.9 s  $0.00346
+  share 0.30:    27.4 s  $0.00337
+  share 0.35:    31.8 s  $0.00328
+  share 0.40:    36.3 s  $0.00320
+  share 0.45:    40.8 s  $0.00311
+  share 0.50:    45.2 s  $0.00302
+  share 0.60:    54.2 s  $0.00285
+  share 0.70:    63.1 s  $0.00267
+  share 0.80:    72.0 s  $0.00250
+  share 1.00:    89.6 s  $0.00207
+  bound: within 22.0 s (50% over the best predicted 14.7 s)
+[4 run] share 0.2 on the full job
+  measured 18.4 s, $0.00322, hash ok: None
+[5 check] predicted 18.5 s vs measured 18.4 s: error 0.6% (tolerance 15%)
+[6 recalibrate] not needed
+[compare] EC2 only and Lambda only on the full job
+  EC2 only: 91.5 s, $0.00211
+  Lambda only: 18.1 s, $0.00391
+summary: pick share 0.2: 18.4 s, $0.00322 (calibration cost $0.00062)
+
+=== 23:37:27 live tool thumb
+[1 catalogue] function thumb
+[2 calibrate] 100 of 1000 items (10%), EC2 only and Lambda probe
+  EC2 6.87 s, Lambda 1.31 s for 100 items
+[3 select] predicted wall time / cost per EC2 share
+  share 0.00:    10.4 s  $0.00239
+  share 0.05:    10.2 s  $0.00251
+  share 0.10:     9.7 s  $0.00238
+  share 0.15:    10.5 s  $0.00228
+  share 0.20:    13.7 s  $0.00224  <- pick
+  share 0.25:    17.0 s  $0.00220
+  share 0.30:    20.3 s  $0.00216
+  share 0.35:    23.6 s  $0.00212
+  share 0.40:    26.9 s  $0.00208
+  share 0.45:    30.2 s  $0.00204
+  share 0.50:    33.4 s  $0.00200
+  share 0.60:    40.0 s  $0.00192
+  share 0.70:    46.6 s  $0.00184
+  share 0.80:    53.2 s  $0.00176
+  share 1.00:    66.0 s  $0.00153
+  bound: within 14.5 s (50% over the best predicted 9.7 s)
+[4 run] share 0.2 on the full job
+  measured 11.9 s, $0.00231, hash ok: None
+[5 check] predicted 13.7 s vs measured 11.9 s: error 15.3% (tolerance 15%)
+[6 recalibrate] error above tolerance: scaling the model by measured / predicted
+  factors: EC2 x0.89, Lambda x1.11; new pick share 0.25 (was 0.2)
+[compare] EC2 only and Lambda only on the full job
+  EC2 only: 59.4 s, $0.00137
+  Lambda only: 11.9 s, $0.00281
+summary: pick share 0.2: 11.9 s, $0.00231 (calibration cost $0.00046)
+
+=== 23:39:00 s3xfer live tool repeat 01
+[1 catalogue] function s3xfer
+[2 calibrate] 90 of 900 items (10%), EC2 only and Lambda probe
+  EC2 5.03 s, Lambda 1.52 s for 90 items
+[3 select] predicted wall time / cost per EC2 share
+  share 0.00:    12.5 s  $0.00289
+  share 0.05:    12.2 s  $0.00303
+  share 0.10:    11.6 s  $0.00287
+  share 0.15:    11.0 s  $0.00272
+  share 0.20:    10.4 s  $0.00256
+  share 0.25:    12.4 s  $0.00247
+  share 0.30:    14.8 s  $0.00238  <- pick
+  share 0.35:    17.1 s  $0.00230
+  share 0.40:    19.5 s  $0.00221
+  share 0.45:    21.9 s  $0.00213
+  share 0.50:    24.2 s  $0.00204
+  share 0.60:    29.0 s  $0.00187
+  share 0.70:    33.7 s  $0.00169
+  share 0.80:    38.4 s  $0.00152
+  share 1.00:    47.6 s  $0.00110
+  bound: within 15.6 s (50% over the best predicted 10.4 s)
+[4 run] share 0.3 on the full job
+  measured 15.1 s, $0.00222, hash ok: True
+[5 check] predicted 14.8 s vs measured 15.1 s: error 2.3% (tolerance 15%)
+[6 recalibrate] not needed
+summary: pick share 0.3: 15.1 s, $0.00222 (calibration cost $0.00043)
+
+=== 23:39:23 s3xfer live tool repeat 02
+[1 catalogue] function s3xfer
+[2 calibrate] 90 of 900 items (10%), EC2 only and Lambda probe
+  EC2 4.70 s, Lambda 1.57 s for 90 items
+[3 select] predicted wall time / cost per EC2 share
+  share 0.00:    13.0 s  $0.00300
+  share 0.05:    12.7 s  $0.00314
+  share 0.10:    12.0 s  $0.00298
+  share 0.15:    11.4 s  $0.00282
+  share 0.20:    10.8 s  $0.00266
+  share 0.25:    11.6 s  $0.00253
+  share 0.30:    13.8 s  $0.00244
+  share 0.35:    16.0 s  $0.00234  <- pick
+  share 0.40:    18.2 s  $0.00225
+  share 0.45:    20.4 s  $0.00215
+  share 0.50:    22.6 s  $0.00206
+  share 0.60:    27.0 s  $0.00186
+  share 0.70:    31.4 s  $0.00167
+  share 0.80:    35.8 s  $0.00148
+  share 1.00:    44.2 s  $0.00102
+  bound: within 16.1 s (50% over the best predicted 10.8 s)
+[4 run] share 0.35 on the full job
+  measured 16.1 s, $0.00205, hash ok: True
+[5 check] predicted 16.0 s vs measured 16.1 s: error 0.9% (tolerance 15%)
+[6 recalibrate] not needed
+summary: pick share 0.35: 16.1 s, $0.00205 (calibration cost $0.00043)
+
+=== 23:39:47 s3xfer live tool repeat 03
+[1 catalogue] function s3xfer
+[2 calibrate] 90 of 900 items (10%), EC2 only and Lambda probe
+  EC2 4.97 s, Lambda 1.40 s for 90 items
+[3 select] predicted wall time / cost per EC2 share
+  share 0.00:    11.3 s  $0.00260
+  share 0.05:    11.0 s  $0.00273
+  share 0.10:    10.5 s  $0.00259
+  share 0.15:     9.9 s  $0.00245
+  share 0.20:     9.9 s  $0.00232
+  share 0.25:    12.3 s  $0.00225
+  share 0.30:    14.6 s  $0.00218  <- pick
+  share 0.35:    16.9 s  $0.00210
+  share 0.40:    19.3 s  $0.00203
+  share 0.45:    21.6 s  $0.00196
+  share 0.50:    23.9 s  $0.00189
+  share 0.60:    28.6 s  $0.00174
+  share 0.70:    33.3 s  $0.00160
+  share 0.80:    38.0 s  $0.00145
+  share 1.00:    47.0 s  $0.00109
+  bound: within 14.9 s (50% over the best predicted 9.9 s)
+[4 run] share 0.3 on the full job
+  measured 16.4 s, $0.00219, hash ok: True
+[5 check] predicted 14.6 s vs measured 16.4 s: error 11.0% (tolerance 15%)
+[6 recalibrate] not needed
+summary: pick share 0.3: 16.4 s, $0.00219 (calibration cost $0.00042)
+
+=== 23:40:11 s3xfer live tool repeat 04
+[1 catalogue] function s3xfer
+[2 calibrate] 90 of 900 items (10%), EC2 only and Lambda probe
+  EC2 4.71 s, Lambda 1.41 s for 90 items
+[3 select] predicted wall time / cost per EC2 share
+  share 0.00:    11.4 s  $0.00263
+  share 0.05:    11.2 s  $0.00276
+  share 0.10:    10.6 s  $0.00262
+  share 0.15:    10.1 s  $0.00248
+  share 0.20:     9.5 s  $0.00234
+  share 0.25:    11.6 s  $0.00226
+  share 0.30:    13.8 s  $0.00218  <- pick
+  share 0.35:    16.0 s  $0.00211
+  share 0.40:    18.3 s  $0.00203
+  share 0.45:    20.5 s  $0.00195
+  share 0.50:    22.7 s  $0.00188
+  share 0.60:    27.1 s  $0.00172
+  share 0.70:    31.5 s  $0.00157
+  share 0.80:    35.9 s  $0.00141
+  share 1.00:    44.4 s  $0.00103
+  bound: within 14.2 s (50% over the best predicted 9.5 s)
+[4 run] share 0.3 on the full job
+  measured 14.6 s, $0.00215, hash ok: True
+[5 check] predicted 13.8 s vs measured 14.6 s: error 5.3% (tolerance 15%)
+[6 recalibrate] not needed
+summary: pick share 0.3: 14.6 s, $0.00215 (calibration cost $0.00042)
+
+=== 23:40:33 s3xfer live tool repeat 05
+[1 catalogue] function s3xfer
+[2 calibrate] 90 of 900 items (10%), EC2 only and Lambda probe
+  EC2 4.88 s, Lambda 1.37 s for 90 items
+[3 select] predicted wall time / cost per EC2 share
+  share 0.00:    11.0 s  $0.00254
+  share 0.05:    10.8 s  $0.00266
+  share 0.10:    10.2 s  $0.00253
+  share 0.15:     9.7 s  $0.00239
+  share 0.20:     9.8 s  $0.00227
+  share 0.25:    12.0 s  $0.00220
+  share 0.30:    14.3 s  $0.00213  <- pick
+  share 0.35:    16.6 s  $0.00206
+  share 0.40:    18.9 s  $0.00199
+  share 0.45:    21.2 s  $0.00192
+  share 0.50:    23.5 s  $0.00185
+  share 0.60:    28.1 s  $0.00171
+  share 0.70:    32.6 s  $0.00157
+  share 0.80:    37.2 s  $0.00142
+  share 1.00:    46.1 s  $0.00106
+  bound: within 14.6 s (50% over the best predicted 9.7 s)
+[4 run] share 0.3 on the full job
+  measured 13.8 s, $0.00214, hash ok: True
+[5 check] predicted 14.3 s vs measured 13.8 s: error 3.5% (tolerance 15%)
+[6 recalibrate] not needed
+summary: pick share 0.3: 13.8 s, $0.00214 (calibration cost $0.00041)
+
+=== 23:40:55 s3xfer live tool repeat 06
+[1 catalogue] function s3xfer
+[2 calibrate] 90 of 900 items (10%), EC2 only and Lambda probe
+  EC2 4.56 s, Lambda 1.54 s for 90 items
+[3 select] predicted wall time / cost per EC2 share
+  share 0.00:    12.7 s  $0.00293
+  share 0.05:    12.4 s  $0.00307
+  share 0.10:    11.8 s  $0.00291
+  share 0.15:    11.1 s  $0.00276
+  share 0.20:    10.5 s  $0.00260
+  share 0.25:    11.3 s  $0.00247
+  share 0.30:    13.4 s  $0.00238
+  share 0.35:    15.5 s  $0.00229  <- pick
+  share 0.40:    17.6 s  $0.00219
+  share 0.45:    19.8 s  $0.00210
+  share 0.50:    21.9 s  $0.00201
+  share 0.60:    26.2 s  $0.00182
+  share 0.70:    30.4 s  $0.00163
+  share 0.80:    34.7 s  $0.00144
+  share 1.00:    42.9 s  $0.00099
+  bound: within 15.8 s (50% over the best predicted 10.5 s)
+[4 run] share 0.35 on the full job
+  measured 16.0 s, $0.00212, hash ok: True
+[5 check] predicted 15.5 s vs measured 16.0 s: error 3.2% (tolerance 15%)
+[6 recalibrate] not needed
+summary: pick share 0.35: 16.0 s, $0.00212 (calibration cost $0.00043)
+
+=== 23:41:18 s3xfer live tool repeat 07
+[1 catalogue] function s3xfer
+[2 calibrate] 90 of 900 items (10%), EC2 only and Lambda probe
+  EC2 4.80 s, Lambda 1.43 s for 90 items
+[3 select] predicted wall time / cost per EC2 share
+  share 0.00:    11.6 s  $0.00267
+  share 0.05:    11.3 s  $0.00280
+  share 0.10:    10.8 s  $0.00266
+  share 0.15:    10.2 s  $0.00252
+  share 0.20:     9.6 s  $0.00237
+  share 0.25:    11.9 s  $0.00230
+  share 0.30:    14.1 s  $0.00222  <- pick
+  share 0.35:    16.4 s  $0.00214
+  share 0.40:    18.6 s  $0.00206
+  share 0.45:    20.9 s  $0.00198
+  share 0.50:    23.1 s  $0.00191
+  share 0.60:    27.6 s  $0.00175
+  share 0.70:    32.1 s  $0.00159
+  share 0.80:    36.6 s  $0.00144
+  share 1.00:    45.3 s  $0.00105
+  bound: within 14.4 s (50% over the best predicted 9.6 s)
+[4 run] share 0.3 on the full job
+  measured 14.4 s, $0.00215, hash ok: True
+[5 check] predicted 14.1 s vs measured 14.4 s: error 1.9% (tolerance 15%)
+[6 recalibrate] not needed
+summary: pick share 0.3: 14.4 s, $0.00215 (calibration cost $0.00042)
+
+=== 23:41:40 s3xfer live tool repeat 08
+[1 catalogue] function s3xfer
+[2 calibrate] 90 of 900 items (10%), EC2 only and Lambda probe
+  EC2 4.90 s, Lambda 2.28 s for 90 items
+[3 select] predicted wall time / cost per EC2 share
+  share 0.00:    20.1 s  $0.00464
+  share 0.05:    19.4 s  $0.00486
+  share 0.10:    18.4 s  $0.00461
+  share 0.15:    17.5 s  $0.00436
+  share 0.20:    16.5 s  $0.00411
+  share 0.25:    15.5 s  $0.00385
+  share 0.30:    14.5 s  $0.00360
+  share 0.35:    16.7 s  $0.00343
+  share 0.40:    19.0 s  $0.00325
+  share 0.45:    21.3 s  $0.00308  <- pick
+  share 0.50:    23.6 s  $0.00290
+  share 0.60:    28.2 s  $0.00255
+  share 0.70:    32.8 s  $0.00220
+  share 0.80:    37.4 s  $0.00185
+  share 1.00:    46.3 s  $0.00107
+  bound: within 21.7 s (50% over the best predicted 14.5 s)
+[4 run] share 0.45 on the full job
+  measured 21.2 s, $0.00194, hash ok: True
+[5 check] predicted 21.3 s vs measured 21.2 s: error 0.4% (tolerance 15%)
+[6 recalibrate] not needed
+summary: pick share 0.45: 21.2 s, $0.00194 (calibration cost $0.00055)
+
+=== 23:42:10 s3xfer live tool repeat 09
+[1 catalogue] function s3xfer
+[2 calibrate] 90 of 900 items (10%), EC2 only and Lambda probe
+  EC2 4.82 s, Lambda 1.54 s for 90 items
+[3 select] predicted wall time / cost per EC2 share
+  share 0.00:    12.7 s  $0.00294
+  share 0.05:    12.4 s  $0.00308
+  share 0.10:    11.8 s  $0.00292
+  share 0.15:    11.2 s  $0.00276
+  share 0.20:    10.6 s  $0.00261
+  share 0.25:    11.9 s  $0.00249
+  share 0.30:    14.1 s  $0.00240  <- pick
+  share 0.35:    16.4 s  $0.00231
+  share 0.40:    18.7 s  $0.00222
+  share 0.45:    20.9 s  $0.00213
+  share 0.50:    23.2 s  $0.00204
+  share 0.60:    27.7 s  $0.00186
+  share 0.70:    32.2 s  $0.00167
+  share 0.80:    36.7 s  $0.00149
+  share 1.00:    45.5 s  $0.00105
+  bound: within 15.8 s (50% over the best predicted 10.6 s)
+[4 run] share 0.3 on the full job
+  measured 14.1 s, $0.00215, hash ok: True
+[5 check] predicted 14.1 s vs measured 14.1 s: error 0.2% (tolerance 15%)
+[6 recalibrate] not needed
+summary: pick share 0.3: 14.1 s, $0.00215 (calibration cost $0.00042)
+
+=== 23:42:33 s3xfer live tool repeat 10
+[1 catalogue] function s3xfer
+[2 calibrate] 90 of 900 items (10%), EC2 only and Lambda probe
+  EC2 4.69 s, Lambda 1.63 s for 90 items
+[3 select] predicted wall time / cost per EC2 share
+  share 0.00:    13.6 s  $0.00313
+  share 0.05:    13.2 s  $0.00328
+  share 0.10:    12.6 s  $0.00312
+  share 0.15:    11.9 s  $0.00295
+  share 0.20:    11.2 s  $0.00278
+  share 0.25:    11.6 s  $0.00263
+  share 0.30:    13.8 s  $0.00253
+  share 0.35:    16.0 s  $0.00243  <- pick
+  share 0.40:    18.2 s  $0.00233
+  share 0.45:    20.3 s  $0.00222
+  share 0.50:    22.5 s  $0.00212
+  share 0.60:    26.9 s  $0.00192
+  share 0.70:    31.3 s  $0.00171
+  share 0.80:    35.7 s  $0.00151
+  share 1.00:    44.2 s  $0.00102
+  bound: within 16.8 s (50% over the best predicted 11.2 s)
+[4 run] share 0.35 on the full job
+  measured 16.0 s, $0.00206, hash ok: True
+[5 check] predicted 16.0 s vs measured 16.0 s: error 0.0% (tolerance 15%)
+[6 recalibrate] not needed
+summary: pick share 0.35: 16.0 s, $0.00206 (calibration cost $0.00043)
+
+=== 23:42:56 5% calibration gzip
+[1 catalogue] function gzip
+[2 calibrate] 35 of 700 items (5%), EC2 only and Lambda probe
+  EC2 3.99 s, Lambda 1.08 s for 35 items
+[3 select] predicted wall time / cost per EC2 share
+  share 0.00:    16.0 s  $0.00368
+  share 0.05:    15.5 s  $0.00386
+  share 0.10:    14.7 s  $0.00366
+  share 0.15:    13.9 s  $0.00346
+  share 0.20:    15.4 s  $0.00331
+  share 0.25:    19.0 s  $0.00322  <- pick
+  share 0.30:    22.7 s  $0.00312
+  share 0.35:    26.4 s  $0.00303
+  share 0.40:    30.1 s  $0.00293
+  share 0.45:    33.8 s  $0.00284
+  share 0.50:    37.5 s  $0.00274
+  share 0.60:    44.9 s  $0.00255
+  share 0.70:    52.2 s  $0.00236
+  share 0.80:    59.6 s  $0.00217
+  share 1.00:    74.1 s  $0.00171
+  bound: within 20.9 s (50% over the best predicted 13.9 s)
+[4 run] share 0.25 on the full job
+  measured 18.3 s, $0.00282, hash ok: True
+[5 check] predicted 19.0 s vs measured 18.3 s: error 4.3% (tolerance 15%)
+[6 recalibrate] not needed
+summary: pick share 0.25: 18.3 s, $0.00282 (calibration cost $0.00028)
+
+=== 23:43:21 5% calibration matmul_l
+[1 catalogue] function matmul_l
+[2 calibrate] 18 of 360 items (5%), EC2 only and Lambda probe
+  EC2 4.38 s, Lambda 2.05 s for 18 items
+[3 select] predicted wall time / cost per EC2 share
+  share 0.00:    35.3 s  $0.00813
+  share 0.05:    33.8 s  $0.00851
+  share 0.10:    32.1 s  $0.00807
+  share 0.15:    30.3 s  $0.00762
+  share 0.20:    28.6 s  $0.00718
+  share 0.25:    26.8 s  $0.00674
+  share 0.30:    25.1 s  $0.00629
+  share 0.35:    29.2 s  $0.00598
+  share 0.40:    33.2 s  $0.00568
+  share 0.45:    37.3 s  $0.00537  <- pick
+  share 0.50:    41.4 s  $0.00506
+  share 0.60:    49.5 s  $0.00444
+  share 0.70:    57.7 s  $0.00382
+  share 0.80:    65.9 s  $0.00321
+  share 1.00:    81.9 s  $0.00189
+  bound: within 37.6 s (50% over the best predicted 25.1 s)
+[4 run] share 0.45 on the full job
+  measured 33.4 s, $0.00336, hash ok: True
+[5 check] predicted 37.3 s vs measured 33.4 s: error 11.8% (tolerance 15%)
+[6 recalibrate] not needed
+summary: pick share 0.45: 33.4 s, $0.00336 (calibration cost $0.00039)
+
+=== 23:44:03 5% calibration s3xfer
+[1 catalogue] function s3xfer
+[2 calibrate] 45 of 900 items (5%), EC2 only and Lambda probe
+  EC2 2.40 s, Lambda 0.76 s for 45 items
+[3 select] predicted wall time / cost per EC2 share
+  share 0.00:     9.5 s  $0.00219
+  share 0.05:     9.4 s  $0.00230
+  share 0.10:     8.9 s  $0.00219
+  share 0.15:     8.4 s  $0.00207
+  share 0.20:     9.0 s  $0.00198
+  share 0.25:    11.1 s  $0.00192  <- pick
+  share 0.30:    13.2 s  $0.00186
+  share 0.35:    15.3 s  $0.00181
+  share 0.40:    17.4 s  $0.00175
+  share 0.45:    19.5 s  $0.00169
+  share 0.50:    21.6 s  $0.00163
+  share 0.60:    25.8 s  $0.00152
+  share 0.70:    30.0 s  $0.00140
+  share 0.80:    34.2 s  $0.00129
+  share 1.00:    42.3 s  $0.00098
+  bound: within 12.7 s (50% over the best predicted 8.4 s)
+[4 run] share 0.25 on the full job
+  measured 11.7 s, $0.00222, hash ok: True
+[5 check] predicted 11.1 s vs measured 11.7 s: error 5.4% (tolerance 15%)
+[6 recalibrate] not needed
+summary: pick share 0.25: 11.7 s, $0.00222 (calibration cost $0.00022)
+
+=== 23:44:19 finer share grid matmul_l
+t3.large [matmul_l, 360 items]: 12 configurations x 2 repeats; 24 runs to do
+[1/24] rep1 f=0.5 s=8 v=3: 38.743s $0.003258
+[2/24] rep1 f=0.05 s=8 v=3: 28.023s $0.005125
+[3/24] rep1 f=0.45 s=8 v=3: 35.068s $0.003396
+[4/24] rep1 f=0.15 s=8 v=3: 25.455s $0.004612
+[5/24] rep1 f=1.0 s=0 v=-: 80.458s $0.001859
+[6/24] rep1 f=0.3 s=8 v=3: 24.629s $0.003688
+[7/24] rep1 f=0.4 s=8 v=3: 29.339s $0.003324
+[8/24] rep1 f=0.25 s=8 v=3: 19.098s $0.003736
+[9/24] rep1 f=0.35 s=8 v=3: 28.22s $0.003513
+[10/24] rep1 f=0.1 s=8 v=3: 18.486s $0.004383
+[11/24] rep1 f=0.2 s=8 v=3: 16.162s $0.003845
+[12/24] rep1 f=0.0 s=8 v=3: 19.901s $0.00481
+[13/24] rep2 f=0.25 s=8 v=3: 20.911s $0.003781
+[14/24] rep2 f=0.2 s=8 v=3: 16.224s $0.003887
+[15/24] rep2 f=1.0 s=0 v=-: 80.098s $0.001851
+[16/24] rep2 f=0.0 s=8 v=3: 20.242s $0.004851
+[17/24] rep2 f=0.35 s=8 v=3: 26.334s $0.003462
+[18/24] rep2 f=0.45 s=8 v=3: 33.252s $0.003258
+[19/24] rep2 f=0.15 s=8 v=3: 17.508s $0.004183
+[20/24] rep2 f=0.1 s=8 v=3: 18.194s $0.004445
+[21/24] rep2 f=0.05 s=8 v=3: 19.369s $0.004678
+[22/24] rep2 f=0.5 s=8 v=3: 41.088s $0.003189
+[23/24] rep2 f=0.4 s=8 v=3: 30.213s $0.003389
+[24/24] rep2 f=0.3 s=8 v=3: 24.74s $0.00371
+
+=== 23:56:11 finer share grid s3xfer
+t3.large [s3xfer, 900 items]: 12 configurations x 2 repeats; 24 runs to do
+[1/24] rep1 f=0.5 s=8 v=3: 24.279s $0.00191
+[2/24] rep1 f=0.05 s=8 v=3: 11.174s $0.002736
+[3/24] rep1 f=0.45 s=8 v=3: 20.53s $0.001916
+[4/24] rep1 f=0.15 s=8 v=3: 10.404s $0.002446
+[5/24] rep1 f=1.0 s=0 v=-: 45.439s $0.00105
+[6/24] rep1 f=0.3 s=8 v=3: 13.669s $0.002183
+[7/24] rep1 f=0.4 s=8 v=3: 20.653s $0.002062
+[8/24] rep1 f=0.25 s=8 v=3: 11.786s $0.002231
+[9/24] rep1 f=0.35 s=8 v=3: 16.285s $0.002063
+[10/24] rep1 f=0.1 s=8 v=3: 11.292s $0.002623
+[11/24] rep1 f=0.2 s=8 v=3: 9.603s $0.00234
+[12/24] rep1 f=0.0 s=8 v=3: 13.277s $0.002936
+[13/24] rep2 f=0.25 s=8 v=3: 11.911s $0.002272
+[14/24] rep2 f=0.2 s=8 v=3: 9.684s $0.002289
+[15/24] rep2 f=1.0 s=0 v=-: 48.529s $0.001122
+[16/24] rep2 f=0.0 s=8 v=3: 13.718s $0.00305
+[17/24] rep2 f=0.35 s=8 v=3: 16.668s $0.002139
+[18/24] rep2 f=0.45 s=8 v=3: 21.059s $0.001977
+[19/24] rep2 f=0.15 s=8 v=3: 11.614s $0.00261
+[20/24] rep2 f=0.1 s=8 v=3: 11.042s $0.002688
+[21/24] rep2 f=0.05 s=8 v=3: 11.742s $0.002803
+[22/24] rep2 f=0.5 s=8 v=3: 25.761s $0.001971
+[23/24] rep2 f=0.4 s=8 v=3: 19.728s $0.002134
+[24/24] rep2 f=0.3 s=8 v=3: 14.283s $0.002287
+
+=== 00:03:16 Lambda slices 4 and 16 gzip
+t3.large [gzip, 700 items]: 10 configurations x 2 repeats; 20 runs to do
+[1/20] rep1 f=0.4 s=4 v=3: 29.679s $0.002511
+[2/20] rep1 f=0.0 s=16 v=3: 10.402s $0.003467
+[3/20] rep1 f=0.2 s=16 v=3: 14.675s $0.002821
+[4/20] rep1 f=0.3 s=4 v=3: 25.834s $0.002989
+[5/20] rep1 f=0.4 s=16 v=3: 29.347s $0.002542
+[6/20] rep1 f=0.3 s=16 v=3: 22.024s $0.002684
+[7/20] rep1 f=0.1 s=16 v=3: 8.384s $0.002996
+[8/20] rep1 f=0.1 s=4 v=3: 32.856s $0.003852
+[9/20] rep1 f=0.2 s=4 v=3: 29.095s $0.003396
+[10/20] rep1 f=0.0 s=4 v=3: 36.281s $0.004183
+[11/20] rep2 f=0.2 s=4 v=3: 29.119s $0.003397
+[12/20] rep2 f=0.2 s=16 v=3: 14.776s $0.002826
+[13/20] rep2 f=0.0 s=4 v=3: 36.72s $0.004252
+[14/20] rep2 f=0.1 s=4 v=3: 33.191s $0.003822
+[15/20] rep2 f=0.4 s=16 v=3: 29.322s $0.002542
+[16/20] rep2 f=0.1 s=16 v=3: 8.366s $0.003004
+[17/20] rep2 f=0.3 s=16 v=3: 22.033s $0.002678
+[18/20] rep2 f=0.0 s=16 v=3: 9.141s $0.003335
+[19/20] rep2 f=0.4 s=4 v=3: 29.859s $0.002706
+[20/20] rep2 f=0.3 s=4 v=3: 25.503s $0.002919
+
+=== 00:11:12 Lambda slices 4 and 16 matmul_l
+t3.large [matmul_l, 360 items]: 10 configurations x 2 repeats; 20 runs to do
+[1/20] rep1 f=0.4 s=4 v=3: 36.545s $0.003879
+[2/20] rep1 f=0.0 s=16 v=3: 14.973s $0.00489
+[3/20] rep1 f=0.2 s=16 v=3: 15.184s $0.003945
+[4/20] rep1 f=0.3 s=4 v=3: 41.259s $0.004542
+[5/20] rep1 f=0.4 s=16 v=3: 29.857s $0.003401
+[6/20] rep1 f=0.3 s=16 v=3: 24.29s $0.003724
+[7/20] rep1 f=0.1 s=16 v=3: 13.74s $0.004374
+[8/20] rep1 f=0.1 s=4 v=3: 52.77s $0.005827
+[9/20] rep1 f=0.2 s=4 v=3: 47.102s $0.005195
+[10/20] rep1 f=0.0 s=4 v=3: 58.632s $0.006425
+[11/20] rep2 f=0.2 s=4 v=3: 47.028s $0.005188
+[12/20] rep2 f=0.2 s=16 v=3: 15.709s $0.00414
+[13/20] rep2 f=0.0 s=4 v=3: 58.844s $0.006939
+[14/20] rep2 f=0.1 s=4 v=3: 52.839s $0.00624
+[15/20] rep2 f=0.4 s=16 v=3: 31.96s $0.003544
+[16/20] rep2 f=0.1 s=16 v=3: 13.818s $0.004501
+[17/20] rep2 f=0.3 s=16 v=3: 22.51s $0.003804
+[18/20] rep2 f=0.0 s=16 v=3: 15.017s $0.005002
+[19/20] rep2 f=0.4 s=4 v=3: 35.177s $0.004211
+[20/20] rep2 f=0.3 s=4 v=3: 40.981s $0.004873
+
+=== 00:22:21 retrain demo, tolerance 3%
+[1 catalogue] function gzip
+[2 calibrate] 70 of 700 items (10%), EC2 only and Lambda probe
+  EC2 7.71 s, Lambda 1.96 s for 70 items
+[3 select] predicted wall time / cost per EC2 share
+  share 0.00:    16.9 s  $0.00389
+  share 0.05:    16.4 s  $0.00408
+  share 0.10:    15.5 s  $0.00387
+  share 0.15:    14.7 s  $0.00366
+  share 0.20:    15.4 s  $0.00349
+  share 0.25:    19.1 s  $0.00338  <- pick
+  share 0.30:    22.8 s  $0.00327
+  share 0.35:    26.5 s  $0.00317
+  share 0.40:    30.2 s  $0.00306
+  share 0.45:    33.9 s  $0.00296
+  share 0.50:    37.6 s  $0.00285
+  share 0.60:    45.0 s  $0.00264
+  share 0.70:    52.5 s  $0.00243
+  share 0.80:    59.9 s  $0.00222
+  share 1.00:    74.4 s  $0.00172
+  bound: within 22.1 s (50% over the best predicted 14.7 s)
+[4 run] share 0.25 on the full job
+  measured 18.1 s, $0.00293, hash ok: True
+[5 check] predicted 19.1 s vs measured 18.1 s: error 5.6% (tolerance 3%)
+[6 recalibrate] error above tolerance: scaling the model by measured / predicted
+  factors: EC2 x0.96, Lambda x1.08; new pick share 0.3 (was 0.25)
+  re-run: 22.0 s, $0.00284, hash ok: True
+summary: pick share 0.25: 18.1 s, $0.00293 (calibration cost $0.00056)
+
+=== 00:23:12 QUEUE DONE

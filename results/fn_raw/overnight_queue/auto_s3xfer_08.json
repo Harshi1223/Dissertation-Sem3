@@ -1,0 +1,41 @@
+{
+  "fn": "s3xfer",
+  "total": 900,
+  "eps": 0.5,
+  "calibration": {
+    "ec2": [
+      90,
+      4.901
+    ],
+    "lam": [
+      90,
+      2.283
+    ]
+  },
+  "calibration_cost_usd": 0.000551,
+  "pick_share": 0.45,
+  "predicted_wall": 21.3045,
+  "run": {
+    "fn": "s3xfer",
+    "ec2_type": "",
+    "ec2_share": 0.45,
+    "ec2_workers": 2,
+    "lambda_slices": 8,
+    "lambda_version": "3",
+    "lambda_memory_mb": 1769,
+    "items": 900,
+    "items_expected": 900,
+    "all_items_present": true,
+    "wall_seconds": 21.227,
+    "ec2_part_seconds": 21.221,
+    "lambda_part_seconds": 6.877,
+    "lambda_billed_ms_total": 50240,
+    "ec2_cost_usd": 0.000491,
+    "lambda_cost_usd": 0.001448,
+    "total_cost_usd": 0.001939,
+    "csv_sha256": "965ec792d1ad5619d00aa84146c638e8d0acb86d0d2edc75c240a0905816f8a2",
+    "hash_matches_expected": true
+  },
+  "error": 0.00365101050548832,
+  "recalibrated": false
+}
