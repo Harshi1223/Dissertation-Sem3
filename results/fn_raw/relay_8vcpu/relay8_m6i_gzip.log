@@ -1,0 +1,23 @@
+no stored reference for this size: the first run sets the hash, every later run must match it
+gzip rep 1 relay: wall 228.14s boot 13.98s cost $0.03633 (lambda 8 / vm 32)
+gzip rep 1 lambda: wall 274.46s boot s cost $0.059638 (lambda 40 / vm 0)
+gzip rep 1 keep: wall 163.04s boot 12.87s cost $0.053018 (lambda 24 / vm 16)
+gzip rep 1 static: wall 155.34s boot 12.26s cost $0.046222 (lambda 20 / vm 20)
+gzip rep 1 vm_cold: wall 293.04s boot 13.19s cost $0.031301 (lambda 0 / vm 40)
+gzip rep 2 keep: wall 219.8s boot 13.28s cost $0.064823 (lambda 24 / vm 16)
+gzip rep 2 lambda: wall 310.01s boot s cost $0.066844 (lambda 40 / vm 0)
+gzip rep 2 vm_cold: wall 292.29s boot 14.29s cost $0.031231 (lambda 0 / vm 40)
+gzip rep 2 static: wall 159.44s boot 15.24s cost $0.049495 (lambda 20 / vm 20)
+gzip rep 2 relay: wall 226.97s boot 12.41s cost $0.037437 (lambda 8 / vm 32)
+gzip rep 3 relay: wall 227.32s boot 14.07s cost $0.037493 (lambda 8 / vm 32)
+gzip rep 3 static: wall 158.85s boot 14.09s cost $0.049351 (lambda 20 / vm 20)
+gzip rep 3 vm_cold: wall 292.89s boot 13.69s cost $0.031288 (lambda 0 / vm 40)
+gzip rep 3 lambda: wall 308.68s boot s cost $0.064758 (lambda 40 / vm 0)
+gzip rep 3 keep: wall 221.88s boot 13.65s cost $0.06354 (lambda 24 / vm 16)
+
+mode        n  boot_s  wall_s   sd    cost_x1000  lam_chunks vm_chunks  hash_ok
+lambda      3     nan   297.7  16.5     63.747       40.0      0.0  3/3
+vm_cold     3    13.7   292.7   0.3     31.273        0.0     40.0  3/3
+static      3    13.9   157.9   1.8     48.356       20.0     20.0  3/3
+relay       3    13.5   227.5   0.5     37.087        8.0     32.0  3/3
+keep        3    13.3   201.6  27.3     60.460       24.0     16.0  3/3
