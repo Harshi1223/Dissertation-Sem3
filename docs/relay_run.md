@@ -9,7 +9,7 @@ Two real runs complement `src/relay_model.py`:
 | 2 | 23 Nov 2026 | `gzip`, 14,000 items in 40 chunks, about 300 s on Lambda | t3.2xlarge and m6i.2xlarge (8 vCPU each) | `src/fn_relay.py` | `results/fn_raw/relay_8vcpu/fn_relay8_gzip.csv` (t3.2xlarge, 10 runs), `results/fn_raw/relay_8vcpu/fn_relay8_m6i_gzip.csv` (m6i.2xlarge, 15 runs) |
 
 All hashes match in all runs. Model output for run 1: `results/relay_model.csv`.
-The folders `results/fn_raw/relay_5x` and `results/fn_raw/relay_20x` hold earlier `src/fn_relay.py` runs on other functions and job sizes; they are not summarised in this note.
+The folders `results/fn_raw/relay_5x` and `results/fn_raw/relay_20x` hold earlier `src/fn_relay.py` runs of `gzip` on a t3.large (17 Nov; the folder names give the job size): 5x has 7 boot times of 65.9 to 75.0 s (median 69.0 s), 20x has 6 of 63.8 to 88.7 s (median 73.1 s). `results/fn_relay_prebaked_gzip.csv` holds two relay runs on a t3.large (18 Nov) with boots of 26.1 and 32.9 s. The launch records (CloudTrail, first instance of each file) show image `ami-0c230065b91270bc6` for the two 17 Nov folders and `ami-08049081755f6d4e1` for the 18 Nov file. None of these runs is summarised in this note.
 Run 2 was added because the run-1 job is short: the VM takes a large share of the job's time just to boot, which favours Lambda-only. Run 2 uses a job about four times longer and a VM with 8 vCPUs, which is the regime the relay idea is meant for.
 
 ---
@@ -75,6 +75,7 @@ The model reproduces `vm_cold` almost exactly and the time of `lambda` and `keep
 | keep | 28 / 12 | 24 / 16 |
 
   The `static` share differs between the two types (35% of the chunks on t3.2xlarge, 50% on m6i.2xlarge), so compare the two types by the direction of an effect, not by exact percentages.
+- VM image: `ami-08049081755f6d4e1` (the project image) for both types, from the CloudTrail launch records of the first instance in each CSV (m6i.2xlarge `i-0d417a4f59b352246`, t3.2xlarge `i-0b4148ab56c2df8c1`); only those two launches were checked. Each launch passes a user-data script that installs packages, downloads the code from S3 and starts the worker (`launch_vm` in `src/fn_relay.py`), so boot includes that script.
 - Cost = EC2 billed seconds x hourly price + Lambda billed milliseconds. Prices: m6i.2xlarge $0.384/h; t3.2xlarge $0.3328/h. EBS and S3 requests are not counted.
 - **Surplus credits (t3.2xlarge only).** t3 instances run in unlimited mode, so CPU used above the baseline is billed as surplus credits at $0.05 per vCPU-hour (1 credit = 1 vCPU-minute). The raw `total_cost_usd` column leaves them out. The credits each VM used were taken from CloudWatch and added: `total_adj` in `results/fn_raw/relay_8vcpu/relay8_t3_adjusted.csv` is the cost to quote for t3.2xlarge. A T3 instance never gets launch credits, so a freshly launched VM bills from its first busy second. m6i has no credit system and needs no adjustment.
 
@@ -109,6 +110,6 @@ Boot time: m6i 12.3 to 15.2 s (median 13.7 s); t3.2xlarge 16.6 to 27.1 s (median
 ### Limits (state in the report)
 - Run 2 has 3 runs per mode on m6i and 2 on t3.2xlarge, one workload (`gzip`), one job size. Quote direction and spread, not tight intervals.
 - Our relay is a policy-level re-implementation (handover when the VM reports ready); the paper's relay is guided by its own predictions.
-- EC2 cost counts launch to terminate, which slightly overstates it; EBS and S3 request costs are not counted. Boot is the time from the launch call until the VM reports ready, so it depends on the image the VM starts from; a plain Amazon Linux image that installs the software at boot is a worst case (the header of `src/fn_relay.py` says so).
+- EC2 cost counts launch to terminate, which slightly overstates it; EBS and S3 request costs are not counted. Boot is the time from the launch call until the VM reports ready, so it depends on the image and the boot script: the 17 Nov runs (image `ami-0c230065b91270bc6`) booted in 64 to 89 s, the runs on the project image (`ami-08049081755f6d4e1`) in 12 to 33 s. What each image contains was not looked up.
 - The surplus-credit price ($0.05 per vCPU-hour) is the AWS rate for Linux unlimited mode; the t3.2xlarge ($0.3328 per hour) and t3.large prices were checked against the AWS Price List API on 23 Nov 2026.
 - The job in run 1 is the sample repeated ten times, not ten different samples. Throughput does not depend on duplicates, but it is not new data.

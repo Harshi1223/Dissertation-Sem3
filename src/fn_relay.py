@@ -6,8 +6,9 @@ The job is cut into --chunks contiguous item ranges. Modes, shuffled within each
   static   : VM launched at t=0 with a fixed share of the chunks (no relay); Lambda does the rest
   relay    : Lambda works while the VM boots; at handover the VM takes ALL remaining chunks, Lambda stops
   keep     : at handover the VM takes a share of the remaining chunks, Lambda keeps working on the rest
-EC2 cost = max(60 s, launch -> terminate) x price (EBS not counted). Boot time INCLUDES installing the software
-(the VM starts from the plain Amazon Linux image), so it is a worst case; a pre-built image would boot faster.
+EC2 cost = max(60 s, launch -> terminate) x price (EBS not counted). Boot time INCLUDES the user-data script (package installs,
+code download from S3, start of the worker). The image is whatever --ami says: with the project image (ami-08049081755f6d4e1) boots were
+12 to 33 s; with ami-0c230065b91270bc6 (17 Nov runs) 64 to 89 s.
 
 Commands (run on the controller, project root):
   python3.11 src/fn_relay.py run --fn gzip --bucket B --ami A --subnet S --sg G --key K --profile P --repeats 2
