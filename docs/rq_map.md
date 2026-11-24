@@ -14,7 +14,7 @@ Main evidence: the function benchmark (6 headline functions, 10 EC2 types, 60 le
 
 ## Outside the four questions
 
-- **Energy**: modelled, not measured, not compared with the baseline. One labelled extension item; code and CSVs kept (`src/energy_model.py`, `results/function_benchmark/fn_energy*.csv`).
+- **Energy**: modelled, not measured, not compared with the baseline. One labelled extension item; code and CSVs kept (`src/energy_model.py`, `results/fn_new/fn_energy*.csv`).
 - **SplitServe**: related work. Real evidence only in the Spark phase (`results/spark_*.csv`); in the function benchmark only a fixed-share default row (`results/function_benchmark/extra_A_*`).
 - **Component fidelity** (RF, GP+PI, Eq. 4, relay, retraining, similarity matching, cost model): a table in the method section, from `docs/smartpick_fidelity.md`. Real relay runs: `docs/relay_run.md`, `results/relay_runs.csv` (11 Nov, t3.large) and `results/fn_raw/relay_8vcpu/` (23 Nov, t3.2xlarge and m6i.2xlarge).
 - **Cost-model gaps**: `src/fn_cost_bias.py` (about 11% overstatement from slice billing), `src/fn_request_cost.py` (S3 requests, picks unchanged).
