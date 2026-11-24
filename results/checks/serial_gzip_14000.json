@@ -1,0 +1,12 @@
+{
+  "fn": "gzip",
+  "items": 14000,
+  "serial_seconds": 1829.68,
+  "serial_sha256": "20a346bfea69bc1f3e0cc06d9e1d43728339ebd33b4cea2bd468b9bfbb9d2a63",
+  "lambda_only_slices": 40,
+  "lambda_only_wall_s": 73.978,
+  "lambda_only_sha256": "20a346bfea69bc1f3e0cc06d9e1d43728339ebd33b4cea2bd468b9bfbb9d2a63",
+  "hash_matches_serial": true,
+  "all_items_present": true,
+  "timestamp": "2026-11-24T00:36:15"
+}

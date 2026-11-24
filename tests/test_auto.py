@@ -1,5 +1,5 @@
 import io, os, sys, time, json
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src"))
 import fn_bench, fn_run, fn_handler, fn_auto
 class Ctx: memory_limit_in_mb = 1769
 def fake_invoke(function, version, payload):

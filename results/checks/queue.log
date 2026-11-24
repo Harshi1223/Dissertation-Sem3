@@ -1,0 +1,140 @@
+QUEUE START 2026-11-23T23:13:36Z
+== noise sortint 23:13:36
+sortint rep 1: EC2 10.751 s, Lambda 1.786 s -> pick 0.15 (eps 0.25), 0.15 (eps 0.5)
+sortint rep 2: EC2 10.768 s, Lambda 1.719 s -> pick 0.15 (eps 0.25), 0.15 (eps 0.5)
+sortint rep 3: EC2 10.604 s, Lambda 1.726 s -> pick 0.15 (eps 0.25), 0.15 (eps 0.5)
+sortint rep 4: EC2 10.558 s, Lambda 1.742 s -> pick 0.15 (eps 0.25), 0.15 (eps 0.5)
+sortint rep 5: EC2 10.646 s, Lambda 1.737 s -> pick 0.15 (eps 0.25), 0.15 (eps 0.5)
+sortint rep 6: EC2 10.581 s, Lambda 1.74 s -> pick 0.15 (eps 0.25), 0.15 (eps 0.5)
+sortint rep 7: EC2 10.587 s, Lambda 1.739 s -> pick 0.15 (eps 0.25), 0.15 (eps 0.5)
+sortint rep 8: EC2 10.569 s, Lambda 1.756 s -> pick 0.15 (eps 0.25), 0.15 (eps 0.5)
+sortint rep 9: EC2 10.654 s, Lambda 1.707 s -> pick 0.15 (eps 0.25), 0.15 (eps 0.5)
+sortint rep 10: EC2 10.443 s, Lambda 1.739 s -> pick 0.15 (eps 0.25), 0.15 (eps 0.5)
+sortint rep 11: EC2 10.614 s, Lambda 1.733 s -> pick 0.15 (eps 0.25), 0.15 (eps 0.5)
+sortint rep 12: EC2 10.598 s, Lambda 1.767 s -> pick 0.15 (eps 0.25), 0.15 (eps 0.5)
+sortint rep 13: EC2 10.651 s, Lambda 1.747 s -> pick 0.15 (eps 0.25), 0.15 (eps 0.5)
+sortint rep 14: EC2 10.452 s, Lambda 1.741 s -> pick 0.15 (eps 0.25), 0.15 (eps 0.5)
+sortint rep 15: EC2 10.648 s, Lambda 1.742 s -> pick 0.15 (eps 0.25), 0.15 (eps 0.5)
+== noise wcount 23:16:45
+wcount rep 1: EC2 4.54 s, Lambda 1.139 s -> pick 0.2 (eps 0.25), 0.25 (eps 0.5)
+wcount rep 2: EC2 4.371 s, Lambda 1.145 s -> pick 0.2 (eps 0.25), 0.25 (eps 0.5)
+wcount rep 3: EC2 4.463 s, Lambda 1.148 s -> pick 0.2 (eps 0.25), 0.25 (eps 0.5)
+wcount rep 4: EC2 4.374 s, Lambda 1.154 s -> pick 0.2 (eps 0.25), 0.3 (eps 0.5)
+wcount rep 5: EC2 4.505 s, Lambda 1.148 s -> pick 0.2 (eps 0.25), 0.25 (eps 0.5)
+wcount rep 6: EC2 4.535 s, Lambda 1.161 s -> pick 0.2 (eps 0.25), 0.25 (eps 0.5)
+wcount rep 7: EC2 4.528 s, Lambda 1.158 s -> pick 0.2 (eps 0.25), 0.25 (eps 0.5)
+wcount rep 8: EC2 4.584 s, Lambda 1.151 s -> pick 0.2 (eps 0.25), 0.25 (eps 0.5)
+wcount rep 9: EC2 4.496 s, Lambda 1.192 s -> pick 0.2 (eps 0.25), 0.25 (eps 0.5)
+wcount rep 10: EC2 4.442 s, Lambda 1.183 s -> pick 0.2 (eps 0.25), 0.3 (eps 0.5)
+wcount rep 11: EC2 4.545 s, Lambda 1.11 s -> pick 0.2 (eps 0.25), 0.25 (eps 0.5)
+wcount rep 12: EC2 4.509 s, Lambda 1.135 s -> pick 0.2 (eps 0.25), 0.25 (eps 0.5)
+wcount rep 13: EC2 4.465 s, Lambda 1.139 s -> pick 0.2 (eps 0.25), 0.25 (eps 0.5)
+wcount rep 14: EC2 4.407 s, Lambda 1.082 s -> pick 0.2 (eps 0.25), 0.25 (eps 0.5)
+wcount rep 15: EC2 4.476 s, Lambda 1.094 s -> pick 0.2 (eps 0.25), 0.25 (eps 0.5)
+== grid sortint 23:18:42
+sortint rep 1 share 0.35: 36.087 s $0.002875 hash_ok True
+sortint rep 1 share 0.4: 40.974 s $0.00285 hash_ok True
+sortint rep 1 share 0.3: 31.087 s $0.00294 hash_ok True
+sortint rep 1 share 0.25: 25.853 s $0.002975 hash_ok True
+sortint rep 1 share 0.05: 16.219 s $0.003377 hash_ok True
+sortint rep 1 share 1.0: 103.57 s $0.002394 hash_ok True
+sortint rep 1 share 0.6: 62.167 s $0.002707 hash_ok True
+sortint rep 1 share 0.15: 15.671 s $0.003073 hash_ok True
+sortint rep 1 share 0.5: 51.414 s $0.002782 hash_ok True
+sortint rep 1 share 0.2: 20.725 s $0.003038 hash_ok True
+sortint rep 1 share 0.1: 15.296 s $0.003211 hash_ok True
+sortint rep 1 share 0.45: 45.867 s $0.002807 hash_ok True
+sortint rep 1 share 0.7: 72.186 s $0.002644 hash_ok True
+sortint rep 1 share 0.0: 16.78 s $0.003526 hash_ok True
+sortint rep 1 share 0.8: 82.504 s $0.00255 hash_ok True
+sortint rep 2 share 0.35: 35.764 s $0.002887 hash_ok True
+sortint rep 2 share 0.8: 81.235 s $0.002513 hash_ok True
+sortint rep 2 share 1.0: 100.89 s $0.002332 hash_ok True
+sortint rep 2 share 0.0: 16.899 s $0.00356 hash_ok True
+sortint rep 2 share 0.6: 60.77 s $0.002678 hash_ok True
+sortint rep 2 share 0.4: 40.881 s $0.002849 hash_ok True
+sortint rep 2 share 0.2: 20.465 s $0.003025 hash_ok True
+sortint rep 2 share 0.1: 15.325 s $0.003202 hash_ok True
+sortint rep 2 share 0.25: 25.919 s $0.002991 hash_ok True
+sortint rep 2 share 0.45: 45.799 s $0.002806 hash_ok True
+sortint rep 2 share 0.3: 30.648 s $0.00292 hash_ok True
+sortint rep 2 share 0.05: 16.071 s $0.003375 hash_ok True
+sortint rep 2 share 0.5: 51.05 s $0.002764 hash_ok True
+sortint rep 2 share 0.7: 71.164 s $0.002596 hash_ok True
+sortint rep 2 share 0.15: 15.547 s $0.003045 hash_ok True
+sortint rep 3 share 0.2: 20.35 s $0.002988 hash_ok True
+sortint rep 3 share 1.0: 101.422 s $0.002344 hash_ok True
+sortint rep 3 share 0.0: 16.749 s $0.003554 hash_ok True
+sortint rep 3 share 0.45: 45.803 s $0.002807 hash_ok True
+sortint rep 3 share 0.8: 81.214 s $0.002509 hash_ok True
+sortint rep 3 share 0.6: 61.134 s $0.002681 hash_ok True
+sortint rep 3 share 0.1: 15.308 s $0.00322 hash_ok True
+sortint rep 3 share 0.05: 15.958 s $0.003379 hash_ok True
+sortint rep 3 share 0.15: 15.434 s $0.003049 hash_ok True
+sortint rep 3 share 0.7: 70.539 s $0.002585 hash_ok True
+sortint rep 3 share 0.35: 35.312 s $0.002871 hash_ok True
+sortint rep 3 share 0.4: 40.528 s $0.002824 hash_ok True
+sortint rep 3 share 0.3: 30.921 s $0.002937 hash_ok True
+sortint rep 3 share 0.25: 25.713 s $0.002972 hash_ok True
+sortint rep 3 share 0.5: 51.163 s $0.002773 hash_ok True
+== grid wcount 23:50:16
+wcount rep 1 share 0.35: 15.957 s $0.001401 hash_ok True
+wcount rep 1 share 0.4: 18.151 s $0.001388 hash_ok True
+wcount rep 1 share 0.3: 13.673 s $0.001421 hash_ok True
+wcount rep 1 share 0.25: 11.845 s $0.001492 hash_ok True
+wcount rep 1 share 0.05: 9.671 s $0.001694 hash_ok True
+wcount rep 1 share 1.0: 41.07 s $0.000949 hash_ok True
+wcount rep 1 share 0.6: 25.856 s $0.001272 hash_ok True
+wcount rep 1 share 0.15: 8.867 s $0.001535 hash_ok True
+wcount rep 1 share 0.5: 21.595 s $0.001312 hash_ok True
+wcount rep 1 share 0.2: 9.886 s $0.001503 hash_ok True
+wcount rep 1 share 0.1: 9.643 s $0.001614 hash_ok True
+wcount rep 1 share 0.45: 19.723 s $0.001321 hash_ok True
+wcount rep 1 share 0.7: 29.923 s $0.001194 hash_ok True
+wcount rep 1 share 0.0: 10.153 s $0.001817 hash_ok True
+wcount rep 1 share 0.8: 33.874 s $0.001143 hash_ok True
+wcount rep 2 share 0.35: 15.944 s $0.001402 hash_ok True
+wcount rep 2 share 0.8: 34.632 s $0.001157 hash_ok True
+wcount rep 2 share 1.0: 41.715 s $0.000964 hash_ok True
+wcount rep 2 share 0.0: 10.507 s $0.001816 hash_ok True
+wcount rep 2 share 0.6: 26.297 s $0.001257 hash_ok True
+wcount rep 2 share 0.4: 18.107 s $0.001395 hash_ok True
+wcount rep 2 share 0.2: 10.098 s $0.001479 hash_ok True
+wcount rep 2 share 0.1: 9.444 s $0.001628 hash_ok True
+wcount rep 2 share 0.25: 12.582 s $0.001464 hash_ok True
+wcount rep 2 share 0.45: 20.597 s $0.001353 hash_ok True
+wcount rep 2 share 0.3: 14.197 s $0.001435 hash_ok True
+wcount rep 2 share 0.05: 10.152 s $0.001709 hash_ok True
+wcount rep 2 share 0.5: 22.3 s $0.001306 hash_ok True
+wcount rep 2 share 0.7: 30.125 s $0.001209 hash_ok True
+wcount rep 2 share 0.15: 8.966 s $0.001554 hash_ok True
+wcount rep 3 share 0.2: 10.016 s $0.00148 hash_ok True
+wcount rep 3 share 1.0: 41.52 s $0.00096 hash_ok True
+wcount rep 3 share 0.0: 9.933 s $0.001802 hash_ok True
+wcount rep 3 share 0.45: 20.392 s $0.001361 hash_ok True
+wcount rep 3 share 0.8: 35.133 s $0.00118 hash_ok True
+wcount rep 3 share 0.6: 27.204 s $0.00128 hash_ok True
+wcount rep 3 share 0.1: 9.926 s $0.001698 hash_ok True
+wcount rep 3 share 0.05: 10.333 s $0.001724 hash_ok True
+wcount rep 3 share 0.15: 9.486 s $0.001587 hash_ok True
+wcount rep 3 share 0.7: 30.17 s $0.001211 hash_ok True
+wcount rep 3 share 0.35: 16.132 s $0.001454 hash_ok True
+wcount rep 3 share 0.4: 18.601 s $0.001403 hash_ok True
+wcount rep 3 share 0.3: 14.425 s $0.001466 hash_ok True
+wcount rep 3 share 0.25: 12.189 s $0.001476 hash_ok True
+wcount rep 3 share 0.5: 22.43 s $0.001351 hash_ok True
+== serial gzip 14000 00:04:31
+serial reference: 14000 items in 1829.68 s, sha256 20a346bfea69bc1f3e0cc06d9e1d43728339ebd33b4cea2bd468b9bfbb9d2a63
+{
+  "fn": "gzip",
+  "items": 14000,
+  "serial_seconds": 1829.68,
+  "serial_sha256": "20a346bfea69bc1f3e0cc06d9e1d43728339ebd33b4cea2bd468b9bfbb9d2a63",
+  "lambda_only_slices": 40,
+  "lambda_only_wall_s": 73.978,
+  "lambda_only_sha256": "20a346bfea69bc1f3e0cc06d9e1d43728339ebd33b4cea2bd468b9bfbb9d2a63",
+  "hash_matches_serial": true,
+  "all_items_present": true,
+  "timestamp": "2026-11-24T00:36:15"
+}
+QUEUE DONE 2026-11-24T00:36:15Z

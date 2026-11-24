@@ -1,0 +1,16 @@
+check,fn,item,value,detail
+noise,sortint,pick eps0.25 modal share,0.15,15/15 repeats
+noise,sortint,pick eps0.5 modal share,0.15,15/15 repeats
+noise,sortint,EC2 calibration CV %,0.81,
+noise,sortint,Lambda probe CV %,1.04,
+grid,sortint,fastest share,0.1,15.31 s
+grid,sortint,eps 0.25 pick vs grid,0.15,15.55 s (+1.6% vs fastest); in bound True; cheapest in bound 0.15 (cost +0.0% vs it)
+grid,sortint,eps 0.5 pick vs grid,0.15,15.55 s (+1.6% vs fastest); in bound True; cheapest in bound 0.2 (cost +1.3% vs it)
+noise,wcount,pick eps0.25 modal share,0.2,15/15 repeats
+noise,wcount,pick eps0.5 modal share,0.25,13/15 repeats
+noise,wcount,EC2 calibration CV %,1.36,
+noise,wcount,Lambda probe CV %,2.49,
+grid,wcount,fastest share,0.15,9.11 s
+grid,wcount,eps 0.25 pick vs grid,0.2,10.00 s (+9.8% vs fastest); in bound True; cheapest in bound 0.2 (cost +0.0% vs it)
+grid,wcount,eps 0.5 pick vs grid,0.25,12.21 s (+34.0% vs fastest); in bound True; cheapest in bound 0.25 (cost +0.0% vs it)
+serial,gzip,hash match,True,"serial 1829.68 s, Lambda-only 73.978 s, 14000 items"
