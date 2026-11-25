@@ -38,5 +38,5 @@ Under this test (gzip, one t3.large, N up to 4 identical jobs started together, 
 - The arms ran one after another (EC2, Lambda, hybrid), so slow drift would not be spread evenly across arms.
 - The share was not recalibrated for each N.
 - Three batches per cell; jobs inside a batch are not independent, so the narrow EC2 and hybrid intervals reflect very stable timings and should not be read as precision on a large sample.
-- EC2 cost uses the listed price. T3 surplus-credit charges were not added; check `CPUSurplusCreditsCharged` in CloudWatch for 15:00-16:00 UTC on 25 Nov before quoting costs.
+- EC2 cost uses the listed price. CloudWatch (5-minute points, 14:50 to 15:50 UTC on 25 Nov) shows no surplus credits charged or accrued (`CPUSurplusCreditsCharged` and `CPUSurplusCreditBalance` both 0), and the CPU credit balance fell from about 700 to about 662 without nearing zero, so the instance was not throttled and no surplus-credit cost applies to this run.
 - No node-fault or recovery scenario was run.
