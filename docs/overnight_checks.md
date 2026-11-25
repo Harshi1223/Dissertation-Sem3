@@ -21,7 +21,7 @@ Every grid share on the full job, 3 repeats in shuffled order (45 runs per funct
 | wcount | 0.15 (9.11 s) | 0.20 (10.00 s) | +9.8% | 0.20, same as the pick | 0.25 (12.21 s) | +34.0% | 0.25, same as the pick |
 
 Reading: at eps 0.25 the pick is the cheapest share inside the measured time bound for both functions, and inside the bound. `sortint` picked the second-fastest share. At eps 0.5 `wcount` picked the cheapest share inside the bound as well, which is 34% slower than the fastest; that is the trade the rule makes. The only miss against the grid is `sortint` at eps 0.5, where the pick costs 1.3% more than the cheapest share inside the bound; the difference is small compared with the spread across repeats, so do not call it an error.
-The grid has 15 shares in steps of 0.05, so "best in grid" is the best of those shares, not the true optimum. The V shape is clear in both functions: time falls to a minimum at 0.10 to 0.15 and rises almost linearly after it, which is the balance-point argument in `rubric_fixes.md`.
+The grid has 15 shares in steps of 0.05, so "best in grid" is the best of those shares, not the true optimum. In both functions time falls to a minimum at 0.10 to 0.15 and rises almost linearly after it, which is the balance-point argument in `rubric_fixes.md`.
 
 ## 3. Serial reference of the 14,000-item job
 `gzip`, 14,000 items: one core on the t3.large took 1,829.68 s. Lambda-only with 40 slices took 73.98 s, 24.7 times faster. The output hash is identical (`20a346bf...`) and all items are present.
@@ -41,4 +41,4 @@ Controller `i-04e42d7401e8ad40a` (t3.large), hourly values from 22 Nov 22:00 to 
 - Limitation on best-in-grid: replace "not measured" with the 3-repeat grid for `sortint` and `wcount`; state it is the best of 15 shares.
 - Limitation on the relay hash: the relay runs now have a serial-reference check (one function, 14,000 items).
 - Limitation 14 (t3 credits): replace "not isolated" with the CloudWatch result in section 4, for the controller; the relay runs are covered separately.
-- Five-repeat V-curve rerun: not needed. The 3-repeat ranges are narrow and the V is clear.
+- Five-repeat V-curve rerun: not needed. The 3-repeat ranges are narrow, and the minimum and the near-linear rise appear in the repeat means.

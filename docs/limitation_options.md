@@ -31,7 +31,7 @@ Written 22 November 2026. Time and cost figures are my estimates from the steps 
 
 The fidelity table in the method section lists each component as followed or departed from.
 
-## 17. The relay is our own implementation and never beat Lambda-only
+## 17. The relay is our own implementation; against Lambda-only the result depends on the instance
 
 **What we measured** (`docs/relay_run.md`, t3.large, job x10, 15 runs): Lambda-only 72.7 s; keep 70.7 s (same cost); relay 287.6 s (9.5% cheaper, 4 times slower); vm_cold 519.8 s (26% cheaper, 7 times slower). Boot 18 to 53 s, median 20.6 s.
 

@@ -5,7 +5,7 @@ The authors did not share their code, so **Smartpick-style** in this repository 
 AWS only (us-east-1).
 
 ## Question
-Can one short calibration run on the target instance, plus a simple formula, choose the EC2/Lambda split better than Smartpick-style, the Cocoa rule and fixed splits, including on instance types the model has not seen?
+Can one short calibration run on the target instance, plus a simple formula, choose an EC2/Lambda split within the allowed slowdown, and how do its in-bound share and cost regret compare with Smartpick-style, the Cocoa rule and fixed splits, including on instance types the model has not seen?
 
 - Time for an EC2 share `s`: `max(s * T_ec2, (1 - s) * T_lam) + overhead`.
 - Rule: pick the cheapest split whose predicted time is within `(1 + eps)` of the best predicted time (`eps` = slowdown accepted over the best time; `eps = 0` is best performance).

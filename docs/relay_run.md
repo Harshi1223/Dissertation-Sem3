@@ -102,7 +102,7 @@ Boot time: m6i 12.3 to 15.2 s (median 13.7 s); t3.2xlarge 16.6 to 27.1 s (median
 ### What run 2 shows
 - **Relay against Lambda-only.** m6i: 23.6% faster and 41.8% cheaper. t3.2xlarge (with credits): 3.3% slower and 9.2% cheaper. The saving depends strongly on how the VM is billed.
 - **Relay against a cold VM.** m6i: 22.3% faster and 18.6% more expensive. t3.2xlarge (with credits): 25.3% faster and 1.4% cheaper, which is within the spread of two runs, so read it as a tie on cost.
-- **Without the credit correction, t3.2xlarge looks much better for relay** (33% cheaper than Lambda-only). That figure is wrong for a t3 VM running a busy job in unlimited mode and must not be quoted.
+- **Without the credit correction, t3.2xlarge shows relay 33% cheaper than Lambda-only**. That figure is wrong for a t3 VM running a busy job in unlimited mode and must not be quoted.
 - On m6i three modes are on the time/cost trade-off: `static` is fastest, `relay` is in the middle, `vm_cold` is cheapest. `lambda` and `keep` are each beaten by `static`, which is both faster and cheaper.
 - Compared with run 1, the longer job and bigger VM turn relay from "much slower than Lambda-only" into a real trade-off, because the VM does most of the work for most of the run.
 - `keep` is erratic on m6i (one run took 163 s, the others about 220 s). The cause is not identified; report it as high variance.
