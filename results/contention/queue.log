@@ -1,0 +1,39 @@
+QUEUE START 2026-11-25T15:07:15Z
+27 batches, 63 jobs
+ec2    N=4 rep=1: batch  296.7 s, mean job  296.2 s
+ec2    N=1 rep=1: batch   73.0 s, mean job   72.9 s
+ec2    N=2 rep=1: batch  147.0 s, mean job  146.7 s
+ec2    N=4 rep=2: batch  295.9 s, mean job  295.6 s
+ec2    N=1 rep=2: batch   72.8 s, mean job   72.7 s
+ec2    N=2 rep=2: batch  147.1 s, mean job  146.8 s
+ec2    N=2 rep=3: batch  147.0 s, mean job  146.7 s
+ec2    N=4 rep=3: batch  295.5 s, mean job  295.1 s
+ec2    N=1 rep=3: batch   72.8 s, mean job   72.7 s
+lambda N=4 rep=1: batch   22.0 s, mean job   21.1 s
+lambda N=1 rep=1: batch   19.9 s, mean job   19.6 s
+lambda N=2 rep=1: batch   20.2 s, mean job   17.8 s
+lambda N=2 rep=2: batch   19.9 s, mean job   17.3 s
+lambda N=1 rep=2: batch   19.8 s, mean job   19.5 s
+lambda N=4 rep=2: batch   21.0 s, mean job   18.3 s
+lambda N=2 rep=3: batch   19.9 s, mean job   17.6 s
+lambda N=4 rep=3: batch   20.5 s, mean job   17.1 s
+lambda N=1 rep=3: batch   19.7 s, mean job   19.5 s
+hybrid N=1 rep=1: batch   23.6 s, mean job   23.1 s
+hybrid N=4 rep=1: batch   93.5 s, mean job   92.8 s
+hybrid N=2 rep=1: batch   46.6 s, mean job   46.2 s
+hybrid N=2 rep=2: batch   46.3 s, mean job   45.9 s
+hybrid N=4 rep=2: batch   94.2 s, mean job   93.4 s
+hybrid N=1 rep=2: batch   23.0 s, mean job   22.7 s
+hybrid N=4 rep=3: batch   93.5 s, mean job   92.8 s
+hybrid N=2 rep=3: batch   46.4 s, mean job   46.0 s
+hybrid N=1 rep=3: batch   23.6 s, mean job   23.2 s
+Traceback (most recent call last):
+  File "/home/ec2-user/auto/src/fn_contention.py", line 116, in <module>
+    main()
+  File "/home/ec2-user/auto/src/fn_contention.py", line 112, in main
+    run(a) if a.cmd == "run" else analyse(a)
+                                  ^^^^^^^^^^
+  File "/home/ec2-user/auto/src/fn_contention.py", line 79, in analyse
+    import pandas as pd
+ModuleNotFoundError: No module named 'pandas'
+QUEUE DONE 2026-11-25T15:53:17Z
