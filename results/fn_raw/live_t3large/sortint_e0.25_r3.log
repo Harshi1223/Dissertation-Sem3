@@ -1,0 +1,28 @@
+[1 catalogue] function sortint
+[2 calibrate] 100 of 1000 items (10%), EC2 only and Lambda probe
+  EC2 10.32 s, Lambda 1.81 s for 100 items
+[3 select] predicted wall time / cost per EC2 share
+  share 0.00:    15.4 s  $0.00354
+  share 0.05:    14.9 s  $0.00372
+  share 0.10:    14.2 s  $0.00352
+  share 0.15:    15.6 s  $0.00338  <- pick
+  share 0.20:    20.6 s  $0.00333
+  share 0.25:    25.6 s  $0.00327
+  share 0.30:    30.7 s  $0.00321
+  share 0.35:    35.7 s  $0.00315
+  share 0.40:    40.7 s  $0.00309
+  share 0.45:    45.7 s  $0.00304
+  share 0.50:    50.7 s  $0.00298
+  share 0.60:    60.7 s  $0.00286
+  share 0.70:    70.7 s  $0.00275
+  share 0.80:    80.7 s  $0.00263
+  share 1.00:   100.5 s  $0.00232
+  bound: within 17.7 s (25% over the best predicted 14.2 s)
+[4 run] share 0.15 on the full job
+  measured 15.3 s, $0.00313, hash ok: True
+[5 check] predicted 15.6 s vs measured 15.3 s: error 2.4% (tolerance 15%)
+[6 recalibrate] not needed
+[compare] EC2 only and Lambda only on the full job
+  EC2 only: 100.2 s, $0.00232
+  Lambda only: 16.8 s, $0.00364
+summary: pick share 0.15: 15.3 s, $0.00313 (calibration cost $0.00061)
