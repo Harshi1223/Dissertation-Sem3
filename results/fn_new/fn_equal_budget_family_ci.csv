@@ -1,0 +1,7 @@
+method,eps,feasible,f_lo,f_hi,regret,r_lo,r_hi
+Ours,0.25,93.3,85.0,100.0,2.2,0.2,4.4
+Ours,0.5,91.7,86.7,96.7,2.9,0.9,5.2
+Ours,1.0,98.3,95.0,100.0,7.5,1.0,17.2
+Smartpick-style + same measurement,0.25,63.3,48.3,76.7,15.9,8.0,25.7
+Smartpick-style + same measurement,0.5,60.0,40.0,78.3,40.4,22.3,70.0
+Smartpick-style + same measurement,1.0,75.0,68.3,81.7,46.0,24.9,82.5

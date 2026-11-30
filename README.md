@@ -54,6 +54,7 @@ These two run on a separate Lambda function, `smartpick-fn-new` (Python 3.11, ve
 `pyaes` is pure Python and is installed into the Lambda package without the platform flags used for numpy and Pillow.
 
 ## Reproduce the analyses (no AWS needed)
+Requires Python 3.12 or newer on the local computer (`pip install -r requirements.txt`; the tests also need `pip install boto3 pyaes Pillow`). The live commands above run on the controller instance, which uses Python 3.11. Full steps are in the configuration manual.
 The analysis scripts read the measured grid and calibration CSVs:
 ```
 python3 -I src/fn_paper_metrics.py <data_dir> <cal_dir> <out_dir>

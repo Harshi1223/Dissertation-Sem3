@@ -33,6 +33,6 @@
 
 ## Gaps
 
-- No figure yet for the contention test (Section 4.7). Needed: batch time against number of jobs for the three arms (EC2-only, Lambda-only, hybrid) and cost per job.
+- The contention figure now exists (`fig_contention.png`, Figure 7 in the report). It was needed for: batch time against number of jobs for the three arms (EC2-only, Lambda-only, hybrid) and cost per job.
 - No figure for c7i.2xlarge picks against t3.large picks (share moved from 0.15 to 0.70). A table (`docs/report_tables.md` 5b) is enough.
 - Every figure used needs its source CSV named in its caption.

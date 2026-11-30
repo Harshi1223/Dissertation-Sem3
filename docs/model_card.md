@@ -25,9 +25,9 @@ Format follows "Model Cards for Model Reporting" (Mitchell et al.). Numbers in [
 - Evaluation holds out whole instance types and whole families, and a second workload. Intervals come from bootstrapping across instance families.
 
 ## Metrics
-- Time and cost prediction error on held-out types and families: [fill].
-- Cost regret against the cheapest in-budget configuration, and time-bound overrun: [fill].
-- Comparison with fixed splits, Smartpick-style, SplitServe, Cocoa-based rule: [fill].
+- Time prediction on held-out instance families (leave one family out, 840 predictions over 60 cases): calibrated predictor 99.8% within 10 s, 87.9% within 10%, RMSE 1.8 s; Smartpick-style 91.7%, 69.8%, 7.5 s. Unseen function, Lambda time error: 28.2% (nearest known function), 37.4% (average), 51.9% (metadata).
+- In-bound share and cost regret against the cheapest configuration that meets the bound, at epsilon 0.25 / 0.5 / 1.0: in bound 93.3 / 91.7 / 98.3%, regret 2.2 / 2.9 / 7.5% (60 cases).
+- Comparison, in bound at epsilon 0.25 / 0.5 / 1.0: Smartpick-style given the same measurement 63.3 / 60.0 / 75.0%; Cocoa published rule (picks Lambda-only) 23.3 / 75.0 / 96.7%; Cocoa warm variant 71.7 / 91.7 / 100%; fixed 50/50 10.0 / 18.3 / 35.0%. SplitServe is not part of the comparison. Shared-VM test: with four concurrent jobs on a t3.large the hybrid batch took 93.8 s against 23.4 s for one job.
 
 ## Ethical considerations and limitations
 - The model predicts compute behaviour, not anything about people. The inputs are job-posting text with incidental personal data; the text is not stored in logs.

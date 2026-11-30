@@ -25,7 +25,7 @@ publish its GP kernel or stopping details beyond the 1%/10-search rule; Redis an
 ## Sensitivity to the paper's RF settings (10 Nov 2026)
 
 The main results use a 100-tree RF. The paper uses 1000 trees with MAE. The full comparison was rerun with `SMARTPICK_TREES=1000`
-and `SMARTPICK_CRIT=mae`, still averaging 10 search seeds (`results/new_analysis/mae1000/`, intervals in `mae1000/bootstrap_ci.csv`).
+and `SMARTPICK_CRIT=mae`, still averaging 10 search seeds (`results/new_analysis/mae1000/`, intervals in `mae1000/bootstrap_ci.csv`). This MAE run was on the earlier `skills` workload. The six-function comparison used in the report was rerun separately with 1,000 trees and 30 search seeds but without the MAE criterion (`src/fn_sensitivity.py`, `results/function_benchmark/fn_sensitivity_1000trees_30seeds.csv`): within 10% of measured time 69.5% against 69.8% with 100 trees; RMSE 7.49 s against 7.52 s; in bound at epsilon 0.5 55.0% against 58.3%. Cite the 30-seed run for the six-function results and this 10-seed run only for the `skills` workload.
 Cost regret against the best in the grid, family-level means with 95% bootstrap intervals, in %:
 
 | Workload | epsilon | Ours, 100 trees | Ours, 1000 trees + MAE | Smartpick-style, 100 trees | Smartpick-style, 1000 trees + MAE | Gap (Smartpick-style minus Ours), 1000 + MAE |

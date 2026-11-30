@@ -28,3 +28,6 @@ lambda.zip
 
 data/sample_postings*.csv
 results/new_analysis/*.log
+
+# Generated files from the offline reproduction steps
+work/
