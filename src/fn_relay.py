@@ -45,13 +45,18 @@ def get_json(bucket, key):
 
 def launch_vm(a, run_id, rp):
     import boto3
-    ud = "\n".join(["#!/bin/bash", "exec > /var/log/relay_boot.log 2>&1", "(sleep 2400; shutdown -h now) &",
-                    "export AWS_DEFAULT_REGION=us-east-1", "dnf install -y python3.11 python3.11-pip tar nodejs",
-                    "mkdir -p /root/w && cd /root/w",
-                    f"aws s3 cp s3://{a.bucket}/fn_code3.tgz . && tar xzf fn_code3.tgz",
-                    "python3.11 -m pip install numpy==1.26.4 Pillow==10.4.0 pyaes==1.6.1 boto3",
-                    f"python3.11 src/fn_relay.py worker --fn {a.fn} --bucket {a.bucket} --run-prefix {rp} "
-                    f"--total {a.total} --chunks {a.chunks}", "shutdown -h now", ""])
+    pre = getattr(a, "prebaked", False)
+    code = getattr(a, "code_tgz", "fn_code3.tgz")
+    lines = ["#!/bin/bash", "exec > /var/log/relay_boot.log 2>&1", "(sleep 2400; shutdown -h now) &",
+             "export AWS_DEFAULT_REGION=us-east-1"]
+    if not pre:                                             # plain image: install the software at boot
+        lines.append("dnf install -y python3.11 python3.11-pip tar nodejs")
+    lines += ["mkdir -p /root/w && cd /root/w", f"aws s3 cp s3://{a.bucket}/{code} . && tar xzf {code}"]
+    if not pre:
+        lines.append("python3.11 -m pip install numpy==1.26.4 Pillow==10.4.0 pyaes==1.6.1 boto3")
+    lines += [f"python3.11 src/fn_relay.py worker --fn {a.fn} --bucket {a.bucket} --run-prefix {rp} "
+              f"--total {a.total} --chunks {a.chunks}", "shutdown -h now", ""]
+    ud = "\n".join(lines)
     r = boto3.client("ec2", region_name="us-east-1").run_instances(
         ImageId=a.ami, InstanceType=a.type, KeyName=a.key, MinCount=1, MaxCount=1, SubnetId=a.subnet,
         SecurityGroupIds=[a.sg], IamInstanceProfile={"Name": a.profile}, UserData=ud,
@@ -231,6 +236,8 @@ def main():
     ap.add_argument("--out", default="")
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--timeout", type=int, default=900)
+    ap.add_argument("--prebaked", action="store_true", help="the image already has python3.11, nodejs and the libraries: skip the installs")
+    ap.add_argument("--code-tgz", default="fn_code3.tgz", help="code package in the bucket")
     a = ap.parse_args()
     a.total = a.total or fn_bench.DEFAULT_ITEMS[a.fn]
     if a.cmd == "worker":
