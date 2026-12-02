@@ -134,7 +134,7 @@ def main():
                                       "regret_feasible_%", "feasible_% [95% CI]", "regret_% [95% CI]"])
     summ.to_csv(f"{OUT}/fn_comparison.csv", index=False)
     for eps in sp.EPS:
-        print(f"\n=== all 6 functions x 5 EC2 types (30 cases), eps = {eps} ===")
+        print(f"\n=== all 6 functions x 10 EC2 types (60 cases), eps = {eps} ===")
         print(summ[summ.eps == eps].drop(columns="eps").round(2).to_string(index=False))
 
 
