@@ -20,7 +20,7 @@ Can one short calibration run on the target instance, plus a simple formula, cho
 | `results/fn_auto/` | Live-tool logs. |
 | `results/figures/` | Report figures. |
 | `spark/` | Spark / SplitServe phase scripts. |
-| `docs/` | Notes: `smartpick_fidelity.md` (what follows the paper and what departs), `rq_map.md`, `relay_run.md` (two real relay runs), datasheet, model card. |
+| `docs/` | Notes: `smartpick_fidelity.md` (what follows the paper and what departs), `rq_map.md`, `relay_run.md` (exploratory relay-policy runs), datasheet, model card. |
 | `tests/`, `src/test_*.py` | Tests (run with the fake Lambda invoke, no AWS needed). |
 | `data/`, `build/`, `logs/` | Inputs, expected result hashes (`data/expected_*.txt`), Lambda build output (ignored by git), early run logs. |
 
@@ -30,7 +30,7 @@ Can one short calibration run on the target instance, plus a simple formula, cho
 | RQ1 coverage and search space | `src/fn_grid.py`, `src/fn_compare.py`, `src/fn_search_space.py` (`fn_search_space.csv`); `results/fn_new/fn_comparison_*`, `fn_grid_gap.csv`, `fn_fine_gzip_runs.csv`; `results/figures/` |
 | RQ2 prediction | `src/fn_paper_metrics.py` (`paper_A_accuracy_rmse.csv`), `src/fn_cal_subset.py`, `src/fn_cal_startup.py`, `src/fn_unknown.py` |
 | RQ3 selection and trade-off | `src/fn_paper_metrics.py` (`paper_B_*`, `paper_C_eps_curve.csv`), `src/fn_epsilon_explain.py` |
-| RQ4 comparison | `src/fn_compare.py`, `src/fn_equal_budget.py`, `src/fn_hard_baseline.py`, `src/fn_relay.py` (real relay runs, see `docs/relay_run.md`) |
+| RQ4 comparison | `src/fn_compare.py`, `src/fn_equal_budget.py`, `src/fn_hard_baseline.py` |
 | Live tool | `src/fn_auto.py`; `results/fn_new/fn_auto_repeats_summary.csv` (t3.large), `fn_auto_m6i_runs.csv` (m6i.xlarge), `fn_auto_sortint_wcount_runs.csv` (`sortint` and `wcount`, t3.large), `fn_auto_c7i2xlarge_runs.csv` (`gzip`, `pyaes`, `sortint`, `wcount` on a c7i.2xlarge, 8 vCPUs) |
 
 The full question-to-evidence map, with status, is in `docs/rq_map.md`.

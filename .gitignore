@@ -31,3 +31,5 @@ results/new_analysis/*.log
 
 # Generated files from the offline reproduction steps
 work/
+
+venv/

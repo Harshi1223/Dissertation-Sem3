@@ -1,4 +1,4 @@
-# Datasheet: job-posting sample used as the benchmark workload
+# Datasheet: job-posting sample used as the workload of the earlier skills phase
 
 Format follows "Datasheets for Datasets" (Gebru et al.). Items in [square brackets] must be confirmed by the author before submission.
 
