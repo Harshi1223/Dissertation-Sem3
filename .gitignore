@@ -33,3 +33,4 @@ results/new_analysis/*.log
 work/
 
 venv/
+!data/sample_postings_min.csv
